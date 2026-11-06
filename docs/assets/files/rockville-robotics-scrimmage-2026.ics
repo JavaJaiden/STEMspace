@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//STEM Space//Website//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:rockville-robotics-scrimmage-2026@thestemspace.org
+DTSTAMP:20261101T000000Z
+DTSTART:20261122T140000Z
+DTEND:20261122T200000Z
+SUMMARY:3rd Annual Rockville Robotics Scrimmage & Workshop
+LOCATION:Executive Office Building\, 101 Monroe St\, Rockville\, MD 20850
+DESCRIPTION:Get match-ready\, judge-ready\, and season-ready. Open to all Maryland FLL teams. $65 per team. Register: https://www.thestemspace.org/fllscrimmageregister.html
+URL:https://www.thestemspace.org/fll-scrimmage-and-workshop.html
+END:VEVENT
+END:VCALENDAR

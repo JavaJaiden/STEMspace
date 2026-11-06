@@ -1,0 +1,16 @@
+{
+  "name": "stem-space-redesign",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Three complete redesign directions for thestemspace.org, built from one content source.",
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.mjs && node scripts/check-coverage.mjs --report && node src/build-hub.mjs",
+    "check": "node scripts/check-coverage.mjs",
+    "shots": "node scripts/screenshots.cjs --out .cache/shots",
+    "hub-shots": "node scripts/hub-shots.cjs",
+    "logo": "python3 scripts/trace-logo.py && node scripts/brand-rasters.cjs",
+    "serve": "python3 -m http.server 8080 --directory docs"
+  },
+  "engines": { "node": ">=20" }
+}
