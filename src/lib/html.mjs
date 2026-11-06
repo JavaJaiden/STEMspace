@@ -9,7 +9,9 @@ export const raw = (s) => new Raw(s ?? '');
 export const isRaw = (v) => v instanceof Raw;
 
 const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
-export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ESC[c]);
+// Typographic apostrophes in running text (can't → can’t); never occurs in this site's URLs.
+const smart = (s) => s.replace(/([A-Za-z])'([A-Za-z])/g, '$1\u2019$2');
+export const esc = (s) => smart(String(s ?? '')).replace(/[&<>"']/g, (c) => ESC[c]);
 
 function render(v) {
   if (v === null || v === undefined || v === false || v === true) return '';

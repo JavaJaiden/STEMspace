@@ -34,8 +34,8 @@ function home(ctx, p) {
     <div class="ob-hero__sky" aria-hidden="true"></div>
     <div class="container ob-hero__inner">
       <div class="ob-hero__text">
-        <p class="ob-eyebrow"><span class="ob-pulse"></span>${org.welcome}</p>
-        <h1 class="ob-hero__title">STEM is for <span class="ob-grad">everyone.</span></h1>
+        <p class="ob-telemetry"><span class="ob-telemetry__lead">${org.welcome}</span><span class="ob-telemetry__row" aria-hidden="true"><span>${org.home.locality}, ${org.home.region}</span><span>${org.home.lat.toFixed(4)}° N</span><span>${Math.abs(org.home.lng).toFixed(4)}° W</span></span></p>
+        <h1 class="ob-hero__title">STEM is for <em class="ob-accent">everyone.</em></h1>
         <p class="ob-hero__lead">Enhance your child’s learning with hands-on, small-group STEM and technology education — from a first robot to a real high-altitude research payload.</p>
         <div class="ob-hero__actions">
           ${ui.btn(ctx, { label: 'Explore programs', href: 'programs.html', size: 'lg' })}
@@ -56,8 +56,8 @@ function home(ctx, p) {
           <figure class="ob-sat ob-sat--b">${ui.img(ctx, 'cardboard-rocket', { eager: true })}</figure>
           <figure class="ob-sat ob-sat--c">${ui.img(ctx, 'wedo-tablet', { eager: true })}</figure>
         </div>
-        <span class="ob-tag ob-tag--a">${icon('rocket', { size: 16 })} Build your first robot</span>
-        <span class="ob-tag ob-tag--b">${icon('balloon', { size: 16 })} Fly a real payload</span>
+        <span class="ob-hud ob-hud--a"><span class="ob-hud__k">Grades 1–3</span>Build your first robot</span>
+        <span class="ob-hud ob-hud--b"><span class="ob-hud__k">Grades 9–12</span>Fly a real payload</span>
       </div>
     </div>
   </section>
@@ -93,7 +93,7 @@ function home(ctx, p) {
     <div class="container ob-research__inner">
       <div class="ob-research__text" data-reveal>
         <p class="eyebrow">Real space research</p>
-        <h2 class="section__title">Real payloads. <span class="ob-grad">Real flight.</span></h2>
+        <h2 class="section__title">Real payloads. <em class="ob-accent">Real flight.</em></h2>
         <p class="lede">Join a real aerospace project launching in Fall 2026 on a high-altitude research balloon led by experienced researchers and instructors.</p>
         <ol class="ob-steps">${steps.map(([n, t, d]) => html`<li><span class="ob-steps__n">${n}</span><strong>${t}</strong><span>${d}</span></li>`)}</ol>
         <div class="btn-row">${ui.btn(ctx, { label: 'Space Team · grades 9–12', href: 'space-team.html' })}${ui.btn(ctx, { label: 'Skylab Workshop · grades 4–8', href: 'skylab.html', variant: 'ghost' })}</div>
@@ -109,10 +109,10 @@ function home(ctx, p) {
     <div class="container ob-approach__inner">
       <div data-reveal>
         <p class="eyebrow">Our Mission</p>
-        <p class="ob-statement">At STEM Space, we prioritize the <span class="ob-grad">process over product</span> — fostering independence, creativity, and resilience in every learner.</p>
+        <p class="ob-statement">At STEM Space, we prioritize the <em class="ob-accent">process over product</em> — fostering independence, creativity, and resilience in every learner.</p>
         <a class="textlink" href="mission.html">Read our full mission ${icon('arrow-right', { size: 16 })}</a>
       </div>
-      <ul class="ob-why">${org.why.map((w, i) => html`<li data-reveal><span class="ob-why__n">0${i + 1}</span><span class="ob-why__icon">${icon(w.icon)}</span><p>${w.text}</p></li>`)}</ul>
+      <ol class="ob-why">${org.why.map((w, i) => html`<li data-reveal><span class="ob-why__n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><p>${w.text}</p></li>`)}</ol>
     </div>
   </section>
 
@@ -153,12 +153,20 @@ function home(ctx, p) {
 
   <section class="section section--quote ob-quote"><div class="container">${ui.quote(ctx, p.quote)}</div></section>
 
+  <section class="section section--plain ob-partners">
+    <div class="container ob-partners__inner">
+      <header class="section__head ob-head" data-reveal><p class="eyebrow">Mission partners &amp; launch sites</p><h2 class="section__title">Built with Maryland’s STEM community</h2><p class="section__intro">Where our students learn, build and fly — from a church hall in Pasadena to a college lab and a statewide space-grant mission.</p></header>
+      ${ui.partners(ctx, { cls: 'ob-partner-list' })}
+    </div>
+  </section>
+
   <section class="section section--plain ob-involved">
     <div class="container">
+      <header class="section__head ob-head" data-reveal><p class="eyebrow">Get involved</p><h2 class="section__title">Help more kids reach orbit</h2></header>
       <ul class="ob-involved__grid">
-        <li data-reveal><a href="volunteer.html">${icon('hand')}<strong>Volunteer with STEM Space</strong><span>Share your STEM skills with the next generation of innovators.</span><em>Reach Out ${icon('arrow-right', { size: 16 })}</em></a></li>
-        <li data-reveal><a href="donate.html">${icon('heart')}<strong>Donate to STEM Space!</strong><span>Help make hands-on STEM learning accessible to all kids in our community.</span><em>Support the mission ${icon('arrow-right', { size: 16 })}</em></a></li>
-        <li data-reveal><a href="contract-services.html">${icon('school')}<strong>Contracted STEM Education Programs</strong><span>Bring STEM Space programs to your school or organization.</span><em>Partner with us ${icon('arrow-right', { size: 16 })}</em></a></li>
+        <li data-reveal><a href="volunteer.html"><span class="ob-involved__media">${ui.img(ctx, 'mission-team', { alt: '' })}</span><span class="ob-involved__body"><span class="ob-label">Volunteer</span><strong>Volunteer with STEM Space</strong><span>Share your STEM skills with the next generation of innovators.</span><em>Reach Out ${icon('arrow-right', { size: 16 })}</em></span></a></li>
+        <li data-reveal><a href="donate.html"><span class="ob-involved__media">${ui.img(ctx, 'fll-award-crowd', { alt: '' })}</span><span class="ob-involved__body"><span class="ob-label">Donate</span><strong>Donate to STEM Space!</strong><span>Help make hands-on STEM learning accessible to all kids in our community.</span><em>Support the mission ${icon('arrow-right', { size: 16 })}</em></span></a></li>
+        <li data-reveal><a href="contract-services.html"><span class="ob-involved__media">${ui.img(ctx, 'contract-classroom', { alt: '' })}</span><span class="ob-involved__body"><span class="ob-label">Schools &amp; organizations</span><strong>Contracted STEM Education Programs</strong><span>Bring STEM Space programs to your school or organization.</span><em>Partner with us ${icon('arrow-right', { size: 16 })}</em></span></a></li>
       </ul>
     </div>
   </section>`;
@@ -170,6 +178,7 @@ export default {
   tagline: 'Cinematic deep-space',
   summary: 'A night-sky experience built around the logo’s orbit and rocket — glowing pink rings, a mission-control countdown and real payload photography make STEM Space’s space research the headline.',
   themeColor: '#050E1A',
+  iconWeight: 'regular',
   preload: ['space-grotesk-latin-wght-normal.woff2', 'inter-latin-wght-normal.woff2'],
   header: (ctx) => header(ctx, { cls: 'ob-header', logo: 'white' }),
   footer: (ctx) => footer(ctx, { cls: 'ob-footer', logo: 'white' }),

@@ -52,14 +52,37 @@ export function crumbs(ctx) {
   </ol></nav>`;
 }
 
-export function quote(ctx, key) {
+// Cinematic quote: a public-domain portrait behind the words (or, for Andrew
+// Wiles, the equation he spent seven years on), with an attribution line and
+// a picture credit. Each design version stages it differently in CSS.
+export function quote(ctx, key, o = {}) {
   const q = ctx.quotes[key];
   if (!q) return '';
-  return html`<figure class="quote" data-reveal>
-    <span class="quote__mark" aria-hidden="true">“</span>
-    <blockquote><p>${q.text}</p></blockquote>
-    <figcaption>— ${q.by}</figcaption>
+  const pt = ctx.portraits[key];
+  const media = pt
+    ? html`<div class="quote__media"><img class="quote__img" src="${ctx.root}assets/img/portraits/${pt.files.large.src}" srcset="${ctx.root}assets/img/portraits/${pt.files.small.src} ${pt.files.small.w}w, ${ctx.root}assets/img/portraits/${pt.files.large.src} ${pt.files.large.w}w" sizes="(min-width: 960px) 62vw, 100vw" width="${pt.files.large.w}" height="${pt.files.large.h}" alt="${q.alt}" loading="lazy" decoding="async"></div>`
+    : key === 'wiles'
+      ? html`<div class="quote__media quote__media--type" aria-hidden="true"><span class="quote__eq"><i>x</i><sup>n</sup> + <i>y</i><sup>n</sup> = <i>z</i><sup>n</sup></span><span class="quote__eq-note">has no whole-number solutions for <i>n</i> &gt; 2 · proved 1994</span></div>`
+      : '';
+  return html`<figure class="${cx('quote', `quote--${key}`, (pt || key === 'wiles') && 'quote--media', o.cls)}" data-reveal>
+    ${media}
+    <div class="quote__body">
+      <span class="quote__mark" aria-hidden="true">“</span>
+      <blockquote class="quote__text"><p>${q.text}</p></blockquote>
+      <figcaption class="quote__cite"><span class="quote__by">${q.by}</span>${q.role ? html`<span class="quote__role">${q.role}</span>` : ''}</figcaption>
+    </div>
+    ${pt ? html`<p class="quote__credit">${pt.caption}. ${pt.credit} · <a href="${pt.source}" target="_blank" rel="noopener">Public domain<span class="sr-only"> (opens in a new tab)</span></a></p>` : ''}
   </figure>`;
+}
+
+// Numbered reasons (replaces icon-in-a-square cards).
+export function whyList(ctx, items, o = {}) {
+  return html`<ol class="${cx('why', o.cls)}">${items.map((w, i) => html`<li class="why__item" data-reveal><span class="why__n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><p>${typeof w === 'string' ? w : w.text}</p></li>`)}</ol>`;
+}
+
+// Partners and venues named on the live site, set in type (no borrowed logos).
+export function partners(ctx, o = {}) {
+  return html`<ul class="${cx('partners', o.cls)}">${ctx.partners.map((p) => html`<li class="partner" data-reveal><a href="${p.href}"><strong class="partner__name">${p.name}</strong><span class="partner__role">${p.role}</span></a></li>`)}</ul>`;
 }
 
 export function flyer(ctx, id, o = {}) {
@@ -191,9 +214,9 @@ export function faq(ctx, items) {
 const RES_ICON = { video: 'video', pdf: 'pdf', slides: 'slides', course: 'book', link: 'link' };
 const RES_LABEL = { video: 'Video', pdf: 'PDF guide', slides: 'Slide deck', course: 'Free course', link: 'Website' };
 export function resources(ctx, list) {
-  return html`<ul class="resources">${list.map((r) => html`<li class="resource" data-reveal><a href="${r.href}" target="_blank" rel="noopener">
-    <span class="resource__icon">${icon(RES_ICON[r.kind] || 'link')}</span>
-    <span class="resource__text"><span class="resource__kind">${RES_LABEL[r.kind] || 'Link'}</span><span class="resource__label">${r.label}</span></span>
+  return html`<ul class="resources">${list.map((r) => html`<li class="resource resource--${r.kind}" data-reveal><a href="${r.href}" target="_blank" rel="noopener">
+    <span class="resource__kind">${icon(RES_ICON[r.kind] || 'link', { size: 16 })}${RES_LABEL[r.kind] || 'Link'}</span>
+    <span class="resource__label">${r.label}</span>
     ${icon('arrow-up-right', { cls: 'icon resource__go' })}<span class="sr-only"> (opens in a new tab)</span>
   </a></li>`)}</ul>`;
 }

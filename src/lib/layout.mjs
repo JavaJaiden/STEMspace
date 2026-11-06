@@ -1,6 +1,7 @@
 // Document shell: <head> (SEO, Open Graph, JSON-LD), skip link, header/footer.
 import { html, raw, esc } from './html.mjs';
 import { fingerprint } from './assets.mjs';
+import { iconSprite } from './icons.mjs';
 
 const SECTION_TRAIL = {
   about: [['About', 'mission.html']],
@@ -70,6 +71,9 @@ function jsonLd(ctx, page) {
 
 export function shell(ctx, main) {
   const { page, theme, org } = ctx;
+  // header/footer render after <main>, so collect the page's icon sprite last
+  const head = theme.header(ctx), foot = theme.footer(ctx), after = theme.afterFooter ? theme.afterFooter(ctx) : '';
+  const sprite = iconSprite();
   const og = page.ogImage ? `${org.url}/assets/img/${page.ogImage}.webp` : `${org.url}/assets/brand/og-card.png`;
   const title = page.seoTitle || `${page.title} — ${org.name}`;
   return `<!DOCTYPE html>
@@ -96,13 +100,14 @@ ${(theme.preload || []).map((f) => `<link rel="preload" href="${ctx.root}assets/
 <script type="application/ld+json">${jsonLd(ctx, page)}</script>
 </head>
 <body class="theme-${theme.id} page-${page.type} page--${page.slug}">
+${sprite}
 <a class="skip-link" href="#main">Skip to content</a>
-${theme.header(ctx)}
+${head}
 <main id="main" tabindex="-1">
 ${main}
 </main>
-${theme.footer(ctx)}
-${theme.afterFooter ? theme.afterFooter(ctx) : ''}
+${foot}
+${after}
 <script src="${ctx.root}assets/js/site.js" defer></script>
 </body>
 </html>

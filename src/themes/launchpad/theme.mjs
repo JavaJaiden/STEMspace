@@ -35,9 +35,9 @@ function home(ctx, p) {
           ${ui.btn(ctx, { label: 'Register', href: 'register.html', size: 'lg', variant: 'ghost' })}
         </div>
         <ul class="lp-hero__facts">
-          <li>${icon('users')}<span><strong>1:4</strong> staff-to-student ratio</span></li>
-          <li>${icon('cap')}<span><strong>Age 4 → Grade 12</strong> programs</span></li>
-          <li>${icon('pin')}<span><strong>Pasadena</strong> · Severna Park · Highland · Baltimore</span></li>
+          <li>${glyph.star('lp-fact__glyph lp-fact__glyph--star')}<span><strong>1:4</strong> staff-to-student ratio</span></li>
+          <li>${glyph.dot('lp-fact__glyph lp-fact__glyph--dot')}<span><strong>Age 4 → Grade 12</strong> programs</span></li>
+          <li>${glyph.tri('lp-fact__glyph lp-fact__glyph--tri')}<span><strong>Pasadena</strong> · Severna Park · Highland · Baltimore</span></li>
         </ul>
       </div>
       <div class="lp-hero__art">
@@ -68,7 +68,7 @@ function home(ctx, p) {
       <header class="section__head lp-head" data-reveal><p class="eyebrow">${glyph.star()} Programs</p><h2 class="section__title">Something for every curious kid</h2><p class="section__intro">Hands-on, small-group STEM and technology education — from a first robot to a real research payload.</p></header>
       <ul class="lp-cat-grid">${cats.map((c) => html`<li class="lp-cat" data-reveal><a href="${c.href}">
         <span class="lp-cat__media">${c.graphic ? ui.graphic(c.graphic) : ui.img(ctx, c.img, { alt: '', pos: c.pos })}</span>
-        <span class="lp-cat__body"><span class="lp-cat__icon">${icon(c.ico)}</span><strong>${c.title}</strong><span>${c.text}</span><em>${c.meta}</em></span>
+        <span class="lp-cat__body"><span class="lp-cat__sticker">${c.meta}</span><strong>${c.title}</strong><span>${c.text}</span></span>
         <span class="lp-cat__go">${icon('arrow-right')}</span>
       </a></li>`)}</ul>
     </div>
@@ -98,7 +98,7 @@ function home(ctx, p) {
       </div>
       <div>
         <header class="section__head lp-head" data-reveal><p class="eyebrow">${glyph.star()} Why Choose STEM Space?</p><h2 class="section__title">Real skills. Real confidence. Real fun.</h2></header>
-        <ul class="lp-why__list">${org.why.map((w) => html`<li data-reveal><span class="lp-why__icon">${icon(w.icon)}</span><p>${w.text}</p></li>`)}</ul>
+        <ol class="lp-why__list">${org.why.map((w, i) => html`<li data-reveal><span class="lp-why__n" aria-hidden="true">${i + 1}</span><p>${w.text}</p></li>`)}</ol>
         <p class="lp-why__foot" data-reveal>${org.missionShort} <a class="textlink" href="mission.html">Read our mission ${icon('arrow-right', { size: 16 })}</a></p>
       </div>
     </div>
@@ -162,13 +162,20 @@ function home(ctx, p) {
 
   <section class="section section--quote lp-quote"><div class="container">${ui.quote(ctx, p.quote)}</div></section>
 
+  <section class="section section--tint lp-partners">
+    <div class="container">
+      <header class="section__head lp-head lp-head--row" data-reveal><div><p class="eyebrow">${glyph.star()} Where we learn &amp; build</p><h2 class="section__title">Proud to work with</h2></div><p class="section__intro">Schools, colleges, churches and a statewide space-grant program help us bring hands-on STEM to more Maryland kids.</p></header>
+      ${ui.partners(ctx, { cls: 'lp-partner-list' })}
+    </div>
+  </section>
+
   <section class="section section--plain lp-involved">
     <div class="container">
       <header class="section__head lp-head lp-head--center" data-reveal><p class="eyebrow">${glyph.star()} Get involved</p><h2 class="section__title">Help more kids discover STEM</h2></header>
       <ul class="lp-involved__grid">
-        <li data-reveal><a href="volunteer.html"><span class="lp-involved__icon">${icon('hand')}</span><strong>Volunteer with STEM Space</strong><span>Share your STEM skills with the next generation.</span><em>Reach Out ${icon('arrow-right', { size: 16 })}</em></a></li>
-        <li data-reveal><a href="donate.html"><span class="lp-involved__icon">${icon('heart')}</span><strong>Donate to STEM Space!</strong><span>Help make hands-on STEM learning accessible to all kids in our community.</span><em>Give today ${icon('arrow-right', { size: 16 })}</em></a></li>
-        <li data-reveal><a href="contract-services.html"><span class="lp-involved__icon">${icon('school')}</span><strong>Contracted STEM Education Programs</strong><span>Bring STEM Space programs to your school or organization.</span><em>Learn more ${icon('arrow-right', { size: 16 })}</em></a></li>
+        <li data-reveal><a href="volunteer.html"><span class="lp-involved__media">${ui.img(ctx, 'mission-team', { alt: '' })}</span><strong>Volunteer with STEM Space</strong><span>Share your STEM skills with the next generation.</span><em>Reach Out ${icon('arrow-right', { size: 16 })}</em></a></li>
+        <li data-reveal><a href="donate.html"><span class="lp-involved__media">${ui.img(ctx, 'fll-award-crowd', { alt: '' })}</span><strong>Donate to STEM Space!</strong><span>Help make hands-on STEM learning accessible to all kids in our community.</span><em>Give today ${icon('arrow-right', { size: 16 })}</em></a></li>
+        <li data-reveal><a href="contract-services.html"><span class="lp-involved__media">${ui.img(ctx, 'contract-classroom', { alt: '' })}</span><strong>Contracted STEM Education Programs</strong><span>Bring STEM Space programs to your school or organization.</span><em>Learn more ${icon('arrow-right', { size: 16 })}</em></a></li>
       </ul>
     </div>
   </section>`;
@@ -180,6 +187,7 @@ export default {
   tagline: 'Bright, playful & parent-first',
   summary: 'The STEM Space flyer system — blue panels, pink pills, framed photos and the logo’s star-and-dot confetti — turned into a warm, conversion-focused website for parents.',
   themeColor: '#005E80',
+  iconWeight: 'bold',
   preload: ['poppins-latin-800-normal.woff2', 'poppins-latin-400-normal.woff2'],
   header: (ctx) => header(ctx, { cls: 'lp-header', logo: 'color' }),
   footer: (ctx) => footer(ctx, { cls: 'lp-footer', logo: 'white' }),

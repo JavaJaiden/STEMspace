@@ -40,16 +40,30 @@ export const org = {
   missionShort: 'At STEM Space, we are dedicated to providing high-quality STEM and technology education in a hands-on, small-group environment.',
 };
 
+// Quotes from the live site. `role` and `alt` are new copy: a one-line factual
+// descriptor and alt text for the public-domain portrait (src/data/portraits.json).
 export const quotes = {
-  tesla: { text: 'I do not think there is any thrill that can go through the human heart like that felt by the inventor as he sees some creation of the brain unfolding to success.', by: 'Nikola Tesla' },
-  edison: { text: "I have not failed 10,000 times — I've just found 10,000 ways that won't work.", by: 'Thomas Edison' },
-  archimedes: { text: 'Give me a lever long enough and a fulcrum on which to place it, and I shall move the world.', by: 'Archimedes' },
-  wiles: { text: "Just because we can't find a solution, it doesn't mean there isn't one.", by: 'Andrew Wiles' },
-  davinci: { text: 'Learning never exhausts the mind.', by: 'Leonardo Da Vinci' },
-  descartes: { text: 'It is not enough to have a good mind; the main thing is to use it well.', by: 'René Descartes' },
-  jackson: { text: 'We have to do something like this to get them interested in science. Sometimes they don’t think they can do it, but they can.', by: 'Mary Jackson' },
-  hypatia: { text: 'Reserve your right to think, for even to think wrongly is better than not to think at all.', by: 'Hypatia' },
+  tesla: { text: 'I do not think there is any thrill that can go through the human heart like that felt by the inventor as he sees some creation of the brain unfolding to success.', by: 'Nikola Tesla', role: 'Inventor and electrical engineer', alt: 'Nikola Tesla sits reading in his Colorado Springs laboratory while huge electrical discharges arc from his magnifying transmitter overhead' },
+  edison: { text: "I have not failed 10,000 times — I've just found 10,000 ways that won't work.", by: 'Thomas Edison', role: 'Inventor', alt: 'A young Thomas Edison seated beside his tinfoil phonograph' },
+  archimedes: { text: 'Give me a lever long enough and a fulcrum on which to place it, and I shall move the world.', by: 'Archimedes', role: 'Mathematician and inventor, c. 287–212 BC', alt: 'Painting of Archimedes deep in thought at a desk with a globe, books and geometry instruments' },
+  wiles: { text: "Just because we can't find a solution, it doesn't mean there isn't one.", by: 'Andrew Wiles', role: 'Mathematician who proved Fermat’s Last Theorem' },
+  davinci: { text: 'Learning never exhausts the mind.', by: 'Leonardo Da Vinci', role: 'Artist, engineer and inventor', alt: 'Red chalk drawing believed to be a self-portrait of Leonardo da Vinci in old age' },
+  descartes: { text: 'It is not enough to have a good mind; the main thing is to use it well.', by: 'René Descartes', role: 'Philosopher and mathematician', alt: 'Portrait of René Descartes in a black coat with a white collar' },
+  jackson: { text: 'We have to do something like this to get them interested in science. Sometimes they don’t think they can do it, but they can.', by: 'Mary Jackson', role: 'NASA’s first Black female engineer', alt: 'Mary Jackson examines a model inside a wind tunnel at NASA Langley Research Center' },
+  hypatia: { text: 'Reserve your right to think, for even to think wrongly is better than not to think at all.', by: 'Hypatia', role: 'Mathematician and astronomer of Alexandria', alt: 'Drawing of Hypatia of Alexandria in profile, her hair gathered in a band' },
 };
+
+// Partners and venues named on the live site (role lines are new copy).
+export const partners = [
+  { name: 'Maryland Space Grant Consortium', role: 'Partner on the Space Team’s research-balloon mission', href: 'space-team.html' },
+  { name: 'Anne Arundel Community College', role: 'Space Team home base, CALT Building', href: 'space-team.html' },
+  { name: 'FIRST LEGO League', role: 'Discover, Explore and Challenge teams', href: 'programs.html?type=fll' },
+  { name: 'Mount Saint Joseph High School', role: 'Host of the Gael Robotics Workshop', href: 'summer-programs.html' },
+  { name: 'Jenkins Memorial Church', role: 'Home base in Pasadena: classes and FLL teams', href: 'contact.html' },
+  { name: 'Severna Park United Methodist Church', role: 'Summer camp location', href: 'summer-programs.html' },
+  { name: 'Mt. Zion United Methodist Church', role: 'Summer camp location in Highland', href: 'summer-programs.html' },
+  { name: 'Executive Office Building, Rockville', role: 'Rockville Robotics Scrimmage venue', href: 'fll-scrimmage-and-workshop.html' },
+];
 
 // Homepage slideshow on the live site (artwork has the text baked in).
 export const banners = [

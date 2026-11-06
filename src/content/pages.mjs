@@ -636,10 +636,10 @@ export const pageBySlug = Object.fromEntries(pages.map((p) => [p.slug, p]));
 
 // Registration hub entries (new page assembled from existing links).
 export const registerOptions = [
-  { title: 'Summer Enrichment camps & workshops', text: 'Maker, Robotics, Engineering, LEGO Robotics, 3D Printing, FLL Robotics Workshop and Skylab.', href: 'summerregistration.html', icon: 'sun', meta: 'Grades 1–8 · $300–$325/week' },
-  { title: 'After-school courses', text: 'Game Development Class and 3D Modeling with Onshape (CAD) Class.', href: 'afterschool-courses-register.html', icon: 'code', meta: 'Grades 7–12 · from $125/season' },
-  { title: 'FIRST LEGO League teams', text: 'Discover (ages 4–6), Explore (grades 1–3) and Challenge (grades 4–8) teams at Jenkins Memorial Church.', href: 'jenkinsrobotics.html', icon: 'robot', meta: 'Ages 4 – grade 8 · from $170/season' },
-  { title: 'Space Research Team', text: 'High school payload team for the Fall 2026 high-altitude balloon mission.', href: org.links.spaceTeamStore, icon: 'rocket', meta: 'Grades 9–12 · $500', external: true },
-  { title: 'Math tutoring', text: 'Book a one-on-one virtual session with a STEM Space tutor.', href: org.links.setmore, icon: 'calc', meta: 'Grades 2–12 · $55/session', external: true },
-  { title: 'Rockville Robotics Scrimmage', text: 'Register your FLL team for the 3rd Annual Rockville Robotics Scrimmage & Workshop — Nov 22, 2026.', href: 'fllscrimmageregister.html', icon: 'trophy', meta: 'Maryland FLL teams · $65/team' },
+  { title: 'Summer Enrichment camps & workshops', text: 'Maker, Robotics, Engineering, LEGO Robotics, 3D Printing, FLL Robotics Workshop and Skylab.', href: 'summerregistration.html', icon: 'sun', img: 'lunar-arena', meta: 'Grades 1–8 · $300–$325/week' },
+  { title: 'After-school courses', text: 'Game Development Class and 3D Modeling with Onshape (CAD) Class.', href: 'afterschool-courses-register.html', icon: 'code', img: 'game-dev-art', meta: 'Grades 7–12 · from $125/season' },
+  { title: 'FIRST LEGO League teams', text: 'Discover (ages 4–6), Explore (grades 1–3) and Challenge (grades 4–8) teams at Jenkins Memorial Church.', href: 'jenkinsrobotics.html', icon: 'robot', img: 'fll-spike-build', meta: 'Ages 4 – grade 8 · from $170/season' },
+  { title: 'Space Research Team', text: 'High school payload team for the Fall 2026 high-altitude balloon mission.', href: org.links.spaceTeamStore, icon: 'rocket', img: 'balloon-launch', imgPos: '50% 30%', meta: 'Grades 9–12 · $500', external: true },
+  { title: 'Math tutoring', text: 'Book a one-on-one virtual session with a STEM Space tutor.', href: org.links.setmore, icon: 'calc', graphic: 'math', meta: 'Grades 2–12 · $55/session', external: true },
+  { title: 'Rockville Robotics Scrimmage', text: 'Register your FLL team for the 3rd Annual Rockville Robotics Scrimmage & Workshop — Nov 22, 2026.', href: 'fllscrimmageregister.html', icon: 'trophy', img: 'fll-cheer', meta: 'Maryland FLL teams · $65/team' },
 ];

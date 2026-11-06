@@ -84,7 +84,7 @@ export const renderers = {
       })}
       ${sec(ctx, {
         tone: 'tint', eyebrow: 'Why Choose STEM Space?', title: 'Learning by doing, together', // new copy (title)
-        content: html`<ul class="why">${org.why.map((w) => html`<li class="why__item" data-reveal><span class="why__icon">${icon(w.icon)}</span><p>${w.text}</p></li>`)}</ul>
+        content: html`${ui.whyList(ctx, org.why)}
           <p class="why__foot" data-reveal>${org.instructors}</p>`,
       })}
       ${quoteSec(ctx, p.quote)}
@@ -125,7 +125,7 @@ export const renderers = {
           <div class="prose">
             <h2 class="h3">Key Details:</h2>
             ${ui.checkList(ctx, p.keyDetails)}
-            <ul class="features">${p.features.map((f) => html`<li class="feature" data-reveal><span class="feature__icon">${icon(f.icon)}</span><div><h3>${f.title}</h3><p>${f.text}</p></div></li>`)}</ul>
+            <ul class="features">${p.features.map((f, i) => html`<li class="feature" data-reveal><span class="feature__n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><div><h3>${f.title}</h3><p>${f.text}</p></div></li>`)}</ul>
             <p class="lede">${p.flyerNote}</p>
           </div>
           ${detailCard(ctx, { price: p.price, priceUnit: p.priceUnit, rows: [['Grades', '2–12 · All Levels'], ['Format', 'Live, one-on-one video sessions'], ['Scheduling', 'Flexible']], register: p.book.href, registerLabel: p.book.label, external: true, note: p.book.note })}
@@ -145,7 +145,7 @@ export const renderers = {
         content: html`<div class="split split--detail">
           <div class="prose">
             ${p.body.map((t, i) => html`<p class="${i === 0 ? 'lede' : ''}">${t}</p>`)}
-            ${p.flyerExtras ? html`<ul class="features features--compact">${p.flyerExtras.map((t) => html`<li class="feature" data-reveal><span class="feature__icon">${icon('check-circle')}</span><div><p>${t}</p></div></li>`)}</ul>` : ''}
+            ${p.flyerExtras ? ui.checkList(ctx, p.flyerExtras, { cls: 'checks--extras' }) : ''}
             ${p.requirements ? html`<div class="callout" data-reveal><h2 class="h4">${icon('monitor', { size: 20 })} ${p.requirementsTitle}</h2>${ui.checkList(ctx, p.requirements)}<p class="callout__note">${p.requirementsNote}</p></div>` : ''}
           </div>
           ${detailCard(ctx, { title: 'Key Details:', price: p.price, priceUnit: p.priceUnit, rows: p.keyDetails, register: p.register, note: html`Questions? <a href="mailto:${ctx.org.email}">${ctx.org.email}</a>` })}
@@ -314,13 +314,13 @@ export const renderers = {
       ${sec(ctx, {
         content: html`<div class="split split--support">
           <article class="hours-card" data-reveal>
-            <span class="hours-card__icon">${icon('users')}</span>
+            <p class="hours-card__kicker">Office hours</p>
             <h2 class="h3">${p.officeHours.title}</h2>
             <p>${p.officeHours.text}</p>
             <span class="btn btn--disabled" aria-disabled="true">${p.officeHours.status}</span>
           </article>
           <article class="assist-card" data-reveal>
-            <span class="hours-card__icon">${icon('mail')}</span>
+            <p class="hours-card__kicker">Coaches’ help desk</p>
             <h2 class="h3">${p.assist.title}</h2>
             <p>Email <a href="mailto:${p.assist.email}">${p.assist.email}</a></p>
             ${ui.btn(ctx, { label: p.assist.button, href: `mailto:${p.assist.email.toLowerCase()}`, ico: 'mail' })}
@@ -353,7 +353,7 @@ export const renderers = {
     return html`
       ${hero(ctx, { eyebrow: 'Get involved', title: p.title, lead: p.lead, img: p.img, cls: 'phero--volunteer',
         actions: ui.btn(ctx, { label: p.button.label, href: p.button.href, size: 'lg' }) })}
-      ${sec(ctx, { tone: 'tint', content: html`<ul class="why why--three">${ctx.org.why.slice(0, 3).map((w) => html`<li class="why__item" data-reveal><span class="why__icon">${icon(w.icon)}</span><p>${w.text}</p></li>`)}</ul>` })}`;
+      ${sec(ctx, { tone: 'tint', eyebrow: 'Why volunteers join us', title: 'Small groups, real projects, real mentors', content: ui.whyList(ctx, ctx.org.why.slice(0, 3), { cls: 'why--three' }) })}`;
   },
 
   donate(ctx, p) {
@@ -361,7 +361,7 @@ export const renderers = {
     return html`
       ${hero(ctx, { eyebrow: 'Support STEM Space', title: p.title, lead: p.lead, img: p.img, cls: 'phero--donate',
         actions: html`${ui.btn(ctx, { label: p.button.label, href: p.button.href, size: 'lg', ico: 'heart' })}${ui.btn(ctx, { label: 'Contact Us', href: 'contact.html', variant: 'ghost' })}` })}
-      ${sec(ctx, { tone: 'tint', eyebrow: 'Your impact', title: 'What your support makes possible', content: html`<p class="section__intro" data-reveal>${ctx.org.missionShort}</p><ul class="why">${ctx.org.why.map((w) => html`<li class="why__item" data-reveal><span class="why__icon">${icon(w.icon)}</span><p>${w.text}</p></li>`)}</ul>` })}`;
+      ${sec(ctx, { tone: 'tint', eyebrow: 'Your impact', title: 'What your support makes possible', content: html`<p class="section__intro" data-reveal>${ctx.org.missionShort}</p>${ui.whyList(ctx, ctx.org.why)}` })}`;
   },
 
   contract(ctx, p) {
@@ -396,7 +396,7 @@ export const renderers = {
     return html`
       ${hero(ctx, { eyebrow: 'Registration', title: p.title, lead: p.lead, cls: 'phero--register' })}
       ${sec(ctx, { content: html`<ul class="reg-grid">${ctx.registerOptions.map((r) => html`<li class="reg" data-reveal><a href="${r.href}"${attrs(r.external ? { target: '_blank', rel: 'noopener' } : {})}>
-        <span class="reg__icon">${icon(r.icon)}</span>
+        <span class="reg__media">${r.graphic ? ui.graphic(r.graphic) : ui.img(ctx, r.img, { alt: '', pos: r.imgPos })}</span>
         <span class="reg__meta">${r.meta}</span>
         <strong class="reg__title">${r.title}</strong>
         <span class="reg__text">${r.text}</span>

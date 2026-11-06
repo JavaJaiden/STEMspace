@@ -1,0 +1,128 @@
+{
+  "tesla": {
+    "caption": "Nikola Tesla in his Colorado Springs laboratory, 1899 (multiple exposure)",
+    "credit": "Dickenson V. Alley, Century Magazine",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Nikola_Tesla%2C_with_his_equipment_EDIT.jpg",
+    "files": {
+      "small": {
+        "src": "tesla-800.webp",
+        "w": 800,
+        "h": 508
+      },
+      "large": {
+        "src": "tesla-1440.webp",
+        "w": 1440,
+        "h": 914
+      }
+    }
+  },
+  "edison": {
+    "caption": "Thomas Edison with his phonograph, c. 1877",
+    "credit": "Levin C. Handy",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Edison_and_phonograph_edit1.jpg",
+    "files": {
+      "small": {
+        "src": "edison-800.webp",
+        "w": 800,
+        "h": 807
+      },
+      "large": {
+        "src": "edison-1440.webp",
+        "w": 1440,
+        "h": 1452
+      }
+    }
+  },
+  "archimedes": {
+    "caption": "Archimedes Thoughtful, 1620",
+    "credit": "Domenico Fetti",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Domenico-Fetti_Archimedes_1620.jpg",
+    "files": {
+      "small": {
+        "src": "archimedes-800.webp",
+        "w": 800,
+        "h": 832
+      },
+      "large": {
+        "src": "archimedes-1364.webp",
+        "w": 1364,
+        "h": 1418
+      }
+    }
+  },
+  "davinci": {
+    "caption": "Presumed self-portrait of Leonardo da Vinci, red chalk, c. 1512",
+    "credit": "Leonardo da Vinci",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_presumed_self-portrait_-_WGA12798.jpg",
+    "files": {
+      "small": {
+        "src": "davinci-720.webp",
+        "w": 720,
+        "h": 732
+      },
+      "large": {
+        "src": "davinci-1100.webp",
+        "w": 1100,
+        "h": 1118
+      }
+    }
+  },
+  "descartes": {
+    "caption": "Portrait of René Descartes",
+    "credit": "After Frans Hals",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Frans_Hals_-_Portret_van_Ren%C3%A9_Descartes.jpg",
+    "files": {
+      "small": {
+        "src": "descartes-800.webp",
+        "w": 800,
+        "h": 803
+      },
+      "large": {
+        "src": "descartes-817.webp",
+        "w": 817,
+        "h": 820
+      }
+    }
+  },
+  "jackson": {
+    "caption": "Mary Jackson in a wind tunnel at NASA Langley Research Center, 1977",
+    "credit": "NASA",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Mary_Jackson_in_a_wind_tunnel_with_a_model_at_NASA_Langley.jpg",
+    "files": {
+      "small": {
+        "src": "jackson-800.webp",
+        "w": 800,
+        "h": 674
+      },
+      "large": {
+        "src": "jackson-1440.webp",
+        "w": 1440,
+        "h": 1213
+      }
+    }
+  },
+  "hypatia": {
+    "caption": "Hypatia, imagined portrait, 1908",
+    "credit": "Jules Maurice Gaspard",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Hypatia_portrait.png",
+    "files": {
+      "small": {
+        "src": "hypatia-800.webp",
+        "w": 800,
+        "h": 866
+      },
+      "large": {
+        "src": "hypatia-1082.webp",
+        "w": 1082,
+        "h": 1171
+      }
+    }
+  }
+}

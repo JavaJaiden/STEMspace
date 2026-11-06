@@ -127,9 +127,16 @@ function home(ctx, p) {
 
   <section class="section section--quote bp-quote"><div class="container">${ui.quote(ctx, p.quote)}</div></section>
 
+  <section class="section section--plain bp-partners">
+    <div class="container">
+      <header class="bp-head bp-head--row" data-reveal>${sec(7, 'Collaborators & sites')}<h2 class="section__title">Where the work happens</h2><p class="section__intro">Partners and venues across Maryland, from our home base in Pasadena to the Space Team’s college lab.</p></header>
+      ${ui.partners(ctx, { cls: 'bp-partner-list' })}
+    </div>
+  </section>
+
   <section class="section section--plain bp-involved">
     <div class="container">
-      <header class="bp-head" data-reveal>${sec(7, 'Get involved')}</header>
+      <header class="bp-head" data-reveal>${sec(8, 'Get involved')}</header>
       <ul class="bp-involved__grid">
         <li data-reveal><a href="volunteer.html"><span class="bp-tag">Volunteer</span><strong>Volunteer with STEM Space</strong><span>Share your STEM skills with the next generation of innovators.</span><em>Reach Out ${icon('arrow-right', { size: 16 })}</em></a></li>
         <li data-reveal><a href="donate.html"><span class="bp-tag">Donate</span><strong>Donate to STEM Space!</strong><span>Help make hands-on STEM learning accessible to all kids in our community.</span><em>Give ${icon('arrow-right', { size: 16 })}</em></a></li>
@@ -145,6 +152,7 @@ export default {
   tagline: 'Editorial engineering journal',
   summary: 'A sophisticated, magazine-grade layout on blueprint paper — numbered sections, spec-sheet details, figure captions and red-pen annotations give STEM Space the credibility of a university lab.',
   themeColor: '#F5F2EA',
+  iconWeight: 'light',
   preload: ['archivo-latin-standard-normal.woff2', 'ibm-plex-mono-latin-500-normal.woff2'],
   header: (ctx) => header(ctx, { cls: 'bp-header', logo: 'color' }),
   footer: (ctx) => footer(ctx, { cls: 'bp-footer', logo: 'white' }),

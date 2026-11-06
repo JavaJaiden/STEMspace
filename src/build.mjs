@@ -9,11 +9,12 @@ import { pages, registerOptions } from './content/pages.mjs';
 import * as baseUI from './lib/ui.mjs';
 import { renderers } from './lib/pages.mjs';
 import { shell, trailFor } from './lib/layout.mjs';
-import { glyph } from './lib/icons.mjs';
+import { glyph, setIconWeight } from './lib/icons.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'docs');
 const images = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/images.json'), 'utf8'));
+const portraits = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/portraits.json'), 'utf8'));
 const THEME_IDS = (process.env.THEMES || 'orbit,launchpad,blueprint').split(',');
 const themes = [];
 for (const id of THEME_IDS) themes.push((await import(`./themes/${id}/theme.mjs`)).default);
@@ -23,7 +24,7 @@ const year = new Date().getFullYear();
 const preview = process.env.PREVIEW !== '0';
 
 const baseCtx = {
-  images, alt: site.alt, org: site.org, nav: site.nav, footerNav: site.footerNav, quotes: site.quotes,
+  images, portraits, alt: site.alt, org: site.org, nav: site.nav, footerNav: site.footerNav, quotes: site.quotes, partners: site.partners,
   banners: site.banners, programs: site.programs, programTypes: site.programTypes, stages: site.stages,
   facts: site.facts, scrimmage: site.scrimmage, registerOptions, typeLabel, glyph, year, preview, pages,
 };
@@ -33,6 +34,7 @@ for (const theme of themes) {
   const dir = path.join(OUT, theme.id);
   fs.mkdirSync(dir, { recursive: true });
   const ui = { ...baseUI, ...(theme.ui || {}) };
+  setIconWeight(theme.iconWeight || 'regular');
   for (const page of pages) {
     const ctx = { ...baseCtx, theme, T: theme, ui, page, root: '../' };
     ctx.trail = trailFor(page);
