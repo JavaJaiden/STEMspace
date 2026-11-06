@@ -97,10 +97,12 @@ ${ctx.preview ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<meta 
 ${(theme.preload || []).map((f) => `<link rel="preload" href="${ctx.root}assets/fonts/${f}" as="font" type="font/woff2" crossorigin>`).join('\n')}
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.replace('no-js','js')</script>
+<script>addEventListener('pagereveal',e=>{const v=e.viewTransition;if(v){v.ready.catch(()=>{});v.finished.catch(()=>{});}})</script>
 <script type="application/ld+json">${jsonLd(ctx, page)}</script>
 </head>
 <body class="theme-${theme.id} page-${page.type} page--${page.slug}">
 ${sprite}
+<div class="progress" aria-hidden="true"></div>
 <a class="skip-link" href="#main">Skip to content</a>
 ${head}
 <main id="main" tabindex="-1">

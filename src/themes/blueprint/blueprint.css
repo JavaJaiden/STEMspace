@@ -379,3 +379,30 @@ h1, h2, h3, h4 { font-stretch: 112%; letter-spacing: -0.02em; }
 .bp-footer .form-note { color: rgba(245, 242, 234, .7); }
 .bp-footer .form-status[data-kind="error"] { color: #ff8fb4; }
 .bp-footer .form-status[data-kind="ok"] { color: #a5f3cf; }
+
+/* ── Motion ───────────────────────────────────────────────────────────────── */
+/* Between pages: the next sheet is drawn across the drafting table */
+@keyframes bp-vt-in { from { clip-path: inset(0 100% 0 0); } }
+@keyframes bp-vt-out { to { opacity: .35; } }
+::view-transition-old(root) { animation: bp-vt-out .7s linear both; }
+::view-transition-new(root) { animation: bp-vt-in .75s cubic-bezier(.65, 0, .35, 1) both; }
+/* Plates print in from the top; section rules draw themselves */
+.reveal-ready [data-reveal] .bp-frame img, .reveal-ready [data-reveal].bp-plate img, .reveal-ready [data-reveal] .quote__img { transition: clip-path 1.2s cubic-bezier(.65, 0, .35, 1) .1s, transform .5s var(--ease), filter .3s; }
+.reveal-ready [data-reveal]:not(.is-revealed) .bp-frame img, .reveal-ready [data-reveal].bp-plate:not(.is-revealed) img, .reveal-ready [data-reveal]:not(.is-revealed) .quote__img { clip-path: inset(0 0 100% 0); }
+.bp-sec { position: relative; border-bottom-color: transparent; }
+.bp-sec::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1.5px; height: 1.5px; background: var(--c-ink); transform-origin: 0 50%; transition: transform 1.3s cubic-bezier(.65, 0, .35, 1) .1s; }
+.section--ink .bp-sec::after { background: rgba(245, 242, 234, .6); }
+.reveal-ready [data-reveal]:not(.is-revealed) .bp-sec::after { transform: scaleX(0); }
+@media (prefers-reduced-motion: no-preference) {
+  .bp-masthead { animation: bp-fade .8s ease both; }
+  .bp-hero__fig .bp-frame img { animation: bp-print 1.4s cubic-bezier(.65, 0, .35, 1) .2s both; }
+  .bp-orbit { animation: bp-fade 1.2s ease .9s both; }
+  .bp-callout { animation: bp-pin .65s cubic-bezier(.34, 1.56, .64, 1) both; }
+  .bp-callout--a { animation-delay: 1.25s; } .bp-callout--b { animation-delay: 1.45s; }
+  .bp-hero__lead, .bp-hero__actions { animation: bp-up .8s cubic-bezier(.2, .7, .2, 1) both; }
+  .bp-hero__lead { animation-delay: .6s; } .bp-hero__actions { animation-delay: .75s; }
+}
+@keyframes bp-print { from { clip-path: inset(0 0 100% 0); } }
+@keyframes bp-pin { from { opacity: 0; scale: .5; } }
+@keyframes bp-fade { from { opacity: 0; } }
+@keyframes bp-up { from { opacity: 0; translate: 0 16px; } }

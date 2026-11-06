@@ -6,12 +6,80 @@
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ── Header: scrolled state ───────────────────────────────────────────── */
+  /* ── Header: scrolled state; tucks away while reading down, returns on scroll up ── */
   const header = $('[data-header]');
   if (header) {
-    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
+    let lastY = window.scrollY, ticking = false;
+    const update = () => {
+      const y = window.scrollY;
+      header.classList.toggle('is-scrolled', y > 8);
+      const open = header.querySelector('.is-open') || document.documentElement.classList.contains('has-drawer');
+      if (!open && !header.contains(document.activeElement)) {
+        if (y > lastY + 6 && y > 480) header.classList.add('is-tucked');
+        else if (y < lastY - 6 || y < 120) header.classList.remove('is-tucked');
+      }
+      lastY = y; ticking = false;
+    };
+    update();
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    header.addEventListener('focusin', () => header.classList.remove('is-tucked'));
+  }
+
+  /* ── Page transitions: the clicked card's photo becomes the next page's hero ── */
+  // Cross-document View Transitions (CSS @view-transition) do the animation; this
+  // only names the image the visitor clicked so the browser can morph it.
+  const supportsVT = 'onpageswap' in window && !reduceMotion;
+  if (supportsVT) {
+    const clear = () => $$('[data-vt-tagged]').forEach((el) => { el.style.viewTransitionName = ''; el.removeAttribute('data-vt-tagged'); });
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href]');
+      if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target === '_blank' || a.hasAttribute('download') || a.hasAttribute('data-lightbox')) return;
+      const url = new URL(a.href, location.href);
+      if (url.origin !== location.origin || url.pathname === location.pathname) return;
+      const pic = a.querySelector('img');
+      if (!pic) return;
+      clear();
+      const own = $('.phero__img');
+      if (own) { own.style.viewTransitionName = 'none'; own.setAttribute('data-vt-tagged', ''); }
+      pic.style.viewTransitionName = 'hero-media';
+      pic.setAttribute('data-vt-tagged', '');
+    });
+    window.addEventListener('pageshow', (e) => { if (e.persisted) clear(); });
+    window.addEventListener('pageswap', (e) => { const v = e.viewTransition; if (v) { v.ready.catch(() => {}); v.finished.catch(() => {}); } });
+  }
+
+  /* ── Headlines: words rise out of a mask ───────────────────────────────── */
+  if (!reduceMotion) {
+    const split = (el) => {
+      if (el.dataset.split === 'done') return;
+      let i = 0;
+      const walk = (node) => {
+        [...node.childNodes].forEach((n) => {
+          if (n.nodeType === 3) {
+            const parts = n.textContent.split(/(\s+)/);
+            if (!parts.some((p) => p.trim())) return;
+            const frag = document.createDocumentFragment();
+            parts.forEach((p) => {
+              if (!p) return;
+              if (!p.trim()) { frag.appendChild(document.createTextNode(p)); return; }
+              const w = document.createElement('span'); w.className = 'w';
+              const inner = document.createElement('span'); inner.className = 'w__i'; inner.style.setProperty('--i', i++); inner.textContent = p;
+              w.appendChild(inner); frag.appendChild(w);
+            });
+            n.replaceWith(frag);
+          } else if (n.nodeType === 1 && n.namespaceURI === 'http://www.w3.org/1999/xhtml' && !n.querySelector('svg, img, br')) {
+            walk(n);
+          } else if (n.nodeType === 1) {
+            n.classList.add('w-solid'); n.style.setProperty('--i', i++);
+          }
+        });
+      };
+      walk(el);
+      el.dataset.split = 'done';
+      el.classList.add('is-split');
+    };
+    $$('.phero__title, .ob-hero__title, .lp-hero__title, .bp-hero__title, .section__title, .cta-band__title').forEach(split);
+    requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('is-loaded')));
   }
 
   /* ── Desktop menus ────────────────────────────────────────────────────── */
@@ -259,13 +327,30 @@
     }
   });
 
-  /* ── Reveal on scroll ─────────────────────────────────────────────────── */
+  /* ── Reveal on scroll: items that arrive together cascade in ───────────── */
   const reveals = $$('[data-reveal]');
   if (reveals.length && 'IntersectionObserver' in window && !reduceMotion) {
     document.documentElement.classList.add('reveal-ready');
-    const io = new IntersectionObserver((entries) => entries.forEach((en) => {
-      if (en.isIntersecting) { en.target.classList.add('is-revealed'); io.unobserve(en.target); }
-    }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    const io = new IntersectionObserver((entries) => {
+      const arriving = entries.filter((en) => en.isIntersecting).map((en) => en.target)
+        .sort((a, b) => { const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); return (ra.top - rb.top) || (ra.left - rb.left); });
+      arriving.forEach((el, k) => {
+        el.style.setProperty('--reveal-delay', `${Math.min(k, 8) * 75}ms`);
+        el.classList.add('is-revealed');
+        io.unobserve(el);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     reveals.forEach((el) => io.observe(el));
   }
+
+  /* ── Countdown digits tick ─────────────────────────────────────────────── */
+  if (!reduceMotion) {
+    $$('[data-countdown] [data-cd]').forEach((cell) => {
+      new MutationObserver(() => { cell.classList.remove('is-tick'); void cell.offsetWidth; cell.classList.add('is-tick'); })
+        .observe(cell, { childList: true, characterData: true, subtree: true });
+    });
+  }
+
+  /* ── Mobile drawer items cascade in ────────────────────────────────────── */
+  $$('.drawer__list > li, .drawer__actions > *').forEach((li, i) => li.style.setProperty('--i', i));
 })();

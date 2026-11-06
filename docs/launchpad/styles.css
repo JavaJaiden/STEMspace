@@ -155,7 +155,8 @@ main:focus { outline: none; }
 .pill--muted { background: var(--c-surface-2); color: var(--c-muted); }
 
 /* ── Header & navigation ─────────────────────────────────────────────────── */
-.site-header { position: sticky; top: 0; z-index: 100; height: var(--header-h); display: flex; align-items: center; transition: background .3s, box-shadow .3s, height .3s; }
+.site-header { position: sticky; top: 0; z-index: 100; height: var(--header-h); display: flex; align-items: center; transition: background .3s, box-shadow .3s, transform .5s cubic-bezier(.2, .7, .2, 1); }
+.site-header.is-tucked { transform: translateY(-110%); }
 .site-header__inner { display: flex; align-items: center; gap: 24px; height: 100%; }
 .brand { display: inline-flex; align-items: center; flex: none; text-decoration: none; border-radius: 8px; }
 .brand__logo { width: auto; height: 50px; }
@@ -616,9 +617,43 @@ a[href^="tel:"] { white-space: nowrap; }
 .site-footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 56px; padding-block: 26px; border-top: 1px solid currentColor; border-color: color-mix(in srgb, currentColor 18%, transparent); font-size: .86rem; opacity: .8; }
 .site-footer__bottom p { margin: 0; }
 
-/* Reveal on scroll (only when JS is running and motion is allowed) */
-.reveal-ready [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+/* ── Motion system ───────────────────────────────────────────────────────────
+   Everything here is progressive: without JS, or with reduced motion, the
+   page is simply static. */
+/* Reveal on scroll; items arriving together cascade via --reveal-delay */
+.reveal-ready [data-reveal] { opacity: 0; transform: translateY(22px); transition: opacity .8s var(--ease), transform .9s var(--ease); transition-delay: var(--reveal-delay, 0ms); }
 .reveal-ready [data-reveal].is-revealed { opacity: 1; transform: none; }
+/* Headlines: each word rises out of its own mask */
+.is-split .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .04em .12em; margin: 0 -.04em -.12em; }
+.is-split .w__i, .is-split .w-solid { display: inline-block; transition: transform 1s cubic-bezier(.2, .75, .2, 1), opacity .9s ease; transition-delay: calc(var(--reveal-delay, 0ms) + 120ms + var(--i, 0) * 42ms); }
+.reveal-ready [data-reveal]:not(.is-revealed) .is-split .w__i { transform: translateY(108%); }
+.reveal-ready [data-reveal]:not(.is-revealed) .is-split .w-solid { opacity: 0; transform: translateY(30%); }
+html:not(.is-loaded) .is-split:not([data-reveal] .is-split) .w__i { transform: translateY(108%); }
+html:not(.is-loaded) .is-split:not([data-reveal] .is-split) .w-solid { opacity: 0; transform: translateY(30%); }
+/* Reading progress */
+.progress { position: fixed; inset: 0 0 auto; height: 2px; z-index: 160; pointer-events: none; transform-origin: 0 50%; transform: scaleX(0); background: var(--c-accent); }
+@supports (animation-timeline: scroll()) { .progress { animation: progress linear both; animation-timeline: scroll(root block); } }
+@supports not (animation-timeline: scroll()) { .progress { display: none; } }
+@keyframes progress { to { transform: scaleX(1); } }
+/* Countdown digits tick */
+.countdown__cell span.is-tick { animation: cd-tick .55s cubic-bezier(.2, .7, .2, 1); }
+@keyframes cd-tick { from { transform: translateY(-38%); opacity: .25; } }
+/* Mobile drawer: items cascade in */
+.drawer.is-open .drawer__list > li, .drawer.is-open .drawer__actions > * { animation: drawer-in .55s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(110ms + var(--i, 0) * 38ms); }
+@keyframes drawer-in { from { opacity: 0; transform: translateX(28px); } }
+/* Page-to-page transitions (cross-document View Transitions). The header holds
+   still, the clicked card's photo morphs into the next page's hero; each design
+   version supplies its own root animation. */
+@view-transition { navigation: auto; }
+.site-header { view-transition-name: site-header; }
+.phero__img { view-transition-name: hero-media; }
+::view-transition-group(hero-media) { animation-duration: .7s; animation-timing-function: cubic-bezier(.2, .75, .2, 1); }
+::view-transition-old(hero-media), ::view-transition-new(hero-media) { height: 100%; object-fit: cover; }
+::view-transition-group(site-header) { animation-duration: .5s; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  .progress { display: none; }
+}
 
 /* Small screens */
 @media (max-width: 640px) {
@@ -999,3 +1034,38 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
 .lp-footer .form-note { color: rgba(255, 255, 255, .7); }
 .lp-footer .form-status[data-kind="error"] { color: #ffc2d6; }
 .lp-footer .form-status[data-kind="ok"] { color: #a5f3cf; }
+
+/* ── Motion ───────────────────────────────────────────────────────────────── */
+/* Between pages: the new page springs up into place */
+@keyframes lp-vt-out { to { opacity: 0; translate: 0 -16px; } }
+@keyframes lp-vt-in { from { opacity: 0; translate: 0 40px; } }
+::view-transition-old(root) { animation: lp-vt-out .32s cubic-bezier(.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: lp-vt-in .65s cubic-bezier(.34, 1.3, .64, 1) .04s both; }
+/* Springy reveals */
+.reveal-ready [data-reveal] { transform: translateY(30px) scale(.98); transition-timing-function: ease, cubic-bezier(.34, 1.45, .64, 1); }
+@media (prefers-reduced-motion: no-preference) {
+  .lp-hero__art .lp-frame { animation: lp-pop .95s cubic-bezier(.34, 1.56, .64, 1) both; }
+  .lp-hero__art .lp-frame--a { animation-delay: .12s; }
+  .lp-hero__art .lp-frame--b { animation-delay: .28s; }
+  .lp-hero__art .lp-frame--c { animation-delay: .44s; }
+  .lp-hero__art .lp-sticker { animation: lp-slap .7s cubic-bezier(.34, 1.56, .64, 1) both; }
+  .lp-hero__art .lp-sticker--pink { animation-delay: .85s; }
+  .lp-hero__art .lp-sticker--blue { animation-delay: 1s; }
+  .lp-kicker { animation: lp-up .7s cubic-bezier(.2, .7, .2, 1) .05s both; }
+  .lp-hero__lead, .lp-hero__actions, .lp-hero__facts { animation: lp-up .8s cubic-bezier(.2, .7, .2, 1) both; }
+  .lp-hero__lead { animation-delay: .5s; } .lp-hero__actions { animation-delay: .62s; } .lp-hero__facts { animation-delay: .74s; }
+  .lp-quick { animation: lp-up .9s cubic-bezier(.2, .7, .2, 1) .8s both; }
+}
+@keyframes lp-pop { from { opacity: 0; scale: .72; translate: 0 44px; } }
+@keyframes lp-slap { from { opacity: 0; scale: 1.6; } }
+@keyframes lp-up { from { opacity: 0; translate: 0 26px; } }
+@keyframes lp-drift-a { to { translate: -14px 46px; } }
+@keyframes lp-drift-b { to { translate: 18px -30px; } }
+@keyframes lp-drift-c { to { translate: 8px 70px; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .lp-hero__art .lp-frame--a { animation: lp-pop .95s cubic-bezier(.34, 1.56, .64, 1) .12s both, lp-drift-a linear both; animation-timeline: auto, view(); animation-range: normal, exit 0% exit 100%; }
+    .lp-hero__art .lp-frame--b { animation: lp-pop .95s cubic-bezier(.34, 1.56, .64, 1) .28s both, lp-drift-b linear both; animation-timeline: auto, view(); animation-range: normal, exit 0% exit 100%; }
+    .lp-hero__art .lp-frame--c { animation: lp-pop .95s cubic-bezier(.34, 1.56, .64, 1) .44s both, lp-drift-c linear both; animation-timeline: auto, view(); animation-range: normal, exit 0% exit 100%; }
+  }
+}
