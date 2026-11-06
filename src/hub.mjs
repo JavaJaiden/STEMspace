@@ -12,7 +12,7 @@ const DIRECTIONS = {
   orbit: {
     mood: 'Cinematic, immersive, a little bit NASA',
     bestFor: 'Leading with what makes STEM Space unique: real space research, robotics competitions and big ambitions.',
-    type: 'Space Grotesk headlines · Inter body · Michroma labels (the logo’s letterforms)',
+    type: 'Space Grotesk headlines · Inter body · Michroma labels (wide and technical)',
     color: 'Deep-space navy with glowing pink orbits; brand blue lifted for contrast on dark',
     photo: 'Circular “planet” crops on orbit rings, full-bleed photos under dark scrims',
     moves: ['A photo “planet system” with orbiting student photos and the logo’s pink ring', 'Mission-control countdown to the next event', 'Bento grid of four “missions” and a launch-sequence timeline for the Space Team'],
@@ -44,7 +44,7 @@ const IMPROVEMENTS = [
   ['Flyers turned into real pages', 'Details that only lived inside flyer images (the Rockville scrimmage, Explore/Discover seasons, Game Dev’s “not Chromebook-compatible”) are now readable, searchable text. The flyers are still there to view and download.'],
   ['Live event countdown', 'The 3rd Annual Rockville Robotics Scrimmage (Nov 22, 2026) gets a countdown, an add-to-calendar file and a full event page.'],
   ['Every camp shows when & where', 'Each camp page now lists its 2026 weeks and locations, pulled from the summer schedule, beside a sticky price-and-register card.'],
-  ['Crisp vector logo', 'The logo was a 197×100 px screenshot. It’s been redrawn as SVG (full color, white and navy versions), so it stays sharp at any size.'],
+  ['Crisp vector logo', 'The logo was a 197×100 px screenshot. It’s been traced into SVG from the largest copy on your site (the Space Team flyer): the same lettering and rocket, sharp at any size, in color, white and navy versions plus a rocket app icon.'],
   ['Hidden pages surfaced', 'Donate, FAQ, Contract Services and two past-event pages existed but weren’t linked. They’re now in the navigation, footer or events archive.'],
   ['Accessible by default', 'Meaningful alt text instead of “Picture”, keyboard-friendly menus, skip link, focus states, reduced-motion support and AA contrast.'],
   ['Fast & search-friendly', '2.7 MB of optimized WebP images (down from ~15 MB), self-hosted fonts, no frameworks, plus page descriptions and structured data for programs, events and FAQs.'],
@@ -70,7 +70,7 @@ function cov() {
 
 function inlineLogo() {
   const svg = fs.readFileSync(path.join(ROOT, 'docs/assets/brand/stem-space-logo.svg'), 'utf8');
-  return svg.replace(/#05577A/g, 'currentColor').replace('<svg ', '<svg class="hub-logo" ').replace('role="img" aria-labelledby="t"><title id="t">STEM Space</title>', 'role="img" aria-label="STEM Space">');
+  return svg.replace(/fill="(#[0-9A-F]{6})"/g, (m, c) => (c === '#EB3573' ? m : 'fill="currentColor"')).replace('<svg ', '<svg class="hub-logo" ').replace('role="img" aria-labelledby="t"><title id="t">STEM Space</title>', 'role="img" aria-label="STEM Space">');
 }
 
 export function buildHub({ themes, pages, mode = 'site' }) {

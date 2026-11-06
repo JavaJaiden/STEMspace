@@ -9,11 +9,8 @@
     "check": "node scripts/check-coverage.mjs",
     "shots": "node scripts/screenshots.cjs --out .cache/shots",
     "hub-shots": "node scripts/hub-shots.cjs",
+    "logo": "python3 scripts/trace-logo.py && node scripts/brand-rasters.cjs",
     "serve": "python3 -m http.server 8080 --directory docs"
-  },
-  "devDependencies": {
-    "@fontsource/michroma": "5.1.0",
-    "opentype.js": "1.3.4"
   },
   "engines": { "node": ">=20" }
 }
