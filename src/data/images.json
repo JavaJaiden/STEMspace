@@ -1,0 +1,320 @@
+{
+ "banner-everyone": {
+  "w": 1280,
+  "h": 720,
+  "kind": "banner",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/summer-camp-registration-10.png"
+ },
+ "banner-register": {
+  "w": 1280,
+  "h": 720,
+  "kind": "banner",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/summer-camp-registration-11.png"
+ },
+ "banner-stem-day": {
+  "w": 1280,
+  "h": 720,
+  "kind": "banner",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/summer-camp-registration-7.png"
+ },
+ "mission-payload-red": {
+  "w": 800,
+  "h": 533,
+  "kind": "photo",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/image.png"
+ },
+ "mission-payload-gold": {
+  "w": 600,
+  "h": 800,
+  "kind": "photo",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/1733338458700.jpg"
+ },
+ "mission-fll-event": {
+  "w": 800,
+  "h": 602,
+  "kind": "photo",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/1731281381389-1.jpg"
+ },
+ "mission-trophy": {
+  "w": 620,
+  "h": 827,
+  "kind": "photo",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/1739942302528.jpg"
+ },
+ "mission-team": {
+  "w": 800,
+  "h": 600,
+  "kind": "photo",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/20240202-201622.jpg"
+ },
+ "lunar-arena": {
+  "w": 736,
+  "h": 552,
+  "kind": "photo",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/published/img-20250807-131418132-1.jpg"
+ },
+ "cardboard-rocket": {
+  "w": 799,
+  "h": 601,
+  "kind": "photo",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/published/img-4958-1.jpeg"
+ },
+ "robot-wide": {
+  "w": 835,
+  "h": 462,
+  "kind": "photo",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/published/img-20250807-133139919-4.jpg"
+ },
+ "robot-close": {
+  "w": 1097,
+  "h": 824,
+  "kind": "photo",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/published/img-20250807-133139919-4_4.jpg"
+ },
+ "fll-table-laptop": {
+  "w": 1062,
+  "h": 797,
+  "kind": "photo",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/published/img-20251101-170504712-hdr-1-1.jpg"
+ },
+ "spike-mat": {
+  "w": 696,
+  "h": 393,
+  "kind": "photo",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/published/img-20251117-173229144-1.jpg"
+ },
+ "printed-robot": {
+  "w": 617,
+  "h": 336,
+  "kind": "photo",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/published/img-20240305-224628288.jpg"
+ },
+ "skylab-payload": {
+  "w": 505,
+  "h": 283,
+  "kind": "photo",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/published/img-7472.jpg"
+ },
+ "balloon-launch": {
+  "w": 449,
+  "h": 763,
+  "kind": "photo",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/published/20240316-092027.jpg"
+ },
+ "contract-classroom": {
+  "w": 1065,
+  "h": 490,
+  "kind": "photo",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/published/img-4820.jpeg"
+ },
+ "fll-workshop": {
+  "w": 1063,
+  "h": 800,
+  "kind": "photo",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/img-20251025-164855687_orig.jpg"
+ },
+ "fll-award-crowd": {
+  "w": 822,
+  "h": 373,
+  "kind": "photo",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/published/screenshot-2026-06-20-010749.png"
+ },
+ "fll-challenge-laptop": {
+  "w": 301,
+  "h": 224,
+  "kind": "photo",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/published/screenshot-2026-06-20-011032.png"
+ },
+ "fll-explore-kids": {
+  "w": 295,
+  "h": 266,
+  "kind": "photo",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/published/screenshot-2026-08-17-173433.png"
+ },
+ "wedo-tablet": {
+  "w": 583,
+  "h": 437,
+  "kind": "photo",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/published/screenshot-2026-01-14-004716.png"
+ },
+ "gael-breadboard": {
+  "w": 774,
+  "h": 218,
+  "kind": "photo",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/published/screenshot-2026-02-02-134634.png"
+ },
+ "game-dev-art": {
+  "w": 620,
+  "h": 270,
+  "kind": "photo",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/editor/360-f-229737620-zlyh8twc5b8giy3k1yetotfmlvsc9opz.jpg"
+ },
+ "fll-cheer": {
+  "w": 468,
+  "h": 312,
+  "kind": "photo",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/header-image-1_orig.jpg"
+ },
+ "fll-robot-build": {
+  "w": 832,
+  "h": 619,
+  "kind": "photo",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/screenshot-2025-09-24-005223_orig.png"
+ },
+ "fll-spike-build": {
+  "w": 607,
+  "h": 375,
+  "kind": "photo",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/screenshot-2025-09-24-005449_orig.png"
+ },
+ "camp2025-lunar": {
+  "w": 314,
+  "h": 252,
+  "kind": "photo",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/published/screenshot-2025-05-28-003950.png"
+ },
+ "camp2025-jungle": {
+  "w": 315,
+  "h": 254,
+  "kind": "photo",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/published/screenshot-2025-05-28-004526.png"
+ },
+ "staff-ryan": {
+  "w": 305,
+  "h": 384,
+  "kind": "person",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/editor/img-1283.jpg"
+ },
+ "staff-owen": {
+  "w": 302,
+  "h": 353,
+  "kind": "person",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/published/image.jpg"
+ },
+ "staff-kit": {
+  "w": 303,
+  "h": 303,
+  "kind": "person",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/published/screenshot-20260818-185100.png"
+ },
+ "staff-nevaeh": {
+  "w": 267,
+  "h": 308,
+  "kind": "person",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/published/img-20260723-161609140.jpg"
+ },
+ "staff-colby": {
+  "w": 276,
+  "h": 276,
+  "kind": "person",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/published/1780946576698.jpg"
+ },
+ "staff-peter": {
+  "w": 268,
+  "h": 267,
+  "kind": "person",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/published/image-14.png"
+ },
+ "staff-rajit": {
+  "w": 275,
+  "h": 366,
+  "kind": "person",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/published/img-4958.jpg"
+ },
+ "coach-owen": {
+  "w": 272,
+  "h": 272,
+  "kind": "person",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/editor/1664816492883.jpg"
+ },
+ "coach-kit": {
+  "w": 271,
+  "h": 271,
+  "kind": "person",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/editor/screenshot-2025-06-17-213014.png"
+ },
+ "coach-ryan": {
+  "w": 272,
+  "h": 270,
+  "kind": "person",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/editor/screenshot-20250217-142335-2-2.png"
+ },
+ "flyer-summer-front": {
+  "w": 618,
+  "h": 800,
+  "kind": "flyer",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/camp_orig.png"
+ },
+ "flyer-summer-back": {
+  "w": 618,
+  "h": 800,
+  "kind": "flyer",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/camp-1_orig.png"
+ },
+ "flyer-cad": {
+  "w": 618,
+  "h": 800,
+  "kind": "flyer",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/cad-class-flyer_orig.png"
+ },
+ "flyer-gamedev": {
+  "w": 618,
+  "h": 800,
+  "kind": "flyer",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/game-development-flyer_orig.png"
+ },
+ "flyer-math": {
+  "w": 618,
+  "h": 800,
+  "kind": "flyer",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/math-tutoring-flyer_orig.png"
+ },
+ "flyer-fll-challenge": {
+  "w": 618,
+  "h": 800,
+  "kind": "flyer",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/fllflyer-3_orig.png"
+ },
+ "flyer-fll-discover": {
+  "w": 618,
+  "h": 800,
+  "kind": "flyer",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/fll-discover-flyer_orig.png"
+ },
+ "flyer-fll-explore": {
+  "w": 816,
+  "h": 1056,
+  "kind": "flyer",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/poster-1x-1_orig.png"
+ },
+ "flyer-rockville": {
+  "w": 618,
+  "h": 800,
+  "kind": "flyer",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/rockville-robotics-scrimmage-flyer-email-version_orig.png"
+ },
+ "flyer-space-team": {
+  "w": 1200,
+  "h": 1553,
+  "kind": "flyer",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/s402267848640700394_p8_i2_w1545.png"
+ },
+ "flyer-camp2025-front": {
+  "w": 618,
+  "h": 800,
+  "kind": "flyer",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/1_orig.png"
+ },
+ "flyer-camp2025-back": {
+  "w": 618,
+  "h": 800,
+  "kind": "flyer",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/2_orig.png"
+ },
+ "flyer-fll-info-night": {
+  "w": 618,
+  "h": 800,
+  "kind": "flyer",
+  "original": "https://www.thestemspace.org/uploads/1/1/9/6/119606850/after_orig.png"
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "generated": "2026-11-06T19:25:12.830Z",
+ "live": "https://www.thestemspace.org",
+ "themes": {
+  "orbit": {
+   "pages": 36,
+   "text": [
+    502,
+    502
+   ],
+   "images": [
+    62,
+    62
+   ],
+   "links": [
+    72,
+    72
+   ],
+   "nav": [
+    684,
+    684
+   ],
+   "footer": [
+    396,
+    396
+   ],
+   "missing": []
+  },
+  "launchpad": {
+   "pages": 36,
+   "text": [
+    502,
+    502
+   ],
+   "images": [
+    62,
+    62
+   ],
+   "links": [
+    72,
+    72
+   ],
+   "nav": [
+    684,
+    684
+   ],
+   "footer": [
+    396,
+    396
+   ],
+   "missing": []
+  },
+  "blueprint": {
+   "pages": 36,
+   "text": [
+    502,
+    502
+   ],
+   "images": [
+    62,
+    62
+   ],
+   "links": [
+    72,
+    72
+   ],
+   "nav": [
+    684,
+    684
+   ],
+   "footer": [
+    396,
+    396
+   ],
+   "missing": []
+  }
+ }
+}
