@@ -26,7 +26,7 @@ Or publish with GitHub Pages: **Settings → Pages → Deploy from a branch →*
 - **Register hub** routing families to the right form (JotForm, Setmore and store links are unchanged).
 - **Rockville Robotics Scrimmage** event page with a live countdown and an add-to-calendar file.
 - **Flyer details as real text.** Information that only lived in flyer images is now readable and searchable; the flyers are still viewable and downloadable.
-- **Vector logo.** The logo file on the live site is a 197×100 px screenshot, so the SVG logo is traced from the largest copy on the site (the Space Research Team flyer, ~450 px wide) with `scripts/trace-logo.py`. It keeps the original lettering and rocket, and overlaps the original artwork by about 96% in both colors. Logo, icon and hub-preview file names carry a content hash (for example `stem-space-logo.d58a057a.svg`), so browsers never show a stale cached copy after an update. `docs/assets/brand/` has color, white and navy versions plus a rocket app icon; `scripts/brand-rasters.cjs` renders the share card and home-screen icon from them.
+- **Vector logo, rebuilt as clean geometry.** The logo file on the live site is a 197×100 px screenshot, so every part of the logo was modelled as geometry and fitted to the largest copy on the site (the Space Research Team flyer). That covers the uniform-stroke lettering, the symmetric rocket, the elliptical orbit swooshes, and the exact stars, triangle and dots. It overlaps the original by about 95% (blue) and 93% (pink), with crisp corners at any size. See [`scripts/logo/`](scripts/logo/README.md). Logo, icon and hub-preview file names carry a content hash (for example `stem-space-logo.d58a057a.svg`), so browsers never show a stale cached copy after an update. `docs/assets/brand/` has color, white and navy versions plus a rocket app icon. `scripts/brand-rasters.cjs` renders the share card and home-screen icon from them.
 - **Accessible.** Meaningful alt text, keyboard-friendly menus and drawer, skip link, visible focus, reduced-motion support and AA contrast. axe-core reports 0 WCAG 2.1 AA violations across all 114 pages (38 per version).
 - **Fast.** No frameworks, 2.7 MB of WebP images (down from about 15 MB), self-hosted fonts, lazy-loaded media. Pages include descriptions, Open Graph tags and schema.org data (organization, event, courses, FAQ, breadcrumbs).
 
@@ -49,7 +49,7 @@ npm run build    # render all versions → run the coverage check → rebuild th
 npm run check    # coverage check only (exits non-zero if anything is missing)
 ```
 
-To change content, edit `src/content/*.mjs` and rebuild; all three versions update together. To regenerate the logo files, run `pip install potracer pillow numpy`, then `python3 scripts/trace-logo.py && node scripts/brand-rasters.cjs`. To refresh images from the live site, run `python3 scripts/optimize-images.py` (needs Pillow). `scripts/screenshots.cjs` and `scripts/hub-shots.cjs` capture screenshots with Playwright.
+To change content, edit `src/content/*.mjs` and rebuild; all three versions update together. To regenerate the logo files, run `pip install shapely`, then `npm run logo` (see `scripts/logo/README.md`; the fitting tools there can refit it from the original artwork). To refresh images from the live site, run `python3 scripts/optimize-images.py` (needs Pillow). `scripts/screenshots.cjs` and `scripts/hub-shots.cjs` capture screenshots with Playwright.
 
 ## Before launch
 

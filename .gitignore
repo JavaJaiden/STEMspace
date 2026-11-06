@@ -2,3 +2,6 @@
 .artifact/
 node_modules/
 .DS_Store
+scripts/logo/*.npy
+scripts/logo/flyer.png
+__pycache__/

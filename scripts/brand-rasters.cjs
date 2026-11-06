@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Renders raster brand assets from the traced SVGs (run after scripts/trace-logo.py):
+// Renders raster brand assets from the logo SVGs (run after scripts/logo/build.py):
 //   docs/assets/brand/og-card.png          1200×630 social share card
 //   docs/assets/brand/apple-touch-icon.png 180×180 home-screen icon
 const fs = require('fs'); const path = require('path'); const { chromium } = require('playwright');

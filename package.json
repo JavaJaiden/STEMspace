@@ -9,7 +9,7 @@
     "check": "node scripts/check-coverage.mjs",
     "shots": "node scripts/screenshots.cjs --out .cache/shots",
     "hub-shots": "node scripts/hub-shots.cjs",
-    "logo": "python3 scripts/trace-logo.py && node scripts/brand-rasters.cjs",
+    "logo": "cd scripts/logo && python3 build.py ../../docs/assets/brand && cd ../.. && node scripts/brand-rasters.cjs",
     "serve": "python3 -m http.server 8080 --directory docs"
   },
   "engines": { "node": ">=20" }

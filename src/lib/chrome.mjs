@@ -4,7 +4,7 @@ import { icon } from './icons.mjs';
 import { fingerprint } from './assets.mjs';
 
 const logoSrc = (ctx, v) => ctx.root + fingerprint(`assets/brand/${v === 'white' ? 'stem-space-logo-white.svg' : 'stem-space-logo.svg'}`);
-export const logo = (ctx, v = 'color', cls = 'brand__logo') => html`<img class="${cls}" src="${logoSrc(ctx, v)}" alt="STEM Space" width="454" height="232">`;
+export const logo = (ctx, v = 'color', cls = 'brand__logo') => html`<img class="${cls}" src="${logoSrc(ctx, v)}" alt="STEM Space" width="450" height="229">`;
 
 const cur = (ctx, href) => (href === `${ctx.page.slug}.html` ? { 'aria-current': 'page' } : {});
 const isCurrentGroup = (ctx, group) => (group.items || []).some((i) => i.href === `${ctx.page.slug}.html` || (i.children || []).some((c) => c.href === `${ctx.page.slug}.html`));
