@@ -387,6 +387,8 @@ a[href^="tel:"] { white-space: nowrap; }
 .archive__chev { margin-left: auto; transition: transform .2s; }
 .archive[open] .archive__chev { transform: rotate(180deg); }
 .archive__body { padding: 0 24px 28px; }
+.archive__virtual { display: flex; gap: 10px; align-items: center; }
+.archive__virtual .icon { color: var(--c-accent-ink); }
 
 /* Resources */
 .resources { list-style: none; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }

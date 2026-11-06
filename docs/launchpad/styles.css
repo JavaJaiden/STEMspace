@@ -404,6 +404,8 @@ a[href^="tel:"] { white-space: nowrap; }
 .archive__chev { margin-left: auto; transition: transform .2s; }
 .archive[open] .archive__chev { transform: rotate(180deg); }
 .archive__body { padding: 0 24px 28px; }
+.archive__virtual { display: flex; gap: 10px; align-items: center; }
+.archive__virtual .icon { color: var(--c-accent-ink); }
 
 /* Resources */
 .resources { list-style: none; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
@@ -858,7 +860,7 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
 .lp-cat a:hover .lp-cat__sticker { transform: rotate(-4deg) translateY(-2px); }
 .lp-cat__body { position: relative; display: grid; gap: 8px; padding: 32px 24px 64px; flex: 1; align-content: start; }
 .lp-cat__body strong { font-size: 1.25rem; line-height: 1.2; }
-.lp-cat__body span { color: var(--c-muted); font-size: .94rem; line-height: 1.55; }
+.lp-cat__body > span:not(.lp-cat__sticker) { color: var(--c-muted); font-size: .94rem; line-height: 1.55; }
 .lp-cat__go { position: absolute; right: 18px; bottom: 18px; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--c-accent-soft); color: var(--c-accent-ink); transition: background .2s, color .2s, transform .2s var(--ease); }
 .lp-cat a:hover .lp-cat__go { background: var(--c-accent-strong); color: #fff; transform: translateX(3px); }
 

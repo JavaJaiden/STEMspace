@@ -456,15 +456,16 @@ export const renderers = {
 
   'archive-interest'(ctx, p) {
     const { ui } = ctx;
+    const noEmoji = (s) => String(s).replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, '').trim();
     return html`
-      ${hero(ctx, { eyebrow: 'Past event', title: p.title, lead: p.intro, cls: 'phero--archive', aside: html`<div class="phero__aside">${ui.flyer(ctx, p.flyer)}</div>` })}
+      ${hero(ctx, { eyebrow: 'Past event', title: p.title, lead: noEmoji(p.intro), cls: 'phero--archive', aside: html`<div class="phero__aside">${ui.flyer(ctx, p.flyer)}</div>` })}
       ${sec(ctx, { width: 'narrow', content: html`
         ${ui.notice(ctx, { title: 'This event has already happened.', text: 'See what’s coming up next on our events page.', actions: html`<p>${ui.btn(ctx, { label: 'STEM Events', href: 'stem-events.html', variant: 'text' })}</p>` })}
         <div class="prose" data-reveal>
           <p>${p.when}</p>
           <ul class="event-meta"><li>${icon('calendar')}<span><small>Dates</small>${p.dates}</span></li><li>${icon('clock')}<span><small>Time</small>${p.time}</span></li><li>${icon('pin')}<span><small>Where</small>${p.where}</span></li></ul>
           <p>${p.meet}</p>
-          <p><strong>💻 ${p.virtual}</strong></p>
+          <p class="archive__virtual">${icon('laptop', { size: 20 })}<strong>${p.virtual}</strong></p>
           <div class="btn-row">${p.buttons.map(([l, h]) => ui.btn(ctx, { label: l, href: h, variant: 'ghost', ico: 'video' }))}</div>
         </div>` })}`;
   },

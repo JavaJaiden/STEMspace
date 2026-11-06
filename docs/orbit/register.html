@@ -95,7 +95,7 @@
 </div>
 <main id="main" tabindex="-1">
 
-      <section class="phero phero--register ob-phero">
+      <section class="phero phero--register ob-phero ob-phero--art">
     <div class="container phero__inner">
       <div class="phero__text">
         <nav class="crumbs" aria-label="Breadcrumb"><ol>
@@ -109,7 +109,26 @@
         <p class="phero__lead">Pick a program to get started. Each registration opens the right form for that program.</p>
         
       </div>
-      
+      <div class="phero__aside ob-phero__art" aria-hidden="true"><svg class="ob-orrery" viewBox="0 0 520 420" focusable="false">
+  <defs>
+    <radialGradient id="obPlanet" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#5fc3ec"/><stop offset=".45" stop-color="#0a5a80"/><stop offset="1" stop-color="#03182a"/></radialGradient>
+    <radialGradient id="obGlow" r="50%"><stop offset="0" stop-color="#46b3e0" stop-opacity=".45"/><stop offset="1" stop-color="#46b3e0" stop-opacity="0"/></radialGradient>
+    <linearGradient id="obArtRing" x1="0" x2="1"><stop offset="0" stop-color="#EC3575" stop-opacity="0"/><stop offset=".4" stop-color="#EC3575"/><stop offset=".75" stop-color="#FF7BA8"/><stop offset="1" stop-color="#EC3575" stop-opacity="0"/></linearGradient>
+  </defs>
+  <circle cx="260" cy="210" r="150" fill="url(#obGlow)"/>
+  <g class="ob-orrery__tilt">
+    <circle class="ob-orrery__path ob-orrery__path--dash" cx="260" cy="210" r="236"/>
+    <circle class="ob-orrery__path" cx="260" cy="210" r="172"/>
+    <circle class="ob-orrery__path" cx="260" cy="210" r="112"/>
+    <g class="ob-orrery__spin ob-orrery__spin--a"><circle cx="496" cy="210" r="7" fill="#ff7ba8"/></g>
+    <g class="ob-orrery__spin ob-orrery__spin--b"><circle cx="88" cy="210" r="5" fill="#cfe8f7"/></g>
+    <g class="ob-orrery__spin ob-orrery__spin--c"><circle cx="260" cy="98" r="4" fill="#46b3e0"/></g>
+  </g>
+  <ellipse cx="260" cy="210" rx="128" ry="34" fill="none" stroke="url(#obArtRing)" stroke-width="3" opacity=".55" transform="rotate(-16 260 210)"/>
+  <circle cx="260" cy="210" r="58" fill="url(#obPlanet)"/>
+  <ellipse cx="260" cy="210" rx="128" ry="34" fill="none" stroke="url(#obArtRing)" stroke-width="3" pathLength="100" stroke-dasharray="50 50" transform="rotate(-16 260 210)"/>
+  <g fill="#fff"><circle cx="62" cy="60" r="1.6"/><circle cx="470" cy="48" r="1.2"/><circle cx="420" cy="372" r="1.6"/><circle cx="96" cy="356" r="1.1"/><circle cx="352" cy="96" r="1"/></g>
+</svg></div>
     </div>
   </section>
       <section class="section">

@@ -10,8 +10,31 @@ const ring = (cls = '') => html`<svg class="${cx('ob-ring', cls)}" viewBox="0 0 
   <defs><linearGradient id="obRingGrad" x1="0" x2="1"><stop offset="0" stop-color="#EC3575" stop-opacity="0"/><stop offset=".35" stop-color="#EC3575"/><stop offset=".7" stop-color="#FF7BA8"/><stop offset="1" stop-color="#EC3575" stop-opacity="0"/></linearGradient></defs>
 </svg>`;
 
+// Text-only page heroes get a small orbital system instead of empty space.
+const orbitArt = () => html`<div class="phero__aside ob-phero__art" aria-hidden="true"><svg class="ob-orrery" viewBox="0 0 520 420" focusable="false">
+  <defs>
+    <radialGradient id="obPlanet" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#5fc3ec"/><stop offset=".45" stop-color="#0a5a80"/><stop offset="1" stop-color="#03182a"/></radialGradient>
+    <radialGradient id="obGlow" r="50%"><stop offset="0" stop-color="#46b3e0" stop-opacity=".45"/><stop offset="1" stop-color="#46b3e0" stop-opacity="0"/></radialGradient>
+    <linearGradient id="obArtRing" x1="0" x2="1"><stop offset="0" stop-color="#EC3575" stop-opacity="0"/><stop offset=".4" stop-color="#EC3575"/><stop offset=".75" stop-color="#FF7BA8"/><stop offset="1" stop-color="#EC3575" stop-opacity="0"/></linearGradient>
+  </defs>
+  <circle cx="260" cy="210" r="150" fill="url(#obGlow)"/>
+  <g class="ob-orrery__tilt">
+    <circle class="ob-orrery__path ob-orrery__path--dash" cx="260" cy="210" r="236"/>
+    <circle class="ob-orrery__path" cx="260" cy="210" r="172"/>
+    <circle class="ob-orrery__path" cx="260" cy="210" r="112"/>
+    <g class="ob-orrery__spin ob-orrery__spin--a"><circle cx="496" cy="210" r="7" fill="#ff7ba8"/></g>
+    <g class="ob-orrery__spin ob-orrery__spin--b"><circle cx="88" cy="210" r="5" fill="#cfe8f7"/></g>
+    <g class="ob-orrery__spin ob-orrery__spin--c"><circle cx="260" cy="98" r="4" fill="#46b3e0"/></g>
+  </g>
+  <ellipse cx="260" cy="210" rx="128" ry="34" fill="none" stroke="url(#obArtRing)" stroke-width="3" opacity=".55" transform="rotate(-16 260 210)"/>
+  <circle cx="260" cy="210" r="58" fill="url(#obPlanet)"/>
+  <ellipse cx="260" cy="210" rx="128" ry="34" fill="none" stroke="url(#obArtRing)" stroke-width="3" pathLength="100" stroke-dasharray="50 50" transform="rotate(-16 260 210)"/>
+  <g fill="#fff"><circle cx="62" cy="60" r="1.6"/><circle cx="470" cy="48" r="1.2"/><circle cx="420" cy="372" r="1.6"/><circle cx="96" cy="356" r="1.1"/><circle cx="352" cy="96" r="1"/></g>
+</svg></div>`;
+
 function pageHero(ctx, o) {
-  return basePageHero(ctx, { ...o, cls: cx(o.cls, 'ob-phero'), mediaExtra: ring('ob-ring--hero') });
+  const bare = !o.img && !o.aside;
+  return basePageHero(ctx, { ...o, cls: cx(o.cls, 'ob-phero', bare && 'ob-phero--art'), mediaExtra: ring('ob-ring--hero'), aside: bare ? orbitArt() : o.aside });
 }
 
 function home(ctx, p) {
@@ -34,7 +57,7 @@ function home(ctx, p) {
     <div class="ob-hero__sky" aria-hidden="true"></div>
     <div class="container ob-hero__inner">
       <div class="ob-hero__text">
-        <p class="ob-telemetry"><span class="ob-telemetry__lead">${org.welcome}</span><span class="ob-telemetry__row" aria-hidden="true"><span>${org.home.locality}, ${org.home.region}</span><span>${org.home.lat.toFixed(4)}° N</span><span>${Math.abs(org.home.lng).toFixed(4)}° W</span></span></p>
+        <p class="ob-telemetry"><span class="ob-telemetry__lead">${org.welcome}</span><span class="ob-telemetry__row" aria-hidden="true"><span>${org.home.locality}, ${org.home.region}</span><span>${org.home.lat.toFixed(4)}° N&nbsp;&nbsp;${Math.abs(org.home.lng).toFixed(4)}° W</span></span></p>
         <h1 class="ob-hero__title">STEM is for <em class="ob-accent">everyone.</em></h1>
         <p class="ob-hero__lead">Enhance your child’s learning with hands-on, small-group STEM and technology education — from a first robot to a real high-altitude research payload.</p>
         <div class="ob-hero__actions">
