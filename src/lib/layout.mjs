@@ -1,5 +1,6 @@
 // Document shell: <head> (SEO, Open Graph, JSON-LD), skip link, header/footer.
 import { html, raw, esc } from './html.mjs';
+import { fingerprint } from './assets.mjs';
 
 const SECTION_TRAIL = {
   about: [['About', 'mission.html']],
@@ -87,8 +88,8 @@ ${ctx.preview ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<meta 
 <meta property="og:url" content="${canonical(ctx, page)}">
 <meta property="og:image" content="${og}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="${ctx.root}assets/brand/stem-space-mark.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="${ctx.root}assets/brand/apple-touch-icon.png">
+<link rel="icon" href="${ctx.root}${fingerprint('assets/brand/stem-space-mark.svg')}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${ctx.root}${fingerprint('assets/brand/apple-touch-icon.png')}">
 ${(theme.preload || []).map((f) => `<link rel="preload" href="${ctx.root}assets/fonts/${f}" as="font" type="font/woff2" crossorigin>`).join('\n')}
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.replace('no-js','js')</script>

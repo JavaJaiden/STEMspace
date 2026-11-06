@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { esc } from './lib/html.mjs';
+import { fingerprint } from './lib/assets.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -100,8 +101,8 @@ export function buildHub({ themes, pages, mode = 'site' }) {
     const t = T[id]; const d = DIRECTIONS[id];
     return `<article class="dir" id="${id}">
       <a class="dir__shots" href="${id}/index.html" aria-label="Open the ${esc(t.name)} version">
-        <img class="dir__desk" src="assets/hub/${id}-desktop.webp" width="1600" height="1000" alt="${esc(t.name)} homepage on a laptop-sized screen" loading="${i ? 'lazy' : 'eager'}">
-        <img class="dir__phone" src="assets/hub/${id}-mobile.webp" width="600" height="1300" alt="${esc(t.name)} homepage on a phone" loading="${i ? 'lazy' : 'eager'}">
+        <img class="dir__desk" src="${fingerprint(`assets/hub/${id}-desktop.webp`)}" width="1600" height="1000" alt="${esc(t.name)} homepage on a laptop-sized screen" loading="${i ? 'lazy' : 'eager'}">
+        <img class="dir__phone" src="${fingerprint(`assets/hub/${id}-mobile.webp`)}" width="600" height="1300" alt="${esc(t.name)} homepage on a phone" loading="${i ? 'lazy' : 'eager'}">
       </a>
       <div class="dir__body">
         <p class="dir__n">Direction ${String.fromCharCode(65 + i)}</p>
@@ -307,7 +308,7 @@ code { font-family: var(--f-mono); font-size: .85em; }
 <title>STEM Space Redesign</title>
 <meta name="description" content="Three complete redesign directions for thestemspace.org — Launchpad, Orbit and Blueprint.">
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" href="assets/brand/stem-space-mark.svg" type="image/svg+xml">
+<link rel="icon" href="${fingerprint('assets/brand/stem-space-mark.svg')}" type="image/svg+xml">
 <style>${css}</style>
 </head>
 <body>
