@@ -1,0 +1,22 @@
+{
+  "name": "STEM Space",
+  "short_name": "STEM Space",
+  "description": "STEM Space is dedicated to providing high-quality, accessible technology education for kids in Anne Arundel County and nearby communities. Our camps are all about learning by doing, building confidence, and having fun with friends.",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#005E80",
+  "theme_color": "#005E80",
+  "icons": [
+    {
+      "src": "../assets/brand/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "../assets/brand/stem-space-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

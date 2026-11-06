@@ -565,8 +565,15 @@ export const pages = [
     seoTitle: 'Donate — STEM Space',
     title: 'Donate to STEM Space!',
     lead: 'Your gift helps make high-quality, hands-on STEM learning accessible to all kids in our community.', // from the flyer
-    description: 'Support STEM Space and help make high-quality, hands-on STEM learning accessible to all kids in our community.',
-    button: { label: 'Donate', href: org.links.donateLive },
+    description: 'Support STEM Space, a 501(c)(3) nonprofit, and help make high-quality, hands-on STEM learning accessible to all kids in our community.',
+    button: { label: 'Give online', href: org.links.donateOnline },
+    // new copy: ways to give (facts only; no invented dollar-impact claims)
+    ways: [
+      { kicker: 'Give', title: org.links.donateOnline ? 'Give online' : 'Give by email', text: org.links.donateOnline ? 'A one-time or monthly gift, in a minute.' : 'Tell us how you’d like to give and we’ll reply with the details.', href: org.links.donateOnline || `mailto:${org.email}?subject=${encodeURIComponent('I’d like to donate to STEM Space')}`, cta: org.links.donateOnline ? 'Donate now' : 'Email us' },
+      { kicker: 'Time', title: 'Volunteer', text: 'Mentor a team, help at a camp, or judge at the Rockville Robotics Scrimmage.', href: 'volunteer.html', cta: 'Reach Out' },
+      { kicker: 'Partner', title: 'Sponsor or partner', text: 'Support an event or bring STEM Space programs to your school or organization.', href: 'contract-services.html', cta: 'Partner with us' },
+      { kicker: 'Match', title: 'Double your gift', text: 'Many employers match gifts to 501(c)(3) organizations. Ask your HR team and use our EIN below.', href: 'contact.html', cta: 'Questions? Contact us' },
+    ],
     img: 'mission-fll-event',
     ogImage: 'mission-fll-event',
   },
@@ -585,6 +592,59 @@ export const pages = [
     title: 'Contact Us',
     description: 'Contact STEM Space: email information@thestemspace.org or call 443-475-0784. Follow us on Instagram @stem_space_learning_center.',
     ogImage: 'banner-everyone',
+  },
+
+  // ───────────────────────── Gallery & policies (new pages) ─────────────────────────
+  {
+    slug: 'gallery', type: 'gallery', section: 'about',
+    seoTitle: 'Photo Gallery — STEM Space',
+    title: 'Gallery',
+    lead: 'Robots, camps, competitions and real research payloads: a look inside STEM Space programs.',
+    description: 'Photos from STEM Space programs: FIRST LEGO League teams and competitions, summer camps, and high-altitude balloon research.',
+    groups: [
+      { title: 'FIRST LEGO League', text: 'Building, coding and competing, from the first scrimmage to the Robot Performance Award.', ids: ['fll-award-crowd', 'fll-cheer', 'fll-table-laptop', 'fll-challenge-laptop', 'fll-workshop', 'fll-spike-build', 'fll-robot-build', 'spike-mat', 'mission-fll-event', 'mission-trophy'] },
+      { title: 'Summer camps & workshops', text: 'Week-long camps where every camper designs, builds and tests.', ids: ['lunar-arena', 'cardboard-rocket', 'wedo-tablet', 'robot-wide', 'robot-close', 'printed-robot', 'camp2025-lunar', 'camp2025-jungle', 'gael-breadboard'] },
+      { title: 'Space research', text: 'Payloads that fly on high-altitude research balloons.', ids: ['balloon-launch', 'mission-payload-red', 'mission-payload-gold', 'skylab-payload'] },
+      { title: 'In the classroom', text: 'Our team and contracted programs at schools and organizations.', ids: ['contract-classroom', 'fll-explore-kids', 'mission-team'] },
+    ],
+    ogImage: 'fll-award-crowd',
+  },
+  {
+    slug: 'privacy', type: 'policy', section: 'policy',
+    seoTitle: 'Privacy — STEM Space',
+    title: 'Website privacy notice',
+    lead: 'What this website collects, why, and the choices you have.',
+    description: 'How the STEM Space website handles the information you share through its contact and newsletter forms.',
+    updated: 'November 2026',
+    blocks: [
+      { h: 'What we collect', p: ['When you contact us or subscribe to updates, we receive what you type: your name, email address and message, or just your email address for the newsletter. This website doesn’t ask for anything else.'] },
+      { h: 'How we use it', p: ['To reply to you and, if you subscribed, to send program announcements and event updates. We don’t sell or rent your information, and we don’t share it except as needed to run our programs.'] },
+      { h: 'Registration, booking and payment', p: ['Program registration forms are hosted by JotForm, math tutoring is booked through Setmore, the volunteer form is a Google Form, and Space Team payment goes through our online store. Information you enter there comes to STEM Space through those services and is also covered by their privacy policies.'] },
+      { h: 'Cookies and analytics', p: ['This website doesn’t use advertising or analytics cookies. Pages with an embedded map load Google Maps, which may set its own cookies.'] },
+      { h: 'Children', p: ['Our programs serve children, but this website isn’t designed to collect information from them: registration is completed by a parent or guardian. If you think a child has sent us personal information through this site, contact us and we’ll delete it.'] },
+      { h: 'Your choices', p: [`You can unsubscribe at any time, or ask us to update or delete your information, by emailing ${org.email}.`] },
+    ],
+  },
+  {
+    slug: 'accessibility', type: 'policy', section: 'policy',
+    seoTitle: 'Accessibility — STEM Space',
+    title: 'Accessibility statement',
+    lead: 'Every family should be able to find, understand and register for our programs.',
+    description: 'STEM Space’s commitment to an accessible website, what we’ve done, known limitations and how to get help.',
+    updated: 'November 2026',
+    blocks: [
+      { h: 'Our goal', p: ['This website is designed to meet the Web Content Accessibility Guidelines (WCAG) 2.1 at level AA.'] },
+      { h: 'What we’ve done', list: ['Descriptive text for every photo, and the details from every flyer published as readable text', 'Menus, program filters, galleries and forms that work with a keyboard, with a visible focus outline', 'A “Skip to content” link, clear headings and landmarks for screen readers', 'Color contrast that meets AA, and layouts that reflow on small screens and when zoomed', 'Animation that switches off when your device asks for reduced motion'] },
+      { h: 'Known limitations', p: ['Registration, booking and volunteer forms are provided by JotForm, Setmore and Google, and maps by Google Maps. We choose accessible options where we can, but we don’t control those services. Flyers are images; everything on them is also written out on the page.'] },
+      { h: 'Get help or tell us about a problem', p: [`If anything on this site is hard to use, email ${org.email} or call ${org.phone}. We’ll get you the information another way and work on a fix.`] },
+      { h: 'How we checked', p: ['Automated testing with axe-core on every page, plus keyboard and screen-size testing, in November 2026.'] },
+    ],
+  },
+  {
+    slug: '404', type: 'notfound', section: 'policy', noindex: true,
+    seoTitle: 'Page not found — STEM Space',
+    title: 'We can’t find that page',
+    description: 'The page you were looking for isn’t here.',
   },
 
   // ───────────────────────── Registration ─────────────────────────

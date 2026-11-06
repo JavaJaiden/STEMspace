@@ -24,6 +24,9 @@ export const org = {
     setmore: 'https://stemspace.setmore.com',
     spaceTeamStore: 'https://www.thestemspace.org/store/p8/spaceteam.html',
     donateLive: 'https://www.thestemspace.org/donate.html',
+    // Online giving page (Zeffy, Givebutter, PayPal Giving Fund, a Stripe Payment Link…).
+    // Empty until STEM Space sets one up: the Donate page then offers giving by email.
+    donateOnline: '',
     roboticsPdf: 'https://www.thestemspace.org/uploads/1/1/9/6/119606850/robotics_presentation.pdf',
     msj: 'https://www.msjnet.edu/summer-enrichment-opportunities',
   },
@@ -38,6 +41,8 @@ export const org = {
   joinLine: 'Ready to join us? Scan the code on the front or visit thestemspace.org to save your spot today!',
   instructors: 'All of our instructors have experience in, or are pursuing education in, engineering, sciences, math, technology or teaching, including college and high school students with strong STEM backgrounds. Our team is passionate about inspiring the next generation and creating a supportive, engaging learning environment.',
   missionShort: 'At STEM Space, we are dedicated to providing high-quality STEM and technology education in a hands-on, small-group environment.',
+  // From the IRS exempt-organization record (EIN 33-4321438, ruling June 2025) — confirm before launch.
+  nonprofit: { status: '501(c)(3) nonprofit', ein: '33-4321438' },
 };
 
 // Quotes from the live site. `role` and `alt` are new copy: a one-line factual
@@ -135,6 +140,7 @@ export const nav = [
     label: 'About', items: [
       { label: 'Mission', href: 'mission.html', desc: 'Why we teach the way we do' },
       { label: 'Our Staff and Leadership', href: 'our-staff-and-leadership.html', desc: 'Educators, engineers & mentors' },
+      { label: 'Gallery', href: 'gallery.html', desc: 'Robots, camps and payloads in action' }, // new page
     ],
   },
   {
@@ -182,7 +188,7 @@ export const footerNav = [
   },
   {
     title: 'STEM Space', links: [
-      ['Mission', 'mission.html'], ['Our Staff and Leadership', 'our-staff-and-leadership.html'], ['STEM Events', 'stem-events.html'],
+      ['Mission', 'mission.html'], ['Our Staff and Leadership', 'our-staff-and-leadership.html'], ['Gallery', 'gallery.html'], ['STEM Events', 'stem-events.html'],
       ['FAQ', 'faq.html'], ['Contract Services', 'contract-services.html'], ['Volunteer', 'volunteer.html'], ['Donate', 'donate.html'],
       ['Contact', 'contact.html'],
     ],

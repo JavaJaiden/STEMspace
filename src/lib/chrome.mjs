@@ -107,8 +107,9 @@ export function footer(ctx, o = {}) {
       <div class="site-footer__news">${ui.newsletter(ctx, { id: 'footer', title: 'Subscribe Today!', text: 'Get program announcements and event updates by email.' })}</div>
     </div>
     <div class="site-footer__bottom">
-      <p>© ${ctx.year} ${org.name} · Pasadena, Maryland</p>
-      <p class="site-footer__preview">Redesign preview · <a href="${ctx.root}index.html">Compare all three versions</a></p>
+      <p>© ${ctx.year} ${org.name} · Pasadena, Maryland${org.nonprofit ? html` · ${org.nonprofit.status} · EIN ${org.nonprofit.ein}` : ''}</p>
+      <p class="site-footer__legal"><a href="privacy.html">Privacy</a><a href="accessibility.html">Accessibility</a><a href="donate.html">Donate</a></p>
+      ${ctx.preview ? html`<p class="site-footer__preview">Redesign preview · <a href="${ctx.root}index.html">Compare all three versions</a></p>` : ''}
     </div>
   </div>
 </footer>

@@ -14,6 +14,7 @@ const SECTION_TRAIL = {
   involved: [['Get involved', 'volunteer.html']],
   archive: [['STEM Events', 'stem-events.html']],
   contact: [],
+  policy: [],
 };
 
 export function trailFor(page) {
@@ -84,7 +85,7 @@ export function shell(ctx, main) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(page.description)}">
 ${page.type === 'home' ? `<meta name="keywords" content="${esc(org.keywords)}">\n` : ''}<link rel="canonical" href="${canonical(ctx, page)}">
-${ctx.preview ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<meta name="theme-color" content="${theme.themeColor}">
+${ctx.preview || page.noindex ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<meta name="theme-color" content="${theme.themeColor}">
 <meta property="og:site_name" content="${org.name}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${esc(page.seoTitle || page.title)}">
@@ -94,6 +95,7 @@ ${ctx.preview ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<meta 
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${ctx.root}${fingerprint('assets/brand/stem-space-mark.svg')}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${ctx.root}${fingerprint('assets/brand/apple-touch-icon.png')}">
+<link rel="manifest" href="site.webmanifest">
 ${(theme.preload || []).map((f) => `<link rel="preload" href="${ctx.root}assets/fonts/${f}" as="font" type="font/woff2" crossorigin>`).join('\n')}
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.replace('no-js','js')</script>

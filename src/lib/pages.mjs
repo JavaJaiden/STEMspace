@@ -357,11 +357,52 @@ export const renderers = {
   },
 
   donate(ctx, p) {
-    const { ui } = ctx;
+    const { ui, org } = ctx;
+    const give = p.ways[0];
+    const np = org.nonprofit;
+    const facts = [
+      { value: String(ctx.programs.length), label: 'Programs, from age 4 through 12th grade' },
+      { value: '1:4', label: 'Staff-to-student ratio in small groups' },
+      { value: 'Fall 2026', label: 'High school research-balloon mission' },
+      { value: '3rd', label: 'Annual Rockville Robotics Scrimmage for Maryland teams' },
+    ];
     return html`
       ${hero(ctx, { eyebrow: 'Support STEM Space', title: p.title, lead: p.lead, img: p.img, cls: 'phero--donate',
-        actions: html`${ui.btn(ctx, { label: p.button.label, href: p.button.href, size: 'lg', ico: 'heart' })}${ui.btn(ctx, { label: 'Contact Us', href: 'contact.html', variant: 'ghost' })}` })}
-      ${sec(ctx, { tone: 'tint', eyebrow: 'Your impact', title: 'What your support makes possible', content: html`<p class="section__intro" data-reveal>${ctx.org.missionShort}</p>${ui.whyList(ctx, ctx.org.why)}` })}`;
+        pills: np ? html`${ui.pill(np.status, 'blue')}${ui.pill('Tax-deductible', 'blue')}` : '',
+        actions: html`${ui.btn(ctx, { label: give.cta === 'Donate now' ? 'Donate now' : 'Email us to give', href: give.href, size: 'lg', ico: 'heart' })}${ui.btn(ctx, { label: 'Other ways to give', href: '#ways', variant: 'ghost', ico: 'arrow-down' })}` })}
+      ${sec(ctx, { eyebrow: 'Your impact', title: 'What your support makes possible', intro: org.missionShort, content: html`${ui.stats(ctx, facts, { cls: 'stats--donate' })}${ui.whyList(ctx, org.why, { cls: 'why--donate' })}` })}
+      ${sec(ctx, { id: 'ways', tone: 'tint', eyebrow: 'Ways to give', title: 'Every kind of help counts', content: html`<ul class="ways">${p.ways.map((w) => html`<li class="way" data-reveal><a href="${w.href}"${attrs(/^https?:/.test(w.href) ? { target: '_blank', rel: 'noopener' } : {})}>
+          <span class="way__k">${w.kicker}</span><strong class="way__t">${w.title}</strong><span class="way__p">${w.text}</span><span class="way__go">${w.cta}${icon(/^(https?:|mailto:)/.test(w.href) ? 'arrow-up-right' : 'arrow-right', { size: 18 })}</span>
+        </a></li>`)}</ul>
+        ${np ? html`<p class="trust-note" data-reveal>${icon('shield', { size: 20 })}<span>STEM Space is a ${np.status} organization (EIN ${np.ein}). Contributions are tax-deductible to the extent allowed by law.</span></p>` : ''}` })}
+      ${ctaBand(ctx, { title: 'Questions about giving?', text: `Email ${org.email} or call ${org.phone}.`, actions: html`${ui.btn(ctx, { label: 'Contact Us', href: 'contact.html' })}${ui.btn(ctx, { label: 'Volunteer instead', href: 'volunteer.html', variant: 'ghost' })}` })}`;
+  },
+
+  gallery(ctx, p) {
+    const { ui } = ctx;
+    const count = p.groups.reduce((n, g) => n + g.ids.length, 0);
+    return html`
+      ${hero(ctx, { eyebrow: `About STEM Space · ${count} photos`, title: p.title, lead: p.lead, cls: 'phero--gallery',
+        actions: html`<nav class="jump" aria-label="Gallery sections">${p.groups.map((g) => html`<a class="jump__link" href="#${slugify(g.title)}">${g.title}<span>${g.ids.length}</span></a>`)}</nav>` })}
+      ${p.groups.map((g, gi) => sec(ctx, { id: slugify(g.title), tone: gi % 2 ? 'tint' : undefined, eyebrow: `${g.ids.length} photos`, title: g.title, intro: g.text,
+        content: html`<ul class="masonry">${g.ids.map((id) => html`<li class="masonry__item" data-reveal><a href="${ui.imgUrl(ctx, id)}" data-lightbox="${slugify(g.title)}" data-caption="${ctx.alt[id]}">${ui.img(ctx, id, { cls: 'masonry__img' })}<span class="masonry__cap">${ctx.alt[id]}</span></a></li>`)}</ul>` }))}
+      ${ctaBand(ctx, { title: 'See yourself in these photos?', text: 'Find the program that fits your child.', actions: html`${ui.btn(ctx, { label: 'Explore programs', href: 'programs.html' })}${ui.btn(ctx, { label: 'Follow on Instagram', href: ctx.org.instagram.url, variant: 'ghost', ico: 'instagram' })}` })}`;
+  },
+
+  policy(ctx, p) {
+    return html`
+      ${hero(ctx, { eyebrow: `Last updated ${p.updated}`, title: p.title, lead: p.lead, cls: 'phero--policy' })}
+      ${sec(ctx, { width: 'narrow', content: html`<div class="policy prose">${p.blocks.map((b) => html`<section class="policy__block" data-reveal><h2 class="h3">${b.h}</h2>${(b.p || []).map((t) => html`<p>${t}</p>`)}${b.list ? ctx.ui.checkList(ctx, b.list) : ''}</section>`)}
+        <p class="policy__contact">${icon('mail', { size: 18 })}<span>Questions? <a href="mailto:${ctx.org.email}">${ctx.org.email}</a> · <a href="tel:${ctx.org.tel}">${ctx.org.phone}</a></span></p></div>` })}`;
+  },
+
+  notfound(ctx, p) {
+    const { ui } = ctx;
+    const links = [['Home', 'index.html'], ['All programs', 'programs.html'], ['Summer camps', 'summer-programs.html'], ['Register', 'register.html'], ['Contact', 'contact.html']];
+    return html`
+      ${hero(ctx, { eyebrow: ctx.T.notFoundEyebrow || 'Error 404', title: ctx.T.notFoundTitle || p.title, lead: 'The page may have moved, or the link might be out of date. These will get you back on course:', cls: 'phero--404',
+        actions: html`${ui.btn(ctx, { label: 'Back to home', href: 'index.html' })}${ui.btn(ctx, { label: 'Find a program', href: 'programs.html', variant: 'ghost' })}` })}
+      ${sec(ctx, { width: 'narrow', content: html`<ul class="lost">${links.map(([l, h]) => html`<li><a href="${h}">${l}${icon('arrow-right', { size: 18 })}</a></li>`)}</ul>` })}`;
   },
 
   contract(ctx, p) {

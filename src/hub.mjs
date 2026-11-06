@@ -16,7 +16,7 @@ const DIRECTIONS = {
     type: 'Space Grotesk headlines · Inter body · Michroma labels (wide and technical)',
     color: 'Deep-space navy with glowing pink orbits; brand blue lifted for contrast on dark',
     photo: 'Circular “planet” crops on orbit rings, full-bleed photos under dark scrims',
-    moves: ['A photo “planet system” with orbiting student photos and the logo’s pink ring', 'Mission-control countdown to the next event', 'Bento grid of four “missions” and a launch-sequence timeline for the Space Team'],
+    moves: ['A photo “planet system” with orbiting student photos, HUD callouts and the logo’s pink ring', 'Full-bleed cinematic quotes: Tesla in his Colorado Springs lab, Edison, Archimedes and more', 'Mission-control countdown, a launch-sequence timeline for the Space Team, and a soft “warp” between pages'],
     swatches: ['#050E1A', '#0B1E31', '#005E80', '#46B3E0', '#EC3575', '#FF7BA8'],
   },
   launchpad: {
@@ -25,7 +25,7 @@ const DIRECTIONS = {
     type: 'Poppins throughout (the typeface on every STEM Space flyer)',
     color: 'White canvas, STEM Space blue panels, pink pills and tilted ribbons',
     photo: 'Thick blue frames with pink offset shadows and sticker labels, like the flyers',
-    moves: ['“Find a program” quick search in the hero', 'Category tiles, a tilted pink event ribbon with a live countdown', 'Logo confetti (stars, dots, triangles) and flyer-style program pages'],
+    moves: ['“Find a program” quick search in the hero', 'Category tiles with flyer stickers, a tilted pink event ribbon with a live countdown', 'Quotes as duotone framed photos, logo confetti, and pages that spring into place'],
     swatches: ['#FFFFFF', '#F4F7FA', '#005E80', '#00445D', '#EC3575', '#D9296A'],
   },
   blueprint: {
@@ -34,7 +34,7 @@ const DIRECTIONS = {
     type: 'Archivo at extra-wide widths (echoing the logo) · IBM Plex Mono annotations',
     color: 'Warm paper with a blueprint grid, ink navy, pink used like a red pen',
     photo: 'Crop marks, numbered figure captions and technical callouts',
-    moves: ['Numbered program index you can filter like a table of contents', 'Event datasheet with a countdown and spec rows', 'Red-pen annotations, a drop-cap mission statement and pinned bulletins'],
+    moves: ['Numbered program index you can filter like a table of contents', 'Event datasheet with a countdown and spec rows', 'Portraits printed as numbered plates, red-pen annotations, and pages that wipe in like a new sheet'],
     swatches: ['#F5F2EA', '#ECE6D8', '#0B2A3B', '#005E80', '#EC3575', '#C01C57'],
   },
 };
@@ -45,14 +45,47 @@ const IMPROVEMENTS = [
   ['Flyers turned into real pages', 'Details that only lived inside flyer images (the Rockville scrimmage, Explore/Discover seasons, Game Dev’s “not Chromebook-compatible”) are now readable, searchable text. The flyers are still there to view and download.'],
   ['Live event countdown', 'The 3rd Annual Rockville Robotics Scrimmage (Nov 22, 2026) gets a countdown, an add-to-calendar file and a full event page.'],
   ['Every camp shows when & where', 'Each camp page now lists its 2026 weeks and locations, pulled from the summer schedule, beside a sticky price-and-register card.'],
-  ['Crisp vector logo', 'The logo was a 197×100 px screenshot. It’s been traced into SVG from the largest copy on your site (the Space Team flyer): the same lettering and rocket, sharp at any size, in color, white and navy versions plus a rocket app icon.'],
+  ['A logo rebuilt from scratch', 'The only logo file was a 197×100 px screenshot. Every letter, the rocket, the orbit and the stars were redrawn as clean geometry fitted to the largest copy on your site (95% overlap with the original), sharp at any size, in color, white and navy, plus a rocket app icon.'],
+  ['Pages that move like an app', 'Smooth page-to-page transitions (a program card’s photo glides into the next page’s header), headlines that rise word by word, and sections that cascade in, all switched off for visitors who prefer reduced motion.'],
+  ['Quotes with real history', 'Each inspirational quote now sits on a public-domain portrait: Tesla in his Colorado Springs lab, Edison with his phonograph, Mary Jackson at NASA Langley and more, credited and licence-checked.'],
+  ['Donate page that can take a gift', 'The live Donate page is empty. The new one shows your 501(c)(3) status and EIN, real impact figures and four ways to give, and is ready for an online giving link.'],
+  ['Trust details', 'Partners and venues named on your site, a footer with nonprofit status, plus a privacy notice and an accessibility statement.'],
+  ['Photo gallery', 'Forty-plus photos grouped by program (FIRST LEGO League, summer camps, space research, classrooms), each with a real description.'],
   ['Hidden pages surfaced', 'Donate, FAQ, Contract Services and two past-event pages existed but weren’t linked. They’re now in the navigation, footer or events archive.'],
   ['Accessible by default', 'Meaningful alt text instead of “Picture”, keyboard-friendly menus, skip link, focus states, reduced-motion support and AA contrast.'],
   ['Fast & search-friendly', '2.7 MB of optimized WebP images (down from ~15 MB), self-hosted fonts, no frameworks, plus page descriptions and structured data for programs, events and FAQs.'],
-  ['Same URLs', 'Every page keeps its current file name (math-tutoring.html, skylab.html…), so existing links, QR codes and search results keep working.'],
+  ['Same URLs', 'Every page keeps its current file name (math-tutoring.html, skylab.html…), so existing links, QR codes and search results keep working. Each version also ships a sitemap, robots file, web manifest and a friendly 404 page.'],
+];
+
+// Maryland peers, as observed on Nov 6, 2026 (homepage plus 2–4 key pages each).
+const PEERS = [
+  ['FIRST Chesapeake', 'https://www.firstchesapeake.org'], ['Digital Harbor Foundation', 'https://digitalharbor.org'], ['Code in the Schools', 'https://www.codeintheschools.org'],
+  ['growingSTEMS', 'https://growingstems.org'], ['Discovery Center at Water’s Edge', 'https://discoverycentermd.org'], ['BUGSS', 'https://bugssonline.org'],
+];
+// [feature, STEM Space redesign, ...peers]: 2 = has it, 1 = partly, 0 = not seen
+const PEER_ROWS = [
+  ['Filter every program by age and type', 2, 0, 0, 0, 0, 0, 0],
+  ['Price, schedule and place on every program', 2, 2, 0, 2, 2, 2, 0],
+  ['One place to register for anything', 2, 0, 0, 2, 2, 0, 0],
+  ['Event page with countdown and calendar file', 2, 0, 0, 0, 0, 0, 0],
+  ['501(c)(3) status and EIN shown', 2, 2, 2, 1, 1, 1, 1],
+  ['Online giving with amounts or monthly gifts', 1, 2, 2, 2, 1, 1, 0],
+  ['Partners or sponsors named', 2, 0, 2, 2, 2, 1, 2],
+  ['Photo gallery', 2, 0, 0, 0, 0, 2, 0],
+  ['Privacy policy', 2, 2, 2, 0, 2, 0, 0],
+  ['Accessibility statement', 2, 0, 0, 1, 0, 0, 0],
+  ['Coach and team resource library', 2, 2, 0, 0, 0, 0, 0],
+  ['Family and student testimonials', 0, 0, 0, 2, 0, 0, 0],
+  ['Refund and cancellation policy', 0, 0, 0, 0, 2, 0, 0],
+  ['Annual or impact report', 0, 2, 1, 0, 0, 0, 0],
 ];
 
 const NOTES = [
+  ['The live Donate page has no way to give', 'thestemspace.org/donate.html is just a heading. The new Donate page offers giving by email until you add an online giving link (Zeffy is free for nonprofits; Givebutter, PayPal Giving Fund or a Stripe Payment Link also work). Paste it into org.links.donateOnline and every Donate button switches over.'],
+  ['Confirm the nonprofit line', 'IRS records list “Stem Space”, care of Ryan Rich, Pasadena MD, as a 501(c)(3) public charity (EIN 33-4321438, ruling June 2025). The footer and Donate page now say so; confirm the wording before launch. The street address in that record isn’t published.'],
+  ['Write a refund & cancellation policy', 'growingSTEMS publishes theirs (refund minus $50 until 21 days before camp). Families look for this before paying; one paragraph on the FAQ would do.'],
+  ['Say whether financial aid exists', 'None of the Maryland peers explain scholarships or sliding-scale fees well. If STEM Space can offer any, a single line on program pages would set it apart.'],
+  ['Review the privacy and accessibility drafts', 'Both pages describe this website exactly as built (no analytics cookies; JotForm, Setmore, Google Forms and Maps as third parties). Update them if you add analytics or change form providers.'],
   ['Dead “Register Here” button', 'On FIRST LEGO League Competition Team the button had no link. It now goes to your FLL team registration form; point it elsewhere if registration is closed.'],
   ['“Click below to continue to registration” with nothing below', 'The Space Team page promised a button that didn’t exist. It now links to your existing store product, “Space Research for Highschool Students”.'],
   ['Summer dates have passed', 'Summer Programs still lists June–August 2026 weeks. The structure is ready for 2027 — just the dates and locations change.'],
@@ -61,8 +94,8 @@ const NOTES = [
   ['Who founded STEM Space?', 'The 2026 summer flyer says “founded by Ryan Rich… and Ryan Schrenk”; the staff page lists Ryan Rich, Owen Coffee and Kit Kellam as Founders. The flyer is kept as-is.'],
   ['Outdated hidden pages', 'The hidden FAQ and Summer Camps pages describe 2025 camps ($275, 9am–2pm, 1:3 ratio). They’re kept as clearly-labeled archives, and a new FAQ answers with current 2026 details.'],
   ['Forms need a destination', 'Weebly’s contact and newsletter forms only work on Weebly. In the redesign they open the visitor’s email app until you add a form endpoint (e.g. Formspree or a JotForm). JotForm registrations, Setmore booking and the volunteer Google Form work as-is.'],
-  ['Collect a few testimonials', 'Competitors lean heavily on parent reviews and the current site has none. Three to five short quotes would slot straight into any of the three homepages.'],
-  ['Nonprofit details', 'If STEM Space is a 501(c)(3), adding that (and the EIN) to the Donate page builds trust with donors.'],
+  ['Collect a few testimonials', 'Code in the Schools attributes quotes to a parent, students, an alum, an instructor and a partner. STEM Space has none yet; three to five short quotes (with permission) would slot into any homepage.'],
+  ['Youth-protection and photo policies', 'FIRST Chesapeake states its coach screening; Annapolis Makerspace publishes a minors policy. A short note on staff background checks and how student photos are used would reassure parents.'],
 ];
 
 function cov() {
@@ -71,7 +104,7 @@ function cov() {
 
 function inlineLogo() {
   const svg = fs.readFileSync(path.join(ROOT, 'docs/assets/brand/stem-space-logo.svg'), 'utf8');
-  return svg.replace(/fill="(#[0-9A-F]{6})"/g, (m, c) => (c === '#EB3573' ? m : 'fill="currentColor"')).replace('<svg ', '<svg class="hub-logo" ').replace('role="img" aria-labelledby="t"><title id="t">STEM Space</title>', 'role="img" aria-label="STEM Space">');
+  return svg.replace(/fill="(#[0-9A-F]{6})"/g, (m, c) => (c === '#EC3575' ? m : 'fill="currentColor"')).replace('<svg ', '<svg class="hub-logo" ').replace('role="img" aria-labelledby="t"><title id="t">STEM Space</title>', 'role="img" aria-label="STEM Space">');
 }
 
 export function buildHub({ themes, pages, mode = 'site' }) {
@@ -88,11 +121,12 @@ export function buildHub({ themes, pages, mode = 'site' }) {
   const sumImg = c ? Object.values(c.themes)[0].images : [0, 0];
   const keyPages = [['Home', 'index'], ['Programs', 'programs'], ['Summer', 'summer-programs'], ['A camp', 'maker-camp'], ['Space Team', 'space-team'], ['Event', 'fll-scrimmage-and-workshop'], ['Staff', 'our-staff-and-leadership'], ['Contact', 'contact']];
   const groups = [
-    ['Main pages', ['index', 'programs', 'register', 'mission', 'our-staff-and-leadership', 'contact', 'volunteer', 'donate', 'faq']],
+    ['Main pages', ['index', 'programs', 'register', 'mission', 'our-staff-and-leadership', 'gallery', 'contact', 'volunteer', 'donate', 'faq']],
     ['Programs', ['math-tutoring', 'game-development-class', 'cad-class', 'first-lego-league-competition-team', 'first-lego-league-explore-team', 'first-lego-league-discover-team', 'space-team', 'contract-services']],
     ['Summer camps & workshops', ['summer-programs', 'maker-camp', 'robotics-camp-jr', 'robotics-camp', '48robotics-camp', 'engineering-camp', '48engineering-camp', 'lego-robotics-camp', '3d-printing-camp', 'fllworkshop', 'skylab']],
     ['Events & resources', ['stem-events', 'fll-scrimmage-and-workshop', 'fll-team-support', 'first-lego-league-interest-night', 'summer-camps']],
     ['Registration forms', ['summerregistration', 'campregistration', 'afterschool-courses-register', 'jenkinsrobotics', 'fllscrimmageregister']],
+    ['Policies & system pages', ['privacy', 'accessibility', '404']],
   ];
   const bySlug = Object.fromEntries(pages.map((p) => [p.slug, p]));
   const label = (p) => (p.slug === 'index' ? 'Home' : p.title.replace(/!$/, ''));
@@ -228,6 +262,16 @@ td.bad { color: var(--accent); font-weight: 700; }
 .pidx__links { display: flex; gap: 6px; }
 .pidx__links a { padding: 4px 9px; border-radius: 6px; background: var(--chip); font-size: .78rem; font-weight: 600; text-decoration: none; }
 .pidx__links a:hover { background: var(--line); }
+.peers table { min-width: 980px; }
+.peers thead th { font-size: .86rem; line-height: 1.25; }
+.peers thead th a { text-decoration: none; }
+.peers thead th a:hover { text-decoration: underline; }
+.peers tbody th { width: 24%; font-family: var(--f-body); font-size: .92rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.pv { text-align: center; font-size: 1.05rem; color: var(--muted); }
+.pv--2 { color: var(--brand); }
+.pv--us { background: color-mix(in srgb, var(--accent-fill) 8%, transparent); }
+.pv--us.pv--2 { color: var(--accent); }
+.peers__legend { margin-top: 12px; color: var(--muted); font-size: .88rem; }
 .next ol { margin: 0; padding-left: 1.3em; display: grid; gap: 10px; max-width: 760px; }
 .next li::marker { font-family: var(--f-mono); color: var(--accent); }
 .foot { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
@@ -237,7 +281,7 @@ code { font-family: var(--f-mono); font-size: .85em; }
 `;
 
   const body = `
-<header class="top"><div class="wrap">${inlineLogo()}<nav aria-label="Sections"><a href="#directions">Directions</a><a href="#compare">Compare</a><a href="#pages">Every page</a><a href="#whats-new">What’s new</a><a href="#coverage">Coverage</a><a href="#notes">Notes</a></nav></div></header>
+<header class="top"><div class="wrap">${inlineLogo()}<nav aria-label="Sections"><a href="#directions">Directions</a><a href="#compare">Compare</a><a href="#pages">Every page</a><a href="#whats-new">What’s new</a><a href="#peers">Peers</a><a href="#coverage">Coverage</a><a href="#notes">Notes</a></nav></div></header>
 <main>
 <section class="hero"><div class="wrap">
   <p class="mono">thestemspace.org · Website redesign · November 2026</p>
@@ -268,8 +312,15 @@ code { font-family: var(--f-mono); font-size: .85em; }
 </div></section>
 
 <section class="sec" id="whats-new"><div class="wrap">
-  <header class="sec__head"><p class="mono">Included in all three</p><h2>What’s better than the current site</h2><p>Built to match or beat what families see on competitors’ sites (iD Tech, Camp Galileo, Code Ninjas, Snapology, Club SciKidz, iCode): clear program discovery, transparent pricing and schedules, trust signals and fast registration.</p></header>
+  <header class="sec__head"><p class="mono">Included in all three</p><h2>What’s better than the current site</h2><p>Clear program discovery, transparent pricing and schedules, trust signals and fast registration, plus the polish families notice.</p></header>
   <div class="cards">${IMPROVEMENTS.map(([h, p]) => `<div class="card"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('')}</div>
+</div></section>
+
+<section class="sec" id="peers"><div class="wrap">
+  <header class="sec__head"><p class="mono">Maryland peers</p><h2>How it compares with Maryland STEM nonprofits</h2><p>Six peer organizations’ websites, checked on November 6, 2026. The redesign leads on program discovery and registration; the gaps it still has are content only STEM Space can supply, and they’re listed under “Decisions for you”.</p></header>
+  <div class="tbl peers"><table><thead><tr><th scope="col">Feature</th><th scope="col">STEM Space (redesign)</th>${PEERS.map(([n, u]) => `<th scope="col"><a href="${u}" target="_blank" rel="noopener">${esc(n)}</a></th>`).join('')}</tr></thead>
+  <tbody>${PEER_ROWS.map(([f, ...v]) => `<tr><th scope="row">${esc(f)}</th>${v.map((x, i) => `<td class="pv pv--${x}${i === 0 ? ' pv--us' : ''}"><span aria-hidden="true">${['—', '◐', '●'][x]}</span><span class="sr-only">${['Not seen', 'Partly', 'Yes'][x]}</span></td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  <p class="peers__legend">● has it · ◐ partly · — not seen on the pages checked (which doesn’t mean it doesn’t exist). Also reviewed: Annapolis Makerspace and Maryland MESA.</p>
 </div></section>
 
 <section class="sec" id="coverage"><div class="wrap">
@@ -287,7 +338,7 @@ code { font-family: var(--f-mono); font-size: .85em; }
   <ol>
     <li>Pick a direction (or the parts you love from each).</li>
     <li>Settle the notes above and refresh the summer 2027 schedule.</li>
-    <li>Add a form endpoint for the contact and newsletter forms.</li>
+    <li>Add an online giving link and a form endpoint for the contact and newsletter forms.</li>
     <li>Publish the chosen folder (GitHub Pages, Netlify or similar) and point thestemspace.org at it — page addresses stay the same.</li>
   </ol>
 </div></section>

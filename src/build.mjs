@@ -46,7 +46,23 @@ for (const theme of themes) {
   const css = [path.join(ROOT, 'src/shared/fonts.css'), path.join(ROOT, 'src/shared/core.css'), path.join(ROOT, `src/themes/${theme.id}/${theme.id}.css`)]
     .map((f) => fs.readFileSync(f, 'utf8')).join('\n');
   fs.writeFileSync(path.join(dir, 'styles.css'), css);
+
+  // Search & install metadata. Each version folder becomes the site root at launch.
+  const today = new Date().toISOString().slice(0, 10);
+  const urls = pages.filter((p) => !p.noindex).map((p) => `  <url><loc>${p.slug === 'index' ? `${site.org.url}/` : `${site.org.url}/${p.slug}.html`}</loc><lastmod>${today}</lastmod></url>`);
+  fs.writeFileSync(path.join(dir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
+  fs.writeFileSync(path.join(dir, 'robots.txt'), preview ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n\nSitemap: ${site.org.url}/sitemap.xml\n`);
+  fs.writeFileSync(path.join(dir, 'site.webmanifest'), JSON.stringify({
+    name: site.org.name, short_name: site.org.name, description: site.org.about, start_url: 'index.html', scope: './', display: 'browser',
+    background_color: theme.themeColor, theme_color: theme.themeColor,
+    icons: [{ src: '../assets/brand/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }, { src: '../assets/brand/stem-space-mark.svg', sizes: 'any', type: 'image/svg+xml' }],
+  }, null, 2) + '\n');
 }
+
+// GitHub Pages serves /404.html for any missing path in the preview
+fs.writeFileSync(path.join(OUT, '404.html'), `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found — STEM Space redesign</title><meta name="robots" content="noindex">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f3f5f7;color:#0b2a3a;font:400 1.05rem/1.6 system-ui,sans-serif;padding:24px}main{max-width:560px}h1{font-size:clamp(2rem,4vw,3rem);line-height:1.1;letter-spacing:-.03em;margin:0 0 .4em}a{color:#c81e5b;font-weight:600}ul{padding-left:1.1em}</style></head>
+<body><main><p>Error 404</p><h1>We can’t find that page</h1><p>Try one of the three redesign versions:</p><ul>${themes.map((t) => `<li><a href="${t.id}/index.html">${t.name}</a></li>`).join('')}</ul><p><a href="index.html">Compare all three versions</a></p></main></body></html>\n`);
 
 // Shared assets
 fs.mkdirSync(path.join(OUT, 'assets/js'), { recursive: true });
