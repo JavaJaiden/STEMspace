@@ -144,7 +144,7 @@ export function buildHub({ themes, pages, mode = 'site' }) {
         <p class="dir__tag">${esc(t.tagline)}</p>
         <p class="dir__sum">${esc(t.summary)}</p>
         <ul class="dir__moves">${d.moves.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>
-        <div class="dir__sw" aria-label="Palette">${d.swatches.map((s) => `<span style="background:${s}" title="${s}"></span>`).join('')}</div>
+        <div class="dir__sw" role="img" aria-label="Palette: ${d.swatches.join(', ')}">${d.swatches.map((s) => `<span style="background:${s}" title="${s}"></span>`).join('')}</div>
         <div class="dir__actions">
           <a class="hbtn hbtn--primary" href="${id}/index.html">Open ${esc(t.name)}<span aria-hidden="true">→</span></a>
         </div>

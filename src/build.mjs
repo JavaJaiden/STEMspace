@@ -85,4 +85,4 @@ fs.writeFileSync(path.join(OUT, 'assets/files/rockville-robotics-scrimmage-2026.
 
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 
-console.log(`Built ${count} pages across ${themes.length} versions → ${path.relative(ROOT, OUT)}/`);
+console.log(`Built ${count} pages across ${themes.length} version${themes.length === 1 ? "" : "s"} → ${path.relative(ROOT, OUT)}/`);

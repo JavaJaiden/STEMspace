@@ -113,9 +113,9 @@ export function footer(ctx, o = {}) {
     </div>
   </div>
 </footer>
-<dialog class="lightbox" data-lightbox-dialog aria-label="Image viewer">
+<dialog class="lightbox" data-lightbox-dialog role="dialog" aria-label="Image viewer">
   <div class="lightbox__frame">
-    <img class="lightbox__img" alt="">
+    <img class="lightbox__img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
     <p class="lightbox__caption"></p>
   </div>
   <button type="button" class="lightbox__btn lightbox__close" data-lb-close aria-label="Close">${icon('close')}</button>

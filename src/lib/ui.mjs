@@ -69,7 +69,7 @@ export function quote(ctx, key, o = {}) {
     <div class="quote__body">
       <span class="quote__mark" aria-hidden="true">“</span>
       <blockquote class="quote__text"><p>${q.text}</p></blockquote>
-      <figcaption class="quote__cite"><span class="quote__by">${q.by}</span>${q.role ? html`<span class="quote__role">${q.role}</span>` : ''}</figcaption>
+      <p class="quote__cite"><span class="quote__by">${q.by}</span>${q.role ? html`<span class="quote__role">${q.role}</span>` : ''}</p>
     </div>
     ${pt ? html`<p class="quote__credit">${pt.caption}. ${pt.credit} · <a href="${pt.source}" target="_blank" rel="noopener">Public domain<span class="sr-only"> (opens in a new tab)</span></a></p>` : ''}
   </figure>`;
@@ -112,7 +112,7 @@ export function gallery(ctx, ids, o = {}) {
 }
 
 export function carousel(ctx, slides, o = {}) {
-  return html`<div class="${cx('carousel', o.cls)}" data-carousel${attrs({ 'data-autoplay': o.autoplay ?? 6500 })} aria-roledescription="carousel" aria-label="${o.label || 'Slideshow'}">
+  return html`<div class="${cx('carousel', o.cls)}" data-carousel${attrs({ 'data-autoplay': o.autoplay ?? 6500 })} role="region" aria-roledescription="carousel" aria-label="${o.label || 'Slideshow'}">
     <div class="carousel__track" tabindex="0">
       ${slides.map((s, i) => html`<figure class="carousel__slide" aria-roledescription="slide" aria-label="${i + 1} of ${slides.length}">
         ${s.href ? html`<a href="${link(ctx, s.href)}" class="carousel__link">${img(ctx, s.img, { eager: o.eager && i === 0, alt: s.alt })}</a>` : img(ctx, s.img, { eager: o.eager && i === 0, alt: s.alt })}

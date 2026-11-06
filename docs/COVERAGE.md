@@ -1,6 +1,6 @@
 # Content coverage report
 
-Generated 2026-11-06T19:56:00.273Z by `scripts/check-coverage.mjs` against an inventory of the live site (`scripts/live-inventory.json`, built from a crawl of every page in the sitemap).
+Generated 2026-11-06T21:42:36.735Z by `scripts/check-coverage.mjs` against an inventory of the live site (`scripts/live-inventory.json`, built from a crawl of every page in the sitemap).
 
 Each live page is matched to the redesigned page with the same file name, and every text fragment, image and link from its main content must appear there. The navigation labels and footer (contact details, social links, newsletter) are checked on every page.
 
