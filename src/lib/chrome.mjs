@@ -71,6 +71,7 @@ export function header(ctx, o = {}) {
         <li><a${attrs({ href: 'donate.html', ...cur(ctx, 'donate.html') })}>Donate</a></li>
       </ul>
     </nav>
+    ${o.drawerExtra || ''}
     <div class="drawer__actions">
       <a class="btn btn--primary btn--block" href="register.html"><span>Register</span>${icon('arrow-right', { cls: 'icon btn__icon' })}</a>
       <a class="drawer__contact" href="tel:${ctx.org.tel}">${icon('phone', { size: 18 })}<span>${ctx.org.phone}</span></a>

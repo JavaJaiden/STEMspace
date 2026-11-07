@@ -10,7 +10,7 @@ export const isRaw = (v) => v instanceof Raw;
 
 const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 // Typographic apostrophes in running text (can't → can’t); never occurs in this site's URLs.
-const smart = (s) => s.replace(/([A-Za-z])'([A-Za-z])/g, '$1\u2019$2').replace(/ — /g, '\u00a0— ');
+const smart = (s) => s.replace(/([A-Za-z])'([A-Za-z])/g, '$1\u2019$2').replace(/ — /g, '\u00a0— ').replace(/(\d{4})–(\d{2,4})/g, '$1\u2060–\u2060$2');
 export const esc = (s) => smart(String(s ?? '')).replace(/[&<>"']/g, (c) => ESC[c]);
 
 function render(v) {

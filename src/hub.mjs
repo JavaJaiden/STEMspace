@@ -16,7 +16,8 @@ const DIRECTIONS = {
     type: 'Space Grotesk headlines · Inter body · Michroma labels (wide and technical)',
     color: 'Deep-space navy with glowing pink orbits; brand blue lifted for contrast on dark',
     photo: 'Circular “planet” crops on orbit rings, full-bleed photos under dark scrims',
-    moves: ['A photo “planet system” with orbiting student photos, HUD callouts and the logo’s pink ring', 'Full-bleed cinematic quotes: Tesla in his Colorado Springs lab, Edison, Archimedes and more', 'Mission-control countdown, a launch-sequence timeline for the Space Team, and a soft “warp” between pages'],
+    moves: ['A photo “planet system” with orbiting student photos and HUD callouts that lean toward your cursor', 'A dotted map of central Maryland with routes from Pasadena to every STEM Space site', 'Full-bleed cinematic quotes, mission-control countdowns, a T−3 → T−0 flight plan, and a planet-horizon footer'],
+    chosen: true,
     swatches: ['#050E1A', '#0B1E31', '#005E80', '#46B3E0', '#EC3575', '#FF7BA8'],
   },
   launchpad: {
@@ -109,7 +110,7 @@ function inlineLogo() {
 
 export function buildHub({ themes, pages, mode = 'site' }) {
   const c = cov();
-  const order = ['launchpad', 'orbit', 'blueprint'].filter((id) => themes.some((t) => t.id === id));
+  const order = ['orbit', 'launchpad', 'blueprint'].filter((id) => themes.some((t) => t.id === id));
   const T = Object.fromEntries(themes.map((t) => [t.id, t]));
   const total = pages.length;
   const covRow = (id) => {
@@ -139,7 +140,7 @@ export function buildHub({ themes, pages, mode = 'site' }) {
         <img class="dir__phone" src="${fingerprint(`assets/hub/${id}-mobile.webp`)}" width="600" height="1300" alt="${esc(t.name)} homepage on a phone" loading="${i ? 'lazy' : 'eager'}">
       </a>
       <div class="dir__body">
-        <p class="dir__n">Direction ${String.fromCharCode(65 + i)}</p>
+        <p class="dir__n">Direction ${String.fromCharCode(65 + i)}${d.chosen ? ' · <strong class="dir__chosen">Chosen</strong>' : ''}</p>
         <h3 class="dir__name">${esc(t.name)}</h3>
         <p class="dir__tag">${esc(t.tagline)}</p>
         <p class="dir__sum">${esc(t.summary)}</p>
@@ -219,6 +220,7 @@ section { scroll-margin-top: 80px; }
 .dir__shots:hover .dir__phone { transform: translateY(-8px) rotate(-1.5deg); }
 .dir__body { display: grid; gap: 12px; padding: 6px clamp(4px, 1vw, 12px) 10px; align-content: start; }
 .dir__n { font-family: var(--f-mono); font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.dir__chosen { padding: 2px 8px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 700; }
 .dir__name { font-size: clamp(2rem, 2.4vw + 1rem, 2.9rem); font-weight: 800; letter-spacing: -0.04em; }
 .dir__tag { font-weight: 700; color: var(--brand); }
 .dir__sum { color: var(--muted); }

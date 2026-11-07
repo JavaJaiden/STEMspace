@@ -352,6 +352,7 @@ h1, h2, h3, h4 { font-stretch: 112%; letter-spacing: -0.02em; }
 .pricebox__price strong { font-stretch: 118%; }
 .pricebox .pill--pink { background: #fff; color: #b8164f; }
 .cta-band--brand { background: var(--c-ink); border-top: 1.5px solid var(--c-ink); }
+.cta-band--brand .eyebrow { color: #ffb3cb; }
 .cta-band__title { font-stretch: 114%; }
 .cta-band--brand .btn--primary { --btn-bg: #f5f2ea; --btn-fg: var(--c-ink); }
 .cta-band--brand .btn--primary:hover { --btn-bg: var(--c-accent-strong); --btn-fg: #fff; box-shadow: 4px 4px 0 #f5f2ea; }

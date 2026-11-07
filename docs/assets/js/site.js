@@ -354,6 +354,32 @@
   /* ── Mobile drawer items cascade in ────────────────────────────────────── */
   $$('.drawer__list > li, .drawer__actions > *').forEach((li, i) => li.style.setProperty('--i', i));
 
+  /* ── Orbit: cards lit by the cursor; the hero system leans toward it ──── */
+  if (document.body.classList.contains('theme-orbit') && !reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const lit = '.ob-m a, .ob-tx__card, .ob-involved__grid a, .pcard__link, .reg a, .way a, .resource a, .get, .ob-panel, .ob-clockcard';
+    document.addEventListener('pointermove', (e) => {
+      const el = e.target.closest && e.target.closest(lit);
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', `${Math.round(e.clientX - r.left)}px`);
+      el.style.setProperty('--my', `${Math.round(e.clientY - r.top)}px`);
+    }, { passive: true });
+    const sys = $('.ob-system');
+    const stage = sys && sys.closest('.ob-hero');
+    if (stage) {
+      let raf = 0;
+      stage.addEventListener('pointermove', (e) => {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+          const r = stage.getBoundingClientRect();
+          sys.style.setProperty('--tx', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+          sys.style.setProperty('--ty', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+        });
+      });
+      stage.addEventListener('pointerleave', () => { sys.style.setProperty('--tx', '0'); sys.style.setProperty('--ty', '0'); });
+    }
+  }
+
   /* ── Venue map: a pannable map opens on its busiest area; hovering or
         focusing a venue in the list lights up its pin ─────────────────────── */
   $$('[data-map-focus]').forEach((frame) => {

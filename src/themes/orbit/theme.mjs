@@ -1,7 +1,7 @@
 // ORBIT — cinematic deep-space. Night-sky gradients, pink orbit rings and a
 // mission-control voice; the logo's rocket-and-orbit motif at full scale.
 import fs from 'node:fs';
-import { html, raw, cx } from '../../lib/html.mjs';
+import { html, raw, cx, esc, isRaw } from '../../lib/html.mjs';
 import { icon, glyph } from '../../lib/icons.mjs';
 import { header, footer } from '../../lib/chrome.mjs';
 import { pageHero as basePageHero } from '../../lib/pages.mjs';
@@ -9,6 +9,8 @@ import { graphic as baseGraphic } from '../../lib/ui.mjs';
 
 const MAP = JSON.parse(fs.readFileSync(new URL('../../data/launch-map.json', import.meta.url), 'utf8'));
 const pad2 = (n) => String(n).padStart(2, '0');
+// Runs of all-caps words (FIRST LEGO, STEM) in big titles get a touch of tracking
+const caps = (t) => raw((isRaw(t) ? String(t) : esc(t)).replace(/\b([A-Z]{2,}(?:[ -][A-Z]{2,})*)\b/g, '<span class="caps">$1</span>'));
 
 // Math tutoring artwork: a projectile's flight plotted on graph paper,
 // h(t) = 19.6t − 4.9t² (apex 19.6 m at 2 s, back down at 4 s).
@@ -164,9 +166,26 @@ const orbitArt = (variant = '') => html`<div class="${cx('phero__aside ob-phero_
   ${variant === 'sun' ? '' : html`<ellipse cx="260" cy="210" rx="128" ry="34" fill="none" stroke="url(#obArtRing)" stroke-width="3" opacity=".55" transform="rotate(-16 260 210)"/>`}
   <circle cx="260" cy="210" r="${variant === 'sun' ? 64 : 58}" fill="url(#obPlanet)"/>
   ${variant === 'sun' ? '' : html`<ellipse cx="260" cy="210" rx="128" ry="34" fill="none" stroke="url(#obArtRing)" stroke-width="3" pathLength="100" stroke-dasharray="50 50" transform="rotate(-16 260 210)"/>`}
+  ${variant === 'faq' ? html`<text class="ob-orrery__q" x="260" y="236" text-anchor="middle">?</text>` : ''}
   ${variant === 'lost' ? html`<g class="ob-lost"><path class="ob-lost__trail" d="M300 330C360 330 420 300 452 262"/><g class="ob-lost__ship" transform="translate(452 262) rotate(-40)"><path d="M0-14C7-7 8 4 5 12H-5C-8 4-7-7 0-14Z" fill="#fff"/><circle cy="-2" r="3" fill="#46b3e0"/><path d="M-5 12L-9 17V8M5 12L9 17V8" fill="#ff7ba8"/></g></g>` : ''}
   <g fill="#fff"><circle cx="62" cy="60" r="1.6"/><circle cx="470" cy="48" r="1.2"/><circle cx="420" cy="372" r="1.6"/><circle cx="96" cy="356" r="1.1"/><circle cx="352" cy="96" r="1"/></g>
 </svg></div>`;
+
+// Gallery: a small planet system made of photos
+function galleryArt(ctx) {
+  const { ui } = ctx;
+  return html`<div class="phero__aside ob-phero__gallery" aria-hidden="true"><div class="ob-system ob-system--mini">
+    <div class="ob-system__orbit ob-system__orbit--outer"></div><div class="ob-system__orbit ob-system__orbit--inner"></div>
+    <figure class="ob-planet">${ui.img(ctx, 'mission-fll-event', { alt: '' })}</figure>
+    <div class="ob-sats"><figure class="ob-sat ob-sat--a">${ui.img(ctx, 'balloon-launch', { alt: '', pos: '50% 35%' })}</figure><figure class="ob-sat ob-sat--b">${ui.img(ctx, 'cardboard-rocket', { alt: '' })}</figure><figure class="ob-sat ob-sat--c">${ui.img(ctx, 'fll-cheer', { alt: '' })}</figure></div>
+  </div></div>`;
+}
+
+// Phone menu: the next event, counting down, in the space above the buttons
+function drawerCard(ctx) {
+  const { ui, scrimmage: s } = ctx;
+  return html`<a class="ob-drawercard" href="${s.slug}"><span class="ob-label">Next launch · T-minus</span>${ui.countdown(ctx, s.start)}<strong>${s.shortTitle}</strong><span>${s.dayLabel}, ${s.date}</span></a>`;
+}
 
 // The crew on one orbit (staff page)
 function crewArt(ctx) {
@@ -223,7 +242,8 @@ function pageHero(ctx, o) {
     aside = page.type === 'staff' ? crewArt(ctx)
       : page.type === 'events' ? clockArt(ctx)
         : page.type === 'contact' ? html`<div class="phero__aside ob-phero__map">${homeMap(ctx, { cls: 'ob-homemap--hero', w: 360, h: 260 })}</div>`
-          : orbitArt(page.type === 'summer' ? 'sun' : page.type === 'notfound' ? 'lost' : '');
+          : page.type === 'gallery' ? galleryArt(ctx)
+            : orbitArt(page.type === 'summer' ? 'sun' : page.type === 'notfound' ? 'lost' : page.type === 'faq' ? 'faq' : '');
   }
   // Small or very wide photos would be blown up to fill a 4:3 frame; show them
   // at their own size inside a "viewport" lit by a blurred copy instead.
@@ -239,7 +259,7 @@ function pageHero(ctx, o) {
       <div class="phero__text">
         ${ui.crumbs(ctx)}
         ${o.eyebrow ? html`<p class="eyebrow">${o.eyebrow}</p>` : ''}
-        <h1 class="phero__title">${o.title}</h1>
+        <h1 class="phero__title">${caps(o.title)}</h1>
         ${o.sub ? html`<p class="phero__sub">${o.sub}</p>` : ''}
         ${o.pills ? html`<div class="phero__pills">${o.pills}</div>` : ''}
         ${o.lead ? html`<p class="phero__lead">${o.lead}</p>` : ''}
@@ -271,7 +291,7 @@ function home(ctx, p) {
     <div class="container ob-hero__inner">
       <div class="ob-hero__text">
         <p class="ob-telemetry"><span class="ob-telemetry__lead">${org.welcome}</span><span class="ob-telemetry__row" aria-hidden="true"><span>${org.home.locality}, ${org.home.region}</span><span>${org.home.lat.toFixed(4)}<span class="ob-deg">°</span>&#8239;N&nbsp;&nbsp;${Math.abs(org.home.lng).toFixed(4)}<span class="ob-deg">°</span>&#8239;W</span></span></p>
-        <h1 class="ob-hero__title">STEM is for <em class="ob-accent">everyone.</em></h1>
+        <h1 class="ob-hero__title"><span class="caps">STEM</span> is for <em class="ob-accent">everyone.</em></h1>
         <p class="ob-hero__lead">Enhance your child’s learning with hands-on, small-group STEM and technology education — from a first robot to a real high-altitude research payload.</p>
         <div class="ob-hero__actions">
           ${ui.btn(ctx, { label: 'Explore programs', href: 'programs.html', size: 'lg' })}
@@ -302,7 +322,7 @@ function home(ctx, p) {
     <div class="container">
       <div class="ob-panel" data-reveal>
         <div class="ob-panel__main">
-          <p class="ob-label">Next launch · ${s.edition} · ${s.audience}</p>
+          <p class="ob-label"><span class="nowrap">Next launch ·</span> <span class="nowrap">${s.edition} ·</span> <span>${s.audience}</span></p>
           <h2 id="ob-launch-title" class="ob-panel__title">${s.title}</h2>
           <p class="ob-panel__tag">${s.tagline}</p>
           ${ui.eventMeta(ctx, s, { cls: 'event-meta--bar' })}
@@ -418,7 +438,7 @@ export default {
   themeColor: '#050E1A',
   iconWeight: 'regular',
   preload: ['space-grotesk-latin-wght-normal.woff2', 'inter-latin-wght-normal.woff2'],
-  header: (ctx) => header(ctx, { cls: 'ob-header', logo: 'white' }),
+  header: (ctx) => header(ctx, { cls: 'ob-header', logo: 'white', drawerExtra: drawerCard(ctx) }),
   footer: (ctx) => footer(ctx, { cls: 'ob-footer', logo: 'white', top: html`<div class="ob-horizon" aria-hidden="true"></div>` }),
   pageHero,
   ui: { graphic, mapEmbed: (ctx) => homeMap(ctx) },

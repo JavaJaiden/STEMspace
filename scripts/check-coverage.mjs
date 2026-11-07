@@ -36,7 +36,7 @@ const norm = (s) => decode(String(s)).toLowerCase()
   .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, '')
   .replace(/[’‘`´]/g, "'").replace(/[“”]/g, '"').replace(/[–—‐‑−]/g, '-').replace(/…/g, '...')
   .replace(/[®™]/g, '').replace(/\*\*/g, '').replace(/highschool/g, 'high school')
-  .replace(/[\s ​]+/g, '');
+  .replace(/[\s ​⁠]+/g, '');
 const stripQuotes = (s) => s.replace(/^["'“”‘’\s]+|["'“”‘’\s]+$/g, '');
 
 function pageData(file) {

@@ -28,7 +28,8 @@ export const imgUrl = (ctx, id) => `${ctx.root}assets/img/${id}.webp`;
 export function btn(ctx, { label, href, variant = 'primary', ico = 'arrow-right', size, cls, external, attrs: extra = {} }) {
   const ext = external ?? /^https?:/.test(href);
   const i = ext && ico === 'arrow-right' ? 'arrow-up-right' : ico;
-  return html`<a${attrs({ class: cx('btn', `btn--${variant}`, size && `btn--${size}`, cls), href: link(ctx, href), ...(ext ? extAttrs(href) : {}), ...extra })}><span>${label}</span>${i ? icon(i, { cls: 'icon btn__icon' }) : ''}${ext ? html`<span class="sr-only"> (opens in a new tab)</span>` : ''}</a>`;
+  const glyphEl = i ? icon(i, { cls: cx('icon btn__icon', i === 'arrow-left' && 'btn__icon--back') }) : '';
+  return html`<a${attrs({ class: cx('btn', `btn--${variant}`, size && `btn--${size}`, cls), href: link(ctx, href), ...(ext ? extAttrs(href) : {}), ...extra })}>${i === 'arrow-left' ? glyphEl : ''}<span>${label}</span>${i === 'arrow-left' ? '' : glyphEl}${ext ? html`<span class="sr-only"> (opens in a new tab)</span>` : ''}</a>`;
 }
 
 export const pill = (text, variant = 'pink', cls = '') => html`<span class="${cx('pill', `pill--${variant}`, cls)}">${text}</span>`;

@@ -4,8 +4,8 @@ Three complete redesign directions for [thestemspace.org](https://www.thestemspa
 
 | Direction | Feel | Open |
 | --- | --- | --- |
+| **Orbit** (chosen) | Cinematic deep-space. Glowing orbit rings, a mission-control countdown, a map of every STEM Space site, full-bleed portrait quotes and payload photography make the space research the headline. | `docs/orbit/index.html` |
 | **Launchpad** | Bright, playful and parent-first. The STEM Space flyers (blue panels, pink pills, framed photos, logo confetti) turned into a website. | `docs/launchpad/index.html` |
-| **Orbit** | Cinematic deep-space. Glowing orbit rings, a mission-control countdown, full-bleed portrait quotes and payload photography make the space research the headline. | `docs/orbit/index.html` |
 | **Blueprint** | Editorial engineering journal. Blueprint paper, numbered sections, spec sheets, printed plates and red-pen annotations. | `docs/blueprint/index.html` |
 
 `docs/index.html` is a review hub. It compares the three directions, shows how the redesign stacks up against six Maryland STEM nonprofits' websites, links every page in every version, and lists the content decisions to make before launch.
@@ -17,6 +17,45 @@ npm run serve        # → http://localhost:8090
 ```
 
 Or publish with GitHub Pages: **Settings → Pages → Deploy from a branch →** this branch, folder **`/docs`**.
+
+## Orbit, the chosen direction
+
+Orbit got a second, page-by-page polish after it was picked:
+
+- **Launch-site map.** The home page plots all six STEM Space venues on a dotted map of central Maryland, with glowing routes out from home base in Pasadena. Hovering a venue in the list lights up its pin. On phones the map pans sideways and opens on the busiest area. The coastline and county lines come from US Census boundary files (public domain), and the venue positions are OpenStreetMap lookups of the addresses on the live site; `scripts/build-map.py` rebuilds `src/data/launch-map.json`.
+- **Art made for each page instead of a stock graphic:**
+  - home: the photo planet system leans toward your cursor
+  - staff: the whole crew on one orbit
+  - events: a live mission clock
+  - contact and footer: a dotted home-base map, replacing the Google Maps embeds
+  - gallery: a photo planet system
+  - FAQ: a "?" planet
+  - summer: a sun
+  - 404: a rocket off course
+  - math tutoring: a drawn trajectory plot, h(t) = 19.6t − 4.9t²
+  - CAD: an Onshape-style wireframe bracket
+  - forms and policy pages: a compact hero with no art
+- **Photos are never blown up.** Small or very wide photos sit at their own size in a "viewport" lit by a blurred copy, with HUD corner brackets, instead of being stretched to fill the frame.
+- **Mission language throughout:**
+  - a T−3 → T−0 flight plan for the Space Team
+  - "mission brief" detail cards with stacked Michroma labels
+  - summer weeks laid out on a dashed orbit timeline with date chips
+  - a "Registration open" status light beside every countdown
+  - the next launch, counting down, inside the phone menu
+- **Cinematic finishes:**
+  - every dark layer fades into the star field, so there are no hard section edges
+  - the footer comes in over a planet's horizon with sunrise on the rim
+  - the star field drifts at its own depth as you scroll
+  - cards light up under the cursor, and primary buttons catch a sweep of light
+  - CTA and price bands are floating panels with their own orbit
+- **Content clean-up:**
+  - no repeated photos on a page
+  - sentence case and LEGO casing throughout
+  - year ranges and em dashes that never break badly
+  - consistent price units
+  - a real Contract Services page and a Volunteer page with ways to help
+  - Privacy and Accessibility pages with a table of contents
+  - a call to action at the end of every page
 
 ## What's included in every version
 
@@ -32,7 +71,7 @@ Or publish with GitHub Pages: **Settings → Pages → Deploy from a branch →*
 - **Photo gallery** grouped by program, with jump links and a lightbox.
 - **Flyer details as real text.** Information that only lived in flyer images is now readable and searchable; the flyers are still viewable and downloadable.
 - **Vector logo, rebuilt as clean geometry.** The logo file on the live site is a 197×100 px screenshot, so every part of the logo was modelled as geometry and fitted to the largest copy on the site (the Space Research Team flyer). That covers the uniform-stroke lettering, the symmetric rocket, the elliptical orbit swooshes, and the exact stars, triangle and dots. It overlaps the original by about 95% (blue) and 93% (pink), with crisp corners at any size. See [`scripts/logo/`](scripts/logo/README.md). Logo, icon and hub-preview file names carry a content hash (for example `stem-space-logo.d58a057a.svg`), so browsers never show a stale cached copy after an update. `docs/assets/brand/` has color, white and navy versions plus a rocket app icon. `scripts/brand-rasters.cjs` renders the share card and home-screen icon from them.
-- **Accessible.** Meaningful alt text, keyboard-friendly menus and drawer, skip link, visible focus, reduced-motion support and AA contrast. axe-core reports 0 WCAG 2.1 AA violations across all 126 pages (42 per version) at desktop and phone widths, html-validate passes, and all 15,936 local links, images and anchors resolve.
+- **Accessible.** Meaningful alt text, keyboard-friendly menus and drawer, skip link, visible focus, reduced-motion support and AA contrast. axe-core reports 0 WCAG 2.1 AA violations across all 126 pages (42 per version) at desktop and phone widths, html-validate passes, and all 16,144 local links, images and anchors resolve.
 - **Fast and findable.** No frameworks, WebP images (2.7 MB of site photos, down from about 15 MB, plus about 1 MB of portraits), self-hosted fonts, lazy-loaded media. Pages include descriptions, Open Graph tags and schema.org data (organization, event, courses, FAQ, breadcrumbs). Each version ships `sitemap.xml`, `robots.txt` and a web manifest.
 
 ## How it's built
@@ -55,7 +94,7 @@ npm run build    # render all versions → run the coverage check → rebuild th
 npm run check    # coverage check only (exits non-zero if anything is missing)
 ```
 
-To change content, edit `src/content/*.mjs` and rebuild; all three versions update together. To regenerate the logo files, run `pip install shapely`, then `npm run logo` (see `scripts/logo/README.md`; the fitting tools there can refit it from the original artwork). To refresh images from the live site, run `python3 scripts/optimize-images.py` (needs Pillow). `scripts/screenshots.cjs` and `scripts/hub-shots.cjs` capture screenshots with Playwright.
+To change content, edit `src/content/*.mjs` and rebuild; all three versions update together. To rebuild the launch-site map data, see the header of `scripts/build-map.py` (needs `pyshp` and `shapely`). To regenerate the logo files, run `pip install shapely`, then `npm run logo` (see `scripts/logo/README.md`; the fitting tools there can refit it from the original artwork). To refresh images from the live site, run `python3 scripts/optimize-images.py` (needs Pillow). `scripts/screenshots.cjs` and `scripts/hub-shots.cjs` capture screenshots with Playwright.
 
 ## Before launch
 
