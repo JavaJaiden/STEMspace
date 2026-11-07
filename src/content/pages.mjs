@@ -115,7 +115,6 @@ export const pages = [
     slug: 'programs', type: 'programs', section: 'programs',
     seoTitle: 'All Programs — STEM Space',
     title: 'Programs', // new copy
-    lead: 'Summer camps, after-school classes, FIRST LEGO League teams, math tutoring and real space research — find the right fit for your child.', // new copy
     description: 'Browse every STEM Space program by grade and type: summer camps, after-school classes, FIRST LEGO League teams, math tutoring and the high school Space Team.',
     ogImage: 'fll-workshop',
   },
@@ -555,7 +554,7 @@ export const pages = [
     slug: 'volunteer', type: 'volunteer', section: 'involved',
     seoTitle: 'Volunteer — STEM Space',
     title: 'Volunteer with STEM Space',
-    lead: 'Share your STEM skills with the next generation of innovators. Tell us a little about yourself and we’ll be in touch.', // new copy
+    lead: 'Share your STEM skills with the next generation of innovators.', // new copy
     description: 'Volunteer with STEM Space and help inspire the next generation of engineers, scientists and makers in Anne Arundel County.',
     button: { label: 'Reach Out', href: org.links.volunteerForm },
     img: 'mission-team',
@@ -582,7 +581,7 @@ export const pages = [
     slug: 'contract-services', type: 'contract', section: 'programs',
     seoTitle: 'Contracted STEM Education Programs — STEM Space',
     title: 'Contracted STEM Education Programs',
-    lead: 'Interested in bringing STEM Space programs to your school or organization? Get in touch and we’ll plan it with you.', // new copy
+    lead: 'Interested in bringing STEM Space programs to your school or organization?', // new copy
     description: 'Bring STEM Space’s hands-on STEM education programs to your school or organization.',
     img: 'contract-classroom',
     ogImage: 'contract-classroom',
@@ -600,13 +599,12 @@ export const pages = [
     slug: 'gallery', type: 'gallery', section: 'about',
     seoTitle: 'Photo Gallery — STEM Space',
     title: 'Gallery',
-    lead: 'Robots, camps, competitions and real research payloads: a look inside STEM Space programs.',
     description: 'Photos from STEM Space programs: FIRST LEGO League teams and competitions, summer camps, and high-altitude balloon research.',
     groups: [
-      { title: 'FIRST LEGO League', text: 'Building, coding and competing, from the first scrimmage to the Robot Performance Award.', ids: ['fll-award-crowd', 'fll-cheer', 'fll-table-laptop', 'fll-workshop', 'fll-spike-build', 'spike-mat', 'mission-fll-event', 'mission-trophy'] },
-      { title: 'Summer camps & workshops', text: 'Week-long camps where every camper designs, builds and tests.', ids: ['lunar-arena', 'cardboard-rocket', 'wedo-tablet', 'robot-close', 'printed-robot', 'gael-breadboard'] },
-      { title: 'Space research', text: 'Payloads that fly on high-altitude research balloons.', ids: ['balloon-launch', 'mission-payload-red', 'mission-payload-gold'] },
-      { title: 'In the classroom', text: 'Our team and contracted programs at schools and organizations.', ids: ['contract-classroom', 'mission-team'] },
+      { title: 'FIRST LEGO League', ids: ['fll-award-crowd', 'fll-cheer', 'fll-table-laptop', 'fll-workshop', 'fll-spike-build', 'spike-mat', 'mission-fll-event', 'mission-trophy'] },
+      { title: 'Summer camps & workshops', ids: ['lunar-arena', 'cardboard-rocket', 'wedo-tablet', 'robot-close', 'printed-robot', 'gael-breadboard'] },
+      { title: 'Space research', ids: ['balloon-launch', 'mission-payload-red', 'mission-payload-gold'] },
+      { title: 'In the classroom', ids: ['contract-classroom', 'mission-team'] },
     ],
     ogImage: 'fll-award-crowd',
   },
@@ -653,7 +651,7 @@ export const pages = [
     slug: 'register', type: 'register', section: 'register',
     seoTitle: 'Register — STEM Space',
     title: 'Register', // new copy
-    lead: 'Pick a program to get started. Each registration opens the right form for that program.', // new copy
+    lead: 'Pick a program to get started.', // new copy
     description: 'Register for STEM Space summer camps, after-school classes, FIRST LEGO League teams, the Space Team, math tutoring or the Rockville Robotics Scrimmage.',
     ogImage: 'banner-register',
   },

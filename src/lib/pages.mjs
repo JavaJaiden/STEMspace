@@ -398,7 +398,7 @@ export const renderers = {
     return html`
       ${hero(ctx, { eyebrow: `About STEM Space · ${count} photos`, title: p.title, lead: p.lead, cls: 'phero--gallery',
         actions: html`<nav class="jump" aria-label="Gallery sections">${p.groups.map((g) => html`<a class="jump__link" href="#${slugify(g.title)}">${g.title}<span>${g.ids.length}</span></a>`)}</nav>` })}
-      ${p.groups.map((g, gi) => sec(ctx, { id: slugify(g.title), tone: gi % 2 ? 'tint' : undefined, eyebrow: `${g.ids.length} photos`, title: g.title, intro: g.text,
+      ${p.groups.map((g, gi) => sec(ctx, { id: slugify(g.title), tone: gi % 2 ? 'tint' : undefined, eyebrow: `${g.ids.length} photos`, title: g.title, intro: g.text || undefined,
         content: html`<ul class="masonry">${g.ids.map((id) => html`<li class="${cx('masonry__item', ctx.images[id].w / ctx.images[id].h < 0.85 && 'masonry__item--tall', ctx.images[id].w / ctx.images[id].h > 1.7 && 'masonry__item--wide')}" data-reveal><a href="${ui.imgUrl(ctx, id)}" data-lightbox="${slugify(g.title)}" data-caption="${ctx.alt[id]}">${ui.img(ctx, id, { cls: 'masonry__img' })}<span class="masonry__cap">${ctx.alt[id]}</span></a></li>`)}</ul>` }))}
       ${ctaBand(ctx, { title: 'See yourself in these photos?', text: 'Find the program that fits your child.', actions: html`${ui.btn(ctx, { label: 'Explore programs', href: 'programs.html' })}${ui.btn(ctx, { label: 'Follow on Instagram', href: ctx.org.instagram.url, variant: 'ghost', ico: 'instagram' })}` })}`;
   },

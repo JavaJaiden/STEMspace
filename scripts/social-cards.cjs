@@ -47,9 +47,8 @@ const BY_SLUG = { skylab: 'balloon-launch' };
         : grades || (first.length <= 72 ? first : '');
     const img = [BY_SLUG[page.slug], page.img, page.ogImage, STAND_IN[page.type]].find(fit);
     const html = `<!doctype html><html><head><meta charset="utf-8"><style>
-      @font-face { font-family: "Space Grotesk"; font-weight: 300 700; src: url(${file('assets/fonts/space-grotesk-latin-wght-normal.woff2')}) format("woff2"); }
+      @font-face { font-family: "Archivo"; font-weight: 100 900; font-stretch: 62% 125%; src: url(${file('assets/fonts/archivo-latin-standard-normal.woff2')}) format("woff2"); }
       @font-face { font-family: "Inter"; font-weight: 100 900; src: url(${file('assets/fonts/inter-latin-wght-normal.woff2')}) format("woff2"); }
-      @font-face { font-family: "IBM Plex Mono"; font-weight: 500; src: url(${file('assets/fonts/ibm-plex-mono-latin-500-normal.woff2')}) format("woff2"); }
       html, body { margin: 0; }
       body { position: relative; width: 1200px; height: 630px; overflow: hidden; color: #fff; font-family: Inter, sans-serif; background:
         radial-gradient(760px 520px at 78% 48%, rgba(0, 94, 128, .5), transparent 66%), radial-gradient(520px 360px at 100% 0%, rgba(236, 53, 117, .16), transparent 64%), #050e1a; }
@@ -60,11 +59,11 @@ const BY_SLUG = { skylab: 'balloon-launch' };
         radial-gradient(1.2px 1.2px at 38% 52%, #fff 50%, transparent 51%), radial-gradient(1.4px 1.4px at 62% 30%, #cfe8f7 50%, transparent 51%); }
       .logo { position: absolute; left: 72px; top: 56px; width: 168px; height: auto; }
       .text { position: absolute; left: 72px; top: 196px; width: 560px; }
-      .k { margin: 0 0 18px; font: 600 19px/1.3 Inter; letter-spacing: .1em; text-transform: uppercase; color: #8fb9cf; }
-      h1 { margin: 0; font: 700 ${page.title.length > 34 ? 58 : 66}px/1.02 "Space Grotesk"; letter-spacing: -0.04em; text-wrap: balance; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+      .k { margin: 0 0 18px; font: 500 22px/1.3 Inter; color: #8fb9cf; }
+      h1 { margin: 0; font: 800 ${page.title.length > 34 ? 50 : 58}px/1 "Archivo"; font-stretch: 118%; letter-spacing: -0.02em; text-wrap: balance; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
       h1 em { font-style: normal; color: #ff7ba8; }
       .s { margin: 22px 0 0; font: 500 26px/1.35 Inter; color: #b9cfdc; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-      .url { position: absolute; left: 72px; bottom: 50px; font: 500 20px "IBM Plex Mono"; color: #8fb9cf; }
+      .url { position: absolute; left: 72px; bottom: 50px; font: 600 20px Inter; letter-spacing: .02em; color: #8fb9cf; }
       .sys { position: absolute; left: 718px; top: 115px; width: 400px; height: 400px; }
       .planet { position: absolute; inset: 0; z-index: 2; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 2px rgba(255, 255, 255, .2), 0 0 90px 8px rgba(0, 94, 128, .45); }
       .planet img { width: 100%; height: 100%; object-fit: cover; }

@@ -4,7 +4,7 @@ Three complete redesign directions for [thestemspace.org](https://www.thestemspa
 
 | Direction | Feel | Open |
 | --- | --- | --- |
-| **Orbit** (chosen) | Deep space, drawn with restraint. The logo assembles itself and rises over a planet's horizon, a live countdown to the next event, a map of every STEM Space site, full-bleed portrait quotes and payload photography make the space research the headline. | `docs/orbit/index.html`, launch build in `site/` |
+| **Orbit** (chosen) | Deep space, drawn with restraint. Wide Archivo headlines, the logo's rocket orbiting a photo planet, a balloon that climbs to 100,000 ft as you scroll, an odometer countdown and a map of every STEM Space site. | `docs/orbit/index.html`, launch build in `site/` |
 | **Launchpad** | Bright, playful and parent-first. The STEM Space flyers (blue panels, pink pills, framed photos, logo confetti) turned into a website. | `docs/launchpad/index.html` |
 | **Blueprint** | Editorial engineering journal. Blueprint paper, numbered sections, spec sheets, printed plates and red-pen annotations. | `docs/blueprint/index.html` |
 
@@ -22,15 +22,16 @@ Or publish with GitHub Pages: **Settings → Pages → Deploy from a branch →*
 
 ## Orbit, the chosen direction
 
-After it was picked, Orbit got a page-by-page polish and then a restraint pass, so it reads as designed rather than generated:
+After it was picked, Orbit got a page-by-page polish, then two passes to make it read as designed rather than generated: fewer words, plain shapes, and motion that belongs to STEM Space rather than to a template.
 
-- **The logo moves.** The header logo is inline SVG built from the brand file. On the first page of a visit it assembles itself: the letters rise, the orbit swings into place, the rocket lifts in on its exhaust and the stars come out. At the foot of every page a large copy rises over a planet's horizon as you scroll to it. Hovering either one fires the rocket's engine. With reduced motion everything is static.
-- **Plain, confident type and no glows.**
-  - Labels are Inter, lightly tracked; numbers (the clock, coordinates, grades) are IBM Plex Mono.
-  - Buttons are flat, and the second action in a pair is a plain text link.
-  - Cards have hairline edges instead of glows. Nothing is boxed inside a box: event details, perks, resources, ways to help and summer weeks sit on hairlines.
-- **Next event.** On the home page, a bulletin under the hero lists when, where and cost, with a countdown whose digits roll as they change. The same clock is on the events page and in the phone menu.
-- **Programs index.** The four program families are listed as rows (photo, name, facts) instead of a tile mosaic. News and get-involved cards put their words under the photo, not over it.
+- **Type with a point of view.** Headlines and numbers are Archivo set wide, which echoes the logo's extended letters; everything else is Inter. There are no wide-tracked tech labels or monospace "readouts".
+- **Fewer words.** The home page is a headline, one line and two ways in, then the sections speak through pictures and big names. Coordinates, captions, eyebrow labels, stats rows and intro paragraphs are gone, and the inner pages lost the hero blurbs that only repeated their titles.
+- **Plain controls.** Buttons are flat, squared-off and arrow-free, and the second action in a pair is a plain underlined link. Cards have hairline edges, not glows, and nothing is boxed inside a box.
+- **Home hero.** The logo's own rocket orbits a planet made of a STEM Space photo. It rides the logo's tapered pink swoosh and passes behind the planet on the far side.
+- **Countdown.** The next event's clock is four big numbers whose digits roll like an odometer. The same clock is on the events page and in the phone menu.
+- **Programs.** Five program names are set big. On desktop the hovered program's photo follows the cursor; on phones it sits in the row.
+- **The balloon flight.** As you scroll, a research balloon climbs from the ground to 100,000 ft. The sky goes black, the stars come out, the Earth curves away below, the balloon swells as the air thins, and the altimeter counts up. With reduced motion it is a still picture of the top of the flight.
+- **The logo moves.** The header logo assembles itself on the first page of a visit. At the foot of every page a large copy rises over a planet's horizon, and hovering either one fires the engine.
 - **Launch-site map.** All six STEM Space venues are plotted on a dotted map of central Maryland, with routes out from home base in Pasadena; hovering a venue lights up its pin. The coastline and county lines are US Census boundary files (public domain), and the venue positions are OpenStreetMap lookups of the live site's addresses. `scripts/build-map.py` rebuilds `src/data/launch-map.json`.
 - **Art made for each page:**
   - staff: the crew on one orbit
@@ -42,7 +43,7 @@ After it was picked, Orbit got a page-by-page polish and then a restraint pass, 
   - 404: a rocket off course
   - math tutoring: a trajectory plot
   - CAD: an Onshape-style wireframe
-- **Scroll-linked motion that works.** The star field, hero, research and quote photos drift with the scroll. Sections that clip their overflow use `overflow: clip`, because `hidden` turns a section into its own scroll box and freezes any scroll-driven animation inside it.
+- **Scroll-linked motion that works.** The star field, the hero and the quote portraits drift with the scroll. Sections that clip their overflow use `overflow: clip`, because `hidden` turns a section into its own scroll box and freezes any scroll-driven animation inside it.
 - **Photos are never blown up.** Small or very wide photos sit at their own size in a frame lit by a blurred copy.
 - **Content clean-up:**
   - no repeated photos on a page
@@ -66,7 +67,7 @@ After it was picked, Orbit got a page-by-page polish and then a restraint pass, 
 - **Photo gallery** grouped by program, with jump links and a lightbox.
 - **Flyer details as real text.** Information that only lived in flyer images is now readable and searchable; the flyers are still viewable and downloadable.
 - **Vector logo, rebuilt as clean geometry.** The logo file on the live site is a 197×100 px screenshot, so every part of the logo was modelled as geometry and fitted to the largest copy on the site (the Space Research Team flyer). That covers the uniform-stroke lettering, the symmetric rocket, the elliptical orbit swooshes, and the exact stars, triangle and dots. It overlaps the original by about 95% (blue) and 93% (pink), with crisp corners at any size. See [`scripts/logo/`](scripts/logo/README.md). Logo, icon and hub-preview file names carry a content hash (for example `stem-space-logo.d58a057a.svg`), so browsers never show a stale cached copy after an update. `docs/assets/brand/` has color, white and navy versions plus a rocket app icon. `scripts/brand-rasters.cjs` renders the share card and home-screen icon from them.
-- **Accessible.** Meaningful alt text, keyboard-friendly menus and drawer, skip link, visible focus, reduced-motion support and AA contrast. axe-core reports 0 WCAG 2.1 AA violations across all 126 pages (42 per version) and the launch build at desktop and phone widths. html-validate passes, and every local link, image and anchor resolves: 16,183 in the review build and 5,275 in the launch build.
+- **Accessible.** Meaningful alt text, keyboard-friendly menus and drawer, skip link, visible focus, reduced-motion support and AA contrast. axe-core reports 0 WCAG 2.1 AA violations across all 126 pages (42 per version) and the launch build at desktop and phone widths. html-validate passes, and every local link, image and anchor resolves: 16,161 in the review build and 5,251 in the launch build.
 - **Fast and findable.** No frameworks, WebP images (2.7 MB of site photos, down from about 15 MB, plus about 1 MB of portraits), self-hosted fonts, lazy-loaded media. Pages include descriptions, Open Graph tags with a designed 1200×630 share card per page (`scripts/social-cards.cjs`), a favicon, and schema.org data (organization, event, courses, FAQ, breadcrumbs). Each version ships `sitemap.xml`, `robots.txt` and a web manifest.
 
 ## How it's built

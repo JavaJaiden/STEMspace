@@ -13,10 +13,10 @@ const DIRECTIONS = {
   orbit: {
     mood: 'Deep space, drawn with restraint',
     bestFor: 'Leading with what makes STEM Space unique: real space research, robotics competitions and big ambitions.',
-    type: 'Space Grotesk headlines · Inter text and labels · IBM Plex Mono for numbers (clock, coordinates, grades)',
+    type: 'Archivo set wide for headlines and numbers (it echoes the logo’s extended letters) · Inter for everything else',
     color: 'Deep-space navy with the logo’s pink orbit; hairlines instead of glows; brand blue lifted for contrast on dark',
     photo: 'Circular “planet” crops on orbit rings, full-bleed photos under dark scrims',
-    moves: ['The logo assembles itself on arrival (orbit swings in, the rocket lifts off on its exhaust) and rises over a planet’s horizon at the foot of every page', 'A dotted map of central Maryland with routes from Pasadena to every STEM Space site', 'A live countdown to the next event, a programs index, a T−3 → T−0 flight plan and full-bleed cinematic quotes'],
+    moves: ['The logo’s rocket orbits a planet made of a STEM Space photo, and the logo assembles itself and rises over a planet’s horizon at the foot of every page', 'A research balloon climbs to 100,000 ft as you scroll: the sky goes black, the Earth curves away, the altimeter counts', 'A rolling odometer countdown, a programs list whose photos follow the cursor, and a dotted map of every site'],
     chosen: true,
     swatches: ['#050E1A', '#0B1E31', '#005E80', '#46B3E0', '#EC3575', '#FF7BA8'],
   },

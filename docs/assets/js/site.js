@@ -196,6 +196,38 @@
   }));
 
   /* ── Countdown ────────────────────────────────────────────────────────── */
+  // Orbit sets each number as odometer columns: a strip of digits in a one-digit
+  // window. Counting down, the new digit drops in from above; when a digit wraps
+  // (0 → 9, 00 → 59) it borrows the slot above the 0, then quietly snaps home.
+  const odometer = document.body.classList.contains('theme-orbit') && !reduceMotion;
+  const ODO_EASE = 'transform .65s cubic-bezier(.2, .8, .2, 1)';
+  const odoPlace = (strip, i, animate) => { strip.style.transition = animate ? ODO_EASE : 'none'; strip.style.transform = `translateY(${(-i * 100) / 11}%)`; };
+  const odoColumn = (d) => {
+    const col = document.createElement('span'); col.className = 'odo__col'; col.dataset.d = d;
+    const strip = document.createElement('span'); strip.className = 'odo__strip';
+    strip.innerHTML = `<span>${d}</span>${'0123456789'.split('').map((n) => `<span>${n}</span>`).join('')}`;
+    col.append(strip); odoPlace(strip, +d + 1, false);
+    return col;
+  };
+  const odoRoll = (col, d) => {
+    const strip = col.firstChild; const prev = +col.dataset.d;
+    if (prev === d) return;
+    col.dataset.d = d;
+    clearTimeout(col.t);
+    if (d < prev) { odoPlace(strip, d + 1, true); return; }
+    if (prev !== 0) { odoPlace(strip, d + 1, false); return; } // a jump (the tab was asleep): no spin
+    strip.firstChild.textContent = d;
+    odoPlace(strip, 0, true);
+    col.t = setTimeout(() => odoPlace(strip, d + 1, false), 700);
+  };
+  const setNum = (el, str) => {
+    if (!odometer) { el.textContent = str; return; }
+    if (el.dataset.v === str) return;
+    const fresh = !el.dataset.v || el.dataset.v.length !== str.length;
+    el.dataset.v = str;
+    if (fresh) { el.textContent = ''; el.classList.add('odo'); [...str].forEach((ch) => el.append(odoColumn(ch))); return; }
+    [...str].forEach((ch, i) => odoRoll(el.children[i], +ch));
+  };
   $$('[data-countdown]').forEach((el) => {
     const target = new Date(el.dataset.countdown).getTime();
     const cells = { d: $('[data-cd="d"]', el), h: $('[data-cd="h"]', el), m: $('[data-cd="m"]', el), s: $('[data-cd="s"]', el) };
@@ -208,7 +240,7 @@
         return false;
       }
       const d = Math.floor(diff / 864e5), h = Math.floor((diff % 864e5) / 36e5), m = Math.floor((diff % 36e5) / 6e4), s = Math.floor((diff % 6e4) / 1e3);
-      cells.d.textContent = d; cells.h.textContent = pad(h); cells.m.textContent = pad(m); if (cells.s) cells.s.textContent = pad(s);
+      setNum(cells.d, String(d)); setNum(cells.h, pad(h)); setNum(cells.m, pad(m)); if (cells.s) setNum(cells.s, pad(s));
       el.setAttribute('aria-label', `${d} days, ${h} hours and ${m} minutes to go`);
       return true;
     };
@@ -343,8 +375,8 @@
     reveals.forEach((el) => io.observe(el));
   }
 
-  /* ── Countdown digits tick ─────────────────────────────────────────────── */
-  if (!reduceMotion) {
+  /* ── Countdown digits tick (themes without the odometer) ─────────────────── */
+  if (!reduceMotion && !odometer) {
     $$('[data-countdown] [data-cd]').forEach((cell) => {
       new MutationObserver(() => { cell.classList.remove('is-tick'); void cell.offsetWidth; cell.classList.add('is-tick'); })
         .observe(cell, { childList: true, characterData: true, subtree: true });
@@ -354,23 +386,44 @@
   /* ── Mobile drawer items cascade in ────────────────────────────────────── */
   $$('.drawer__list > li, .drawer__actions > *').forEach((li, i) => li.style.setProperty('--i', i));
 
-  /* ── Orbit: the hero system leans toward the pointer ─────────────────── */
-  if (document.body.classList.contains('theme-orbit') && !reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    const sys = $('.ob-system');
-    const stage = sys && sys.closest('.ob-hero');
-    if (stage) {
-      let raf = 0;
-      stage.addEventListener('pointermove', (e) => {
-        cancelAnimationFrame(raf);
-        raf = requestAnimationFrame(() => {
-          const r = stage.getBoundingClientRect();
-          sys.style.setProperty('--tx', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
-          sys.style.setProperty('--ty', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
-        });
-      });
-      stage.addEventListener('pointerleave', () => { sys.style.setProperty('--tx', '0'); sys.style.setProperty('--ty', '0'); });
-    }
+  /* ── Orbit: the programs list's picture follows the cursor ───────────────── */
+  const plist = $('.ob-plist');
+  if (plist && !reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    let x = 0, y = 0, tx = 0, ty = 0, raf = 0, first = true;
+    const step = () => {
+      x += (tx - x) * 0.16; y += (ty - y) * 0.16;
+      plist.style.setProperty('--px', `${x.toFixed(1)}px`); plist.style.setProperty('--py', `${y.toFixed(1)}px`);
+      plist.style.setProperty('--pr', `${Math.max(-8, Math.min(8, (tx - x) * 0.04)).toFixed(2)}deg`);
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.4 ? requestAnimationFrame(step) : 0;
+    };
+    plist.addEventListener('pointermove', (e) => {
+      const r = plist.getBoundingClientRect(); tx = e.clientX - r.left + 170; ty = e.clientY - r.top;
+      if (first) { x = tx; y = ty; first = false; }
+      if (!raf) raf = requestAnimationFrame(step);
+    });
+    plist.addEventListener('pointerleave', () => { first = true; });
   }
+
+  /* ── Orbit: the balloon ascent follows the scroll ───────────────────────── */
+  const ascent = $('.ob-ascent');
+  if (ascent && !reduceMotion) {
+    ascent.classList.add('is-live');
+    const alt = $('[data-alt]', ascent);
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const r = ascent.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - window.innerHeight)));
+      ascent.style.setProperty('--p', p.toFixed(4));
+      if (alt) alt.textContent = (Math.round(p * 1000) * 100).toLocaleString('en-US');
+    };
+    window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+
+  /* ── Orbit: with reduced motion the hero rocket stays parked on its orbit ─── */
+  if (reduceMotion) $$('svg.ob-orbit').forEach((svg) => { if (svg.pauseAnimations) { svg.pauseAnimations(); svg.setCurrentTime(3.2); } });
 
   /* ── Venue map: a pannable map opens on its busiest area; hovering or
         focusing a venue in the list lights up its pin ─────────────────────── */

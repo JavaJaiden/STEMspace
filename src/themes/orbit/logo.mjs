@@ -26,3 +26,7 @@ const BODY = `<g class="lg-orbit" fill="${PINK}">${P[0]}${P[1]}</g>`
   + `<g class="lg-rocket"><g class="lg-trail">${[P[2], P[3], P[4]].map((el, i) => part('lg-flame', i, PINK, el)).join('')}</g><g class="lg-ship" fill="${WHITE}">${W[13]}${W[14]}</g></g>`;
 
 export const animatedLogo = (cls = '') => raw(`<svg class="ob-logo${cls ? ` ${cls}` : ''}" viewBox="${VIEWBOX}" width="450" height="229" aria-hidden="true" focusable="false">${BODY}</svg>`);
+
+// The rocket alone (exhaust, body and nose), turned so its nose points along +x and
+// centred on the origin: ready to fly along a path with <animateMotion rotate="auto">.
+export const rocketGlyph = (scale = 0.7) => raw(`<g transform="scale(${scale}) rotate(36) translate(-226.5 -38.5)"><g fill="${PINK}">${P[2]}${P[3]}${P[4]}</g><g fill="${WHITE}">${W[13]}${W[14]}</g></g>`);
