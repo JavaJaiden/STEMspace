@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { html, raw, cx, esc, isRaw } from '../../lib/html.mjs';
 import { icon, glyph } from '../../lib/icons.mjs';
 import { header, footer } from '../../lib/chrome.mjs';
-import { pageHero as basePageHero } from '../../lib/pages.mjs';
+import { section as baseSection } from '../../lib/pages.mjs';
 import { graphic as baseGraphic } from '../../lib/ui.mjs';
 import { animatedLogo, rocketGlyph } from './logo.mjs';
 
@@ -138,48 +138,71 @@ function launchMap(ctx) {
   </figure>`;
 }
 
-const ring = (cls = '') => html`<svg class="${cx('ob-ring', cls)}" viewBox="0 0 600 260" aria-hidden="true" focusable="false">
-  <ellipse cx="300" cy="130" rx="290" ry="96" fill="none" stroke="url(#obRingGrad)" stroke-width="3" transform="rotate(-14 300 130)"/>
-  <defs><linearGradient id="obRingGrad" x1="0" x2="1"><stop offset="0" stop-color="#EC3575" stop-opacity="0"/><stop offset=".35" stop-color="#EC3575"/><stop offset=".7" stop-color="#FF7BA8"/><stop offset="1" stop-color="#EC3575" stop-opacity="0"/></linearGradient></defs>
-</svg>`;
-
-// Text-only page heroes get a small orbital system instead of empty space.
-// `sun` warms the centre for summer; `lost` sends a rocket off course (404).
-const orbitArt = (variant = '') => html`<div class="${cx('phero__aside ob-phero__art', variant && `ob-phero__art--${variant}`)}" aria-hidden="true"><svg class="ob-orrery" viewBox="0 0 520 420" focusable="false">
-  <defs>
-    ${variant === 'sun'
-      ? html`<radialGradient id="obPlanet" cx="42%" cy="38%" r="70%"><stop offset="0" stop-color="#fff6d8"/><stop offset=".35" stop-color="#ffc46b"/><stop offset=".75" stop-color="#ff7ba8"/><stop offset="1" stop-color="#b0185d"/></radialGradient>
-        <radialGradient id="obGlow" r="50%"><stop offset="0" stop-color="#ffb35c" stop-opacity=".55"/><stop offset="1" stop-color="#ec3575" stop-opacity="0"/></radialGradient>`
-      : html`<radialGradient id="obPlanet" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#5fc3ec"/><stop offset=".45" stop-color="#0a5a80"/><stop offset="1" stop-color="#03182a"/></radialGradient>
-        <radialGradient id="obGlow" r="50%"><stop offset="0" stop-color="#46b3e0" stop-opacity=".45"/><stop offset="1" stop-color="#46b3e0" stop-opacity="0"/></radialGradient>`}
-    <linearGradient id="obArtRing" x1="0" x2="1"><stop offset="0" stop-color="#EC3575" stop-opacity="0"/><stop offset=".4" stop-color="#EC3575"/><stop offset=".75" stop-color="#FF7BA8"/><stop offset="1" stop-color="#EC3575" stop-opacity="0"/></linearGradient>
-  </defs>
-  <circle cx="260" cy="210" r="${variant === 'sun' ? 190 : 150}" fill="url(#obGlow)"/>
-  <g class="ob-orrery__tilt">
-    <circle class="ob-orrery__path ob-orrery__path--dash" cx="260" cy="210" r="236"/>
-    <circle class="ob-orrery__path" cx="260" cy="210" r="172"/>
-    <circle class="ob-orrery__path" cx="260" cy="210" r="112"/>
-    <g class="ob-orrery__spin ob-orrery__spin--a"><circle cx="496" cy="210" r="7" fill="#ff7ba8"/></g>
-    <g class="ob-orrery__spin ob-orrery__spin--b"><circle cx="88" cy="210" r="5" fill="#cfe8f7"/></g>
-    <g class="ob-orrery__spin ob-orrery__spin--c"><circle cx="260" cy="98" r="4" fill="#46b3e0"/></g>
-  </g>
-  ${variant === 'sun' ? '' : html`<ellipse cx="260" cy="210" rx="128" ry="34" fill="none" stroke="url(#obArtRing)" stroke-width="3" opacity=".55" transform="rotate(-16 260 210)"/>`}
-  <circle cx="260" cy="210" r="${variant === 'sun' ? 64 : 58}" fill="url(#obPlanet)"/>
-  ${variant === 'sun' ? '' : html`<ellipse cx="260" cy="210" rx="128" ry="34" fill="none" stroke="url(#obArtRing)" stroke-width="3" pathLength="100" stroke-dasharray="50 50" transform="rotate(-16 260 210)"/>`}
-  ${variant === 'faq' ? html`<text class="ob-orrery__q" x="260" y="236" text-anchor="middle">?</text>` : ''}
-  ${variant === 'lost' ? html`<g class="ob-lost"><path class="ob-lost__trail" d="M300 330C360 330 420 300 452 262"/><g class="ob-lost__ship" transform="translate(452 262) rotate(-40)"><path d="M0-14C7-7 8 4 5 12H-5C-8 4-7-7 0-14Z" fill="#fff"/><circle cy="-2" r="3" fill="#46b3e0"/><path d="M-5 12L-9 17V8M5 12L9 17V8" fill="#ff7ba8"/></g></g>` : ''}
-  <g fill="#fff"><circle cx="62" cy="60" r="1.6"/><circle cx="470" cy="48" r="1.2"/><circle cx="420" cy="372" r="1.6"/><circle cx="96" cy="356" r="1.1"/><circle cx="352" cy="96" r="1"/></g>
-</svg></div>`;
+// A world: the page's photo as a planet, ringed by the logo's pink orbit, with
+// a small moon riding the ring. Systems (programs, gallery) add photo moons on
+// their own tilted orbits. The planet is a real <img> (the page's picture);
+// two SVG layers hold the far and near halves of every orbit, behind and in
+// front of it. `d` caps the planet's size so small photos are never blown up.
+const W = { w: 640, h: 432, cx: 320, cy: 216, r: 200, rx: 300, ry: 82, tilt: -14 };
+const SYSTEMS = {
+  programs: [
+    { img: 'balloon-launch', r: 40, rx: 290, ry: 140, tilt: 22, dur: 34, at: -6 },
+    { img: 'printed-robot', r: 28, rx: 262, ry: 60, tilt: -36, dur: 22, at: -14 },
+    { img: 'wedo-tablet', r: 22, rx: 310, ry: 110, tilt: -8, dur: 46, at: -31 },
+  ],
+  gallery: [
+    { img: 'balloon-launch', r: 40, rx: 290, ry: 140, tilt: 22, dur: 34, at: -20 },
+    { img: 'cardboard-rocket', r: 30, rx: 262, ry: 60, tilt: -36, dur: 24, at: -3 },
+    { img: 'fll-cheer', r: 22, rx: 310, ry: 110, tilt: -8, dur: 46, at: -12 },
+  ],
+};
+const wEllipse = (rx, ry) => `M${W.cx - rx} ${W.cy}A${rx} ${ry} 0 1 0 ${W.cx + rx} ${W.cy}A${rx} ${ry} 0 1 0 ${W.cx - rx} ${W.cy}`;
+function world(ctx, { img, alt, pos, d = 440, moons = [], variant = '', glyph = '' } = {}) {
+  const { ui } = ctx;
+  const m = img && ctx.images[img];
+  // never more than about 1.4× the photo's own pixels
+  const size = m ? Math.round(Math.min(d, Math.max(300, Math.min(m.w, m.h) * 1.4))) : d;
+  const { cx: X, cy: Y, rx: RX, ry: RY } = W;
+  const band = `M${X - RX} ${Y}a${RX} ${RY} 0 1 0 ${2 * RX} 0a${RX} ${RY} 0 1 0 ${-2 * RX} 0Z`
+    + `M${X - RX + 11} ${Y - 4}a${RX - 11} ${RY - 10} 0 1 0 ${2 * (RX - 11)} 0a${RX - 11} ${RY - 10} 0 1 0 ${-2 * (RX - 11)} 0Z`;
+  const src = (id) => `${ctx.root}assets/img/${id}.webp`;
+  const moon = (o, i, side) => {
+    const t = raw(`dur="${o.dur}s" begin="${o.at}s" repeatCount="indefinite"`);
+    return html`<g transform="rotate(${o.tilt} ${X} ${Y})"><g clip-path="url(#obWHalf${side})"><g><animateMotion ${t}><mpath href="#obWMoon${i}"/></animateMotion>
+      <g><animateTransform attributeName="transform" type="scale" values="1;1.14;1;.84;1" keyTimes="0;.25;.5;.75;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" ${t}/>
+        <g transform="rotate(${-o.tilt})"><circle r="${o.r + 2.5}" fill="none" stroke="#050e1a" stroke-width="5"/><image href="${src(o.img)}" x="${-o.r}" y="${-o.r}" width="${2 * o.r}" height="${2 * o.r}" preserveAspectRatio="xMidYMid slice" clip-path="url(#obWMoonClip${i})"/><circle r="${o.r}" fill="url(#obWShade)"/><circle r="${o.r - .6}" fill="none" stroke="rgba(191, 231, 248, .6)" stroke-width="1.2"/></g>
+      </g></g></g></g>`;
+  };
+  const layer = (side) => {
+    return html`${moons.map((o, i) => moon(o, i, side))}<g class="ob-world__ring" transform="rotate(${W.tilt} ${X} ${Y})"><g class="ob-world__half" clip-path="url(#obWHalf${side})">
+      <path class="ob-world__band" d="${band}"/>
+      <circle class="ob-world__sat" r="7"><animateMotion dur="30s" begin="-11s" repeatCount="indefinite"><mpath href="#obWRing"/></animateMotion></circle>
+    </g></g>`;
+  };
+  const planet = img
+    ? ui.img(ctx, img, { eager: true, pos, alt, cls: 'phero__img ob-world__img' })
+    : html`<span class="ob-world__glyph" aria-hidden="true">${glyph}</span>`;
+  return html`<div class="${cx('phero__media ob-world', variant && `ob-world--${variant}`)}" style="--d:${size}px">
+    <svg class="ob-world__layer" viewBox="0 0 ${W.w} ${W.h}" aria-hidden="true" focusable="false">
+      <defs>
+        <path id="obWRing" d="${wEllipse(RX, RY)}"/>
+        ${moons.map((o, i) => html`<path id="obWMoon${i}" d="${wEllipse(o.rx, o.ry)}"/><clipPath id="obWMoonClip${i}"><circle r="${o.r}"/></clipPath>`)}
+        <clipPath id="obWHalfBack"><rect x="-400" y="-400" width="1440" height="${Y + 400}"/></clipPath>
+        <clipPath id="obWHalfFront"><rect x="-400" y="${Y}" width="1440" height="${Y + 400}"/></clipPath>
+        <radialGradient id="obWShade" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset=".55" stop-color="#050e1a" stop-opacity="0"/><stop offset="1" stop-color="#050e1a" stop-opacity=".78"/></radialGradient>
+      </defs>
+      ${layer('Back')}
+    </svg>
+    <div class="ob-world__planet">${planet}</div>
+    <svg class="ob-world__layer ob-world__layer--front" viewBox="0 0 ${W.w} ${W.h}" aria-hidden="true" focusable="false">
+      ${layer('Front')}
+      ${variant === 'lost' ? html`<g class="ob-lost"><path class="ob-lost__trail" d="M${X + 150} ${Y + 120}C${X + 230} ${Y + 132} ${X + 290} ${Y + 70} ${X + 304} ${Y - 10}"/><g transform="translate(${X + 306} ${Y - 22})">${rocketGlyph(0.9)}</g></g>` : ''}
+    </svg>
+  </div>`;
+}
 
 // Gallery: a small planet system made of photos
-function galleryArt(ctx) {
-  const { ui } = ctx;
-  return html`<div class="phero__aside ob-phero__gallery" aria-hidden="true"><div class="ob-system ob-system--mini">
-    <div class="ob-system__orbit ob-system__orbit--outer"></div><div class="ob-system__orbit ob-system__orbit--inner"></div>
-    <figure class="ob-planet">${ui.img(ctx, 'mission-fll-event', { alt: '' })}</figure>
-    <div class="ob-sats"><figure class="ob-sat ob-sat--a">${ui.img(ctx, 'balloon-launch', { alt: '', pos: '50% 35%' })}</figure><figure class="ob-sat ob-sat--b">${ui.img(ctx, 'cardboard-rocket', { alt: '' })}</figure><figure class="ob-sat ob-sat--c">${ui.img(ctx, 'fll-cheer', { alt: '' })}</figure></div>
-  </div></div>`;
-}
+const galleryArt = (ctx) => world(ctx, { img: 'mission-fll-event', alt: '', d: 380, moons: SYSTEMS.gallery });
 
 // Phone menu: the next event, counting down, in the space above the buttons
 function drawerCard(ctx) {
@@ -218,9 +241,11 @@ let homeMapN = 0;
 function homeMap(ctx, { cls = '', w = 320, h = 200 } = {}) {
   const hq = MAP.sites.find((s) => s.hq);
   const pid = `obDotsHome${(homeMapN += 1)}`;
-  const vb = `${(hq.x - w * 0.42).toFixed(1)} ${(hq.y - h / 2).toFixed(1)} ${w} ${h}`;
+  // home base sits a little left of centre, and the frame stays on the map
+  const x0 = Math.max(0, Math.min(MAP.width - w, hq.x - w * 0.42)), y0 = Math.max(0, Math.min(MAP.height - h, hq.y - h / 2));
+  const vb = `${x0.toFixed(1)} ${y0.toFixed(1)} ${w} ${h}`;
   return html`<a class="${cx('ob-homemap', cls)}" href="${ctx.ui.directionsUrl(ctx)}" target="_blank" rel="noopener">
-    <svg viewBox="${vb}" role="img" aria-label="Map: ${ctx.org.home.name}, ${ctx.org.home.street}, ${ctx.org.home.locality}, ${ctx.org.home.region}" focusable="false">
+    <svg viewBox="${vb}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map: ${ctx.org.home.name}, ${ctx.org.home.street}, ${ctx.org.home.locality}, ${ctx.org.home.region}" focusable="false">
       <defs><pattern id="${pid}" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.05" fill="#7fcbeb"/></pattern></defs>
       <path class="ob-homemap__land" d="${MAP.md}" fill="url(#${pid})"/>
       <path class="ob-map__coast" d="${MAP.md}"/>
@@ -232,27 +257,34 @@ function homeMap(ctx, { cls = '', w = 320, h = 200 } = {}) {
 
 const COMPACT = new Set(['form', 'register', 'policy']);
 
+// Section heads: the title says it. A small label above it stays only when it
+// adds something the title doesn't (a season, a date, who an event is for).
+const ECHOES = new Set(['Free library', 'Ways to help', 'Your impact', 'Ways to give', 'What we bring', 'Programs we run today', 'Archive', 'Leadership', 'Instructors & coordinators', 'Mentors', 'Location']);
+const section = (ctx, o) => baseSection(ctx, { ...o, eyebrow: ECHOES.has(o.eyebrow) || /^\d+ photos?$/.test(o.eyebrow || '') ? undefined : o.eyebrow });
+
 function pageHero(ctx, o) {
   const { ui, page } = ctx;
   const bare = !o.img && !o.aside;
   const compact = bare && COMPACT.has(page.type);
   let aside = o.aside;
   if (bare && !compact) {
-    aside = page.type === 'staff' ? crewArt(ctx)
-      : page.type === 'events' ? clockArt(ctx)
-        : page.type === 'contact' ? html`<div class="phero__aside ob-phero__map">${homeMap(ctx, { cls: 'ob-homemap--hero', w: 360, h: 260 })}</div>`
-          : page.type === 'gallery' ? galleryArt(ctx)
-            : orbitArt(page.type === 'summer' ? 'sun' : page.type === 'notfound' ? 'lost' : page.type === 'faq' ? 'faq' : '');
+    // Pages without a photo of their own get a world of their own: a photo
+    // planet that fits the page, a small system, or a plain planet with a sign.
+    const ART = {
+      staff: () => crewArt(ctx),
+      events: () => clockArt(ctx),
+      contact: () => world(ctx, { img: 'mission-team', alt: '' }),
+      gallery: () => galleryArt(ctx),
+      programs: () => world(ctx, { img: 'fll-cheer', alt: '', d: 400, moons: SYSTEMS.programs }),
+      mission: () => world(ctx, { img: 'mission-trophy', alt: '', pos: '50% 30%' }),
+      summer: () => world(ctx, { img: 'cardboard-rocket', alt: '', variant: 'sun' }),
+      'archive-camps': () => world(ctx, { img: 'camp2025-lunar', alt: '' }),
+      faq: () => world(ctx, { glyph: '?', d: 300, variant: 'sign' }),
+      notfound: () => world(ctx, { d: 300, variant: 'lost' }),
+    };
+    aside = (ART[page.type] || (() => world(ctx, { d: 300, variant: 'sign' })))();
   }
-  // Small or very wide photos would be blown up to fill a 4:3 frame; show them
-  // at their own size inside a "viewport" lit by a blurred copy instead.
-  const m = o.img && ctx.images[o.img];
-  const framed = m && Math.max(560 / m.w, 420 / m.h) > 1.2;
-  const media = o.img ? html`<div class="${cx('phero__media', framed && 'ob-viewport')}"${framed ? raw(` style="--w:${m.w}px"`) : ''}>
-      ${framed ? ui.img(ctx, o.img, { alt: '', cls: 'ob-viewport__bg' }) : ''}
-      ${ui.img(ctx, o.img, { eager: true, pos: o.imgPos, cls: cx('phero__img', framed && 'ob-viewport__img') })}
-      ${framed ? '' : ring('ob-ring--hero')}
-    </div>` : '';
+  const media = o.img ? world(ctx, { img: o.img, pos: o.imgPos }) : '';
   return html`<section class="${cx('phero ob-phero', o.img && 'phero--media', bare && !compact && 'ob-phero--art', compact && 'ob-phero--compact', o.cls)}">
     <div class="container phero__inner">
       <div class="phero__text">
@@ -271,40 +303,71 @@ function pageHero(ctx, o) {
 // The countdown as four numbers with small unit letters; site.js turns each
 // number into rolling odometer digits.
 function countdown(ctx, iso, o = {}) {
-  const cell = (k, u, word) => `<span class="countdown__cell"><span class="countdown__n" data-cd="${k}">--</span><span class="countdown__u" aria-hidden="true">${u}</span><span class="sr-only"> ${word}</span></span>`;
+  const cell = (k, u, word) => `<span class="countdown__cell countdown__cell--${k}"><span class="countdown__n" data-cd="${k}">--</span><span class="countdown__u" aria-hidden="true">${u}</span><span class="sr-only"> ${word}</span></span>`;
   return html`<div class="${cx('countdown', o.cls)}" data-countdown="${iso}" role="timer" aria-live="off">${raw(cell('d', 'd', 'days') + cell('h', 'h', 'hours') + cell('m', 'm', 'minutes') + cell('s', 's', 'seconds'))}</div>`;
 }
 
-// Home hero: a planet made of a STEM Space photo, ringed by the logo's orbit,
-// with the logo's own rocket flying round it. The ring is a tapered band like
-// the logo's swoosh; its far half and the rocket pass behind the planet.
+// Home hero: a small planetary system made of STEM Space photos. The planet's
+// face turns from one program to the next (site.js swaps them), two photo moons
+// circle it on their own tilted orbits, and the logo's rocket flies the pink
+// ring, a tapered band like the logo's swoosh. The far half of every orbit is
+// drawn behind the planet, so moons and rocket pass behind it and across it.
+const HERO_FACES = ['fll-workshop', 'cardboard-rocket', 'mission-fll-event', 'lunar-arena', 'contract-classroom'];
+const HERO_MOONS = [
+  { id: 'balloon-launch', r: 46, rx: 330, ry: 156, tilt: 24, dur: 36, at: -4 },
+  { id: 'robot-close', r: 28, rx: 290, ry: 64, tilt: -38, dur: 23, at: -15 },
+];
 function heroOrbit(ctx) {
-  const C = 320, RX = 300, RY = 84, R = 194;
-  const orbit = `M${C - RX} ${C}A${RX} ${RY} 0 1 0 ${C + RX} ${C}A${RX} ${RY} 0 1 0 ${C - RX} ${C}`;
+  const C = 320, R = 226, RX = 352, RY = 100, D = 24;
+  const ellipse = (rx, ry) => `M${C - rx} ${C}A${rx} ${ry} 0 1 0 ${C + rx} ${C}A${rx} ${ry} 0 1 0 ${C - rx} ${C}`;
   const band = `M${C - RX} ${C}a${RX} ${RY} 0 1 0 ${2 * RX} 0a${RX} ${RY} 0 1 0 ${-2 * RX} 0Z`
-    + `M${C - RX + 10} ${C - 5}a${RX - 10} ${RY - 10} 0 1 0 ${2 * (RX - 10)} 0a${RX - 10} ${RY - 10} 0 1 0 ${-2 * (RX - 10)} 0Z`;
+    + `M${C - RX + 12} ${C - 5}a${RX - 12} ${RY - 11} 0 1 0 ${2 * (RX - 12)} 0a${RX - 12} ${RY - 11} 0 1 0 ${-2 * (RX - 12)} 0Z`;
+  const src = (id) => `${ctx.root}assets/img/${id}.webp`;
+  // A moon is drawn at the origin and carried round its orbit by animateMotion;
+  // it swells a little on the near side and shrinks on the far side.
+  const moon = (m, i) => {
+    const t = `dur="${m.dur}s" begin="${m.at}s" repeatCount="indefinite"`;
+    return html`<g class="ob-moon"><animateMotion ${raw(t)}><mpath href="#obMoonPath${i}"/></animateMotion>
+      <g><animateTransform attributeName="transform" type="scale" values="1;1.14;1;.84;1" keyTimes="0;.25;.5;.75;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" ${raw(t)}/>
+        <g transform="rotate(${-m.tilt})">
+          <circle r="${m.r + 2.5}" fill="none" stroke="#050e1a" stroke-width="5"/>
+          <image href="${src(m.id)}" x="${-m.r}" y="${-m.r}" width="${2 * m.r}" height="${2 * m.r}" preserveAspectRatio="xMidYMid slice" clip-path="url(#obMoonClip${i})"/>
+          <circle r="${m.r}" fill="url(#obShade)"/>
+          <circle r="${m.r - .6}" fill="none" stroke="rgba(191, 231, 248, .6)" stroke-width="1.2"/>
+        </g>
+      </g>
+    </g>`;
+  };
+  const moons = (side) => HERO_MOONS.map((m, i) => html`<g class="ob-orbit__moon" transform="rotate(${m.tilt} ${C} ${C})"><g clip-path="url(#obHalf${side})">${moon(m, i)}</g></g>`);
   const half = (side) => html`<g class="ob-orbit__half" clip-path="url(#obHalf${side})">
       <path class="ob-orbit__band" d="${band}"/>
-      <g class="ob-orbit__rocket"><animateMotion dur="16s" repeatCount="indefinite" rotate="auto"><mpath href="#obOrbitPath"/></animateMotion>${rocketGlyph(0.82)}</g>
+      <g class="ob-orbit__rocket"><animateMotion dur="16s" repeatCount="indefinite" rotate="auto"><mpath href="#obOrbitPath"/></animateMotion>${rocketGlyph(0.86)}</g>
     </g>`;
+  const box = { x: C - R - D, y: C - R - D, s: 2 * (R + D) };
   return html`<div class="ob-hero__art" aria-hidden="true"><svg class="ob-orbit" viewBox="0 0 640 640" focusable="false">
     <defs>
-      <path id="obOrbitPath" d="${orbit}"/>
+      <path id="obOrbitPath" d="${ellipse(RX, RY)}"/>
+      ${HERO_MOONS.map((m, i) => html`<path id="obMoonPath${i}" d="${ellipse(m.rx, m.ry)}"/><clipPath id="obMoonClip${i}"><circle r="${m.r}"/></clipPath>`)}
       <clipPath id="obPlanetClip"><circle cx="${C}" cy="${C}" r="${R}"/></clipPath>
       <clipPath id="obHalfBack"><rect x="-400" y="-400" width="1440" height="${C + 400}"/></clipPath>
       <clipPath id="obHalfFront"><rect x="-400" y="${C}" width="1440" height="${C + 400}"/></clipPath>
-      <radialGradient id="obAtmo"><stop offset=".6" stop-color="#46b3e0" stop-opacity=".32"/><stop offset="1" stop-color="#46b3e0" stop-opacity="0"/></radialGradient>
-      <radialGradient id="obShade" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".55" stop-color="#050e1a" stop-opacity="0"/><stop offset="1" stop-color="#050e1a" stop-opacity=".75"/></radialGradient>
+      <radialGradient id="obAtmo"><stop offset=".62" stop-color="#46b3e0" stop-opacity=".34"/><stop offset="1" stop-color="#46b3e0" stop-opacity="0"/></radialGradient>
+      <radialGradient id="obShade" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset=".55" stop-color="#050e1a" stop-opacity="0"/><stop offset="1" stop-color="#050e1a" stop-opacity=".78"/></radialGradient>
     </defs>
-    <circle class="ob-orbit__atmo" cx="${C}" cy="${C}" r="${R + 64}" fill="url(#obAtmo)"/>
+    <circle class="ob-orbit__atmo" cx="${C}" cy="${C}" r="${R + 62}" fill="url(#obAtmo)"/>
+    <g class="ob-orbit__moons">${moons('Back')}</g>
     <g class="ob-orbit__ring" transform="rotate(-17 ${C} ${C})">${half('Back')}</g>
     <g class="ob-orbit__planet">
-      <image href="${ctx.root}assets/img/fll-workshop.webp" x="${C - R}" y="${C - R}" width="${2 * R}" height="${2 * R}" preserveAspectRatio="xMidYMid slice" clip-path="url(#obPlanetClip)"/>
+      <g clip-path="url(#obPlanetClip)">
+        <circle cx="${C}" cy="${C}" r="${R}" fill="#0b2a42"/>
+        ${HERO_FACES.map((id, i) => html`<image class="${cx('ob-orbit__face', i === 0 && 'is-on')}" ${raw(i === 0 ? `href="${src(id)}"` : `data-href="${src(id)}"`)} x="${box.x}" y="${box.y}" width="${box.s}" height="${box.s}" preserveAspectRatio="xMidYMid slice"/>`)}
+      </g>
       <circle cx="${C}" cy="${C}" r="${R}" fill="url(#obShade)"/>
       <circle cx="${C}" cy="${C}" r="${R - .75}" fill="none" stroke="rgba(191, 231, 248, .55)" stroke-width="1.5"/>
     </g>
+    <g class="ob-orbit__moons">${moons('Front')}</g>
     <g class="ob-orbit__ring" transform="rotate(-17 ${C} ${C})">${half('Front')}</g>
-    <g class="ob-orbit__stars"><circle cx="88" cy="118" r="3"/><circle cx="560" cy="96" r="2.2"/><circle cx="604" cy="470" r="3.4"/><circle cx="64" cy="520" r="2"/><circle cx="470" cy="606" r="2.4"/></g>
+    <g class="ob-orbit__stars"><circle cx="40" cy="70" r="3"/><circle cx="604" cy="40" r="2.2"/><circle cx="626" cy="560" r="3.2"/><circle cx="22" cy="560" r="2"/><circle cx="430" cy="632" r="2.4"/></g>
   </svg></div>`;
 }
 
@@ -370,7 +433,7 @@ function home(ctx, p) {
       <div class="ob-next__inner" data-reveal>
         <div class="ob-next__info">
           <h2 class="ob-next__title" id="ob-next-title">${s.title}</h2>
-          <p class="ob-next__facts">${[`${s.dayLabel.slice(0, 3)}, ${day}`, hours, 'Rockville', `${s.price} per team`].map((t) => html`<span class="nowrap">${t}</span>`).reduce((acc, x) => html`${acc} · ${x}`)}</p>
+          <p class="ob-facts">${[`${s.dayLabel.slice(0, 3)}, ${day}`, hours, 'Rockville', `${s.price} per team`].map((t) => html`<span><span class="ob-facts__dot" aria-hidden="true">·</span>${t}</span>`)}</p>
           <div class="ob-actions">${ui.btn(ctx, { label: 'Register your team', href: s.register })}<a class="ob-link" href="${s.slug}">Details</a></div>
         </div>
         ${ui.countdown(ctx, s.start, { cls: 'countdown--big' })}
@@ -444,6 +507,7 @@ export default {
   header: (ctx) => header(ctx, { cls: 'ob-header', logo: 'white', logoHtml: animatedLogo(), drawerExtra: drawerCard(ctx) }),
   footer: (ctx) => footer(ctx, { cls: 'ob-footer', logo: 'white', brandLogo: false, top: html`<div class="ob-horizon"><a class="ob-rise" href="index.html" aria-label="STEM Space — home" data-reveal>${animatedLogo('ob-logo--xl')}</a></div>` }),
   pageHero,
-  ui: { graphic, countdown, mapEmbed: (ctx) => homeMap(ctx) },
+  section,
+  ui: { graphic, countdown, mapEmbed: (ctx, o) => homeMap(ctx, o) },
   pages: { home },
 };

@@ -799,14 +799,12 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 h1, h2, h3, h4 { font-family: var(--f-display); font-stretch: 108%; letter-spacing: -0.015em; }
 .section__title { font-weight: 750; font-stretch: 120%; letter-spacing: -0.02em; }
 /* One small label voice: Inter, upper case, lightly tracked. No ornaments. */
-.eyebrow, .ob-label, .ob-eyebrow { font: 600 .74rem/1.4 var(--f-label); letter-spacing: .08em; text-transform: uppercase; color: var(--c-label); }
+.eyebrow, .ob-label { font: 600 .74rem/1.4 var(--f-label); letter-spacing: .08em; text-transform: uppercase; color: var(--c-label); }
 .eyebrow { display: block; }
 .ob-label { margin: 0 0 10px; }
-.ob-accent { font-style: normal; color: var(--c-accent-ink); }
 /* A plain text link: white, underlined; the underline turns pink on hover */
 .ob-link, .textlink { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: #fff; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .3); text-decoration-thickness: 1px; text-underline-offset: 6px; transition: color .2s, text-decoration-color .2s; }
 .ob-link:hover, .textlink:hover { color: #fff; text-decoration-color: var(--c-accent-ink); }
-.ob-link--quiet { font-weight: 500; color: #b9cfdc; text-decoration: none; }
 ::selection { background: var(--c-accent); color: #fff; }
 
 /* Buttons */
@@ -854,87 +852,96 @@ svg.icon:has(use[href="#i-arrow-right"]), svg.icon:has(use[href="#i-arrow-up-rig
 .ob-phero { padding-top: clamp(32px, 5vw, 72px); }
 .ob-phero::before { content: ""; position: absolute; inset: -20% -10% auto auto; width: 70vw; height: 70vw; max-width: 900px; max-height: 900px; border-radius: 50%; background: radial-gradient(closest-side, rgba(236, 53, 117, .16), transparent 70%); pointer-events: none; -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 72%); mask-image: linear-gradient(to bottom, #000 30%, transparent 72%); }
 /* One alignment line: hero text starts at the same height on every page */
-@media (min-width: 960px) { .ob-phero .phero__inner { align-items: start; } .ob-phero .phero__aside, .ob-phero .phero__media { align-self: center; } }
+@media (min-width: 960px) { .ob-phero .phero__inner { align-items: start; } .ob-phero .phero__aside, .ob-phero .phero__media { align-self: center; } .ob-phero .phero__inner:has(> .ob-world) { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); } }
 .ob-phero + .section, .ob-phero + .section--eventbar { padding-top: clamp(24px, 3vw, 44px); }
-.ob-orrery { max-height: 360px; }
 .ob-phero .phero__title { font-size: clamp(2.1rem, 2.5vw + 1rem, 3.5rem); font-weight: 800; font-stretch: 118%; line-height: 1; letter-spacing: -0.02em; }
 .ob-phero .phero__sub { color: #7fcbeb; }
 .ob-phero .phero__img { border-radius: 20px; box-shadow: var(--glow-blue); }
 .ob-phero .phero__media { isolation: isolate; }
-.ob-ring { position: absolute; pointer-events: none; }
-/* Orrery for text-only heroes */
-.ob-phero__art { justify-content: center; }
-.ob-orrery { width: min(100%, 520px); height: auto; overflow: visible; }
-.ob-orrery__tilt { transform-box: view-box; transform-origin: 260px 210px; transform: rotate(-16deg) scaleY(.38); }
-.ob-orrery__path { fill: none; stroke: rgba(207, 232, 247, .16); stroke-width: 2.4; vector-effect: non-scaling-stroke; }
-.ob-orrery__path--dash { stroke-dasharray: 3 7; }
-.ob-orrery__spin { transform-box: view-box; transform-origin: 260px 210px; animation: ob-spin 26s linear infinite; }
-.ob-orrery__spin--b { animation-duration: 18s; animation-direction: reverse; }
-.ob-orrery__spin--c { animation-duration: 11s; }
-@media (max-width: 959px) { .ob-phero--art .ob-phero__art, .ob-phero__crew, .ob-phero__map { display: none; } }
-@media (prefers-reduced-motion: reduce) { .ob-orrery__spin { animation: none; } }
-.ob-ring--hero { width: 125%; left: -12%; top: 50%; transform: translateY(-50%); z-index: -1; }
+@media (max-width: 959px) { .ob-phero__crew { display: none; } }
 .ob-phero .flyer__link { box-shadow: var(--glow-pink); }
 .ob-phero .gallery__item { box-shadow: var(--glow-blue); }
 
+/* ── Worlds: every page's photo is a planet ──────────────────────────────────
+   The box is 1.6 planets wide so the ring fits; it hangs a little past the
+   column's right edge, into the page margin. --d is the largest the planet may
+   be (smaller for small photos). Layers: atmosphere, far half of the orbits,
+   the planet, near half of the orbits. */
+.ob-world { --dd: min(var(--d, 440px), 31vw); position: relative; width: calc(var(--dd) * 1.6); aspect-ratio: 640 / 432; justify-self: end; margin-right: calc(var(--dd) * -.2); isolation: isolate; }
+.ob-world::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: 82%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, rgba(70, 179, 224, .34) 62%, rgba(70, 179, 224, 0)); pointer-events: none; }
+.ob-world__layer { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.ob-world__planet { position: absolute; left: 50%; top: 50%; width: 62.5%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; overflow: hidden; background: #0b2a42; }
+.ob-world__planet::after { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; background: radial-gradient(78% 78% at 36% 30%, rgba(255, 255, 255, .14) 0, rgba(5, 14, 26, 0) 55%, rgba(5, 14, 26, .78) 100%); box-shadow: inset 0 0 0 1.5px rgba(191, 231, 248, .5); }
+.ob-phero .ob-world .ob-world__img { position: absolute; top: 0; left: -8%; width: 116%; max-width: none; height: 100%; aspect-ratio: auto; object-fit: cover; border-radius: 0; box-shadow: none; }
+.ob-world__band { fill: var(--c-accent); fill-rule: evenodd; }
+.ob-world__sat { fill: #fff; }
+/* summer: a warm world; signs (FAQ) and the lost rocket (404): a plain planet */
+.ob-world--sun::before { background: radial-gradient(closest-side, rgba(255, 179, 92, .42) 60%, rgba(236, 53, 117, 0)); }
+.ob-world--sun .ob-world__planet::after { box-shadow: inset 0 0 0 1.5px rgba(255, 220, 180, .65); }
+.ob-world--sign .ob-world__planet, .ob-world--lost .ob-world__planet { background: radial-gradient(circle at 38% 32%, #5fc3ec, #0a5a80 45%, #03182a); }
+.ob-world__glyph { position: absolute; inset: 0; display: grid; place-items: center; padding-bottom: 4%; font: 800 calc(var(--dd) * .46)/1 var(--f-display); font-stretch: 125%; color: #fff; }
+.ob-lost__trail { fill: none; stroke: rgba(255, 123, 168, .8); stroke-width: 2.4; stroke-dasharray: 2 8; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .ob-world__half { transform-box: view-box; transform-origin: 320px 216px; animation: ob-ring-in 1.6s cubic-bezier(.16, .84, .3, 1) .15s both; }
+  .ob-world__planet { animation: ob-world-in 1.3s cubic-bezier(.16, .84, .3, 1) both; }
+  .ob-phero .ob-world .ob-world__img { animation: ob-world-turn 36s ease-in-out infinite alternate; }
+}
+@keyframes ob-world-in { from { opacity: 0; scale: .9; } }
+@keyframes ob-world-turn { from { translate: 5% 0; } to { translate: -5% 0; } }
+@media (max-width: 959px) {
+  .ob-world { --dd: min(var(--d, 440px), 64vw); justify-self: center; margin: 4px 0 -8px; }
+  .ob-world--sign, .ob-world--lost { display: none; }
+}
+
 /* ── Home hero: the headline, one line, two ways in — and the orbit ─────── */
-.ob-hero { position: relative; overflow: hidden; overflow: clip; margin-top: calc(var(--header-h) * -1); padding: calc(var(--header-h) + clamp(24px, 4vw, 64px)) 0 clamp(40px, 5vw, 80px); }
+.ob-hero { position: relative; overflow: hidden; overflow: clip; margin-top: calc(var(--header-h) * -1); padding: calc(var(--header-h) + clamp(16px, 2.5vw, 32px)) 0 clamp(40px, 4vw, 56px); }
 .ob-hero__inner { position: relative; display: grid; gap: clamp(24px, 4vw, 56px); align-items: center; grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 1040px) { .ob-hero__inner { grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); min-height: min(760px, calc(100svh - var(--header-h) - 48px)); } }
+@media (min-width: 1040px) { .ob-hero__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: min(780px, calc(100svh - var(--header-h) - 96px)); } }
 .ob-hero__hello { margin: 0 0 22px; font-size: 1.05rem; color: var(--c-muted); }
 .ob-hero__title { margin: 0; font: 800 clamp(2.9rem, 5.4vw + .5rem, 5.6rem)/.92 var(--f-display); font-stretch: 125%; letter-spacing: -0.025em; color: #fff; }
 .ob-hero__title em { font-style: normal; color: var(--c-accent-ink); }
 .ob-hero__lead { max-width: 36ch; margin: 28px 0 0; font-size: clamp(1.1rem, .45vw + 1rem, 1.3rem); line-height: 1.5; color: #b9cfdc; }
 .ob-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 36px; }
-.ob-hero__art { justify-self: center; width: min(100%, 600px); }
-@media (max-width: 1039px) { .ob-hero__art { width: min(100%, 520px); } }
+.ob-hero__art { justify-self: center; width: min(100%, 640px); }
+@media (max-width: 1039px) { .ob-hero__art { width: min(112%, 600px); margin-inline: -6%; } }
 .ob-orbit { display: block; width: 100%; height: auto; overflow: visible; }
 .ob-orbit__band { fill: var(--c-accent); fill-rule: evenodd; }
 .ob-orbit__stars circle { fill: #fff; }
+/* The planet's face: site.js lays each new photo over the last; it drifts a
+   little while it shows, as if the planet were turning */
+.ob-orbit__face { opacity: 0; transition: opacity 1.8s ease; }
+.ob-orbit__face.is-on { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) { .ob-orbit__face.is-on { animation: ob-face 8.4s linear both; } }
+@keyframes ob-face { from { transform: translateX(22px); } to { transform: translateX(-22px); } }
 
-/* Planet system */
-.ob-system { position: relative; width: min(100%, 600px); aspect-ratio: 1; margin-inline: auto; }
-.ob-system__orbit { position: absolute; border-radius: 50%; inset: 0; }
-.ob-system__orbit--outer { border: 1px dashed rgba(255, 255, 255, .18); }
-.ob-system__orbit--inner { inset: 14%; border: 1px solid rgba(70, 179, 224, .22); }
-.ob-system::before { content: ""; position: absolute; left: -8%; right: -8%; top: 36%; height: 32%; border-radius: 50%; border: 3px solid transparent; border-top-color: rgba(236, 53, 117, .95); border-left-color: rgba(236, 53, 117, .5); transform: rotate(-16deg); z-index: 3; pointer-events: none; }
-.ob-system::after { content: ""; position: absolute; left: -8%; right: -8%; top: 36%; height: 32%; border-radius: 50%; border: 3px solid transparent; border-bottom-color: rgba(236, 53, 117, .95); border-right-color: rgba(236, 53, 117, .45); transform: rotate(-16deg); z-index: 1; pointer-events: none; }
-.ob-planet { position: absolute; inset: 21%; z-index: 2; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 1px rgba(255, 255, 255, .2), 0 0 70px 6px rgba(0, 94, 128, .4), inset 0 0 60px rgba(0, 0, 0, .5); }
-.ob-planet img { width: 100%; height: 100%; object-fit: cover; }
-.ob-planet::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, .18), transparent 45%), radial-gradient(circle at 70% 80%, rgba(5, 14, 26, .55), transparent 55%); }
-.ob-sats { position: absolute; inset: 0; z-index: 4; animation: ob-spin 80s linear infinite; }
-.ob-sat { position: absolute; width: 22%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 3px solid rgba(255, 255, 255, .9); box-shadow: 0 0 0 6px rgba(5, 14, 26, .6), 0 14px 30px -6px rgba(0, 0, 0, .7); animation: ob-spin 80s linear infinite reverse; }
-.ob-sat img { width: 100%; height: 100%; object-fit: cover; }
-.ob-sat--a { left: 78%; top: 10%; }
-.ob-sat--b { left: -2%; top: 58%; }
-.ob-sat--c { left: 60%; top: 82%; width: 17%; }
-@keyframes ob-spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .ob-sats, .ob-sat { animation: none; } }
 
 /* ── Next event: the name, one line of facts, and a clock that rolls ──────── */
 .ob-next { padding: clamp(8px, 2vw, 24px) 0 clamp(56px, 7vw, 112px); }
 .ob-next__inner { display: grid; gap: 32px clamp(32px, 5vw, 80px); align-items: end; padding-top: clamp(28px, 3vw, 40px); border-top: 1px solid var(--c-line); }
 @media (min-width: 1000px) { .ob-next__inner { grid-template-columns: minmax(0, 1fr) auto; } }
 .ob-next__title { max-width: 20ch; margin: 0; font: 750 clamp(1.6rem, 1.3vw + 1.15rem, 2.4rem)/1.05 var(--f-display); font-stretch: 115%; letter-spacing: -0.02em; }
-.ob-next__facts { margin: 14px 0 0; color: #b9cfdc; }
+/* A line of facts with dots between them. Each fact carries its dot in front;
+   the line is shifted left by one dot and clipped there, so a fact that wraps
+   to the start of a line never shows a stray dot. */
+.ob-facts { --dot: 1.5em; display: flex; flex-wrap: wrap; margin: 14px 0 0 calc(var(--dot) * -1); clip-path: inset(0 0 0 var(--dot)); color: #b9cfdc; }
+.ob-facts > span { white-space: nowrap; }
+.ob-facts__dot { display: inline-block; width: var(--dot); text-align: center; color: var(--c-label); }
 .ob-next .ob-actions { margin-top: 26px; }
 /* The clock: big wide numbers with small unit letters. site.js turns each number
    into odometer columns that roll down as the time changes. */
-.countdown { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px clamp(16px, 2vw, 30px); margin: 0; }
+.countdown { --cd: clamp(2.1rem, 1.6vw + 1.4rem, 3rem); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px clamp(16px, 2vw, 30px); margin: 0; }
 .countdown .countdown__cell { display: inline-flex; align-items: baseline; gap: 5px; min-width: 0; padding: 0; overflow: visible; border: 0; border-radius: 0; background: none; color: #fff; }
-.countdown .countdown__n, .countdown .countdown__n span { font: 700 clamp(2.1rem, 1.6vw + 1.4rem, 3rem)/1 var(--f-display); font-stretch: 125%; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.countdown .countdown__n, .countdown .countdown__n span { font: 700 var(--cd)/1 var(--f-display); font-stretch: 125%; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .countdown .countdown__u { font: 600 .95rem/1 var(--f-body); color: var(--c-label); }
-.countdown--big .countdown__n, .countdown--big .countdown__n span { font-size: clamp(2.6rem, 3.4vw + 1rem, 5.2rem); }
+.countdown--big { --cd: clamp(2.6rem, 3.4vw + 1rem, 5.2rem); }
 .countdown--big .countdown__u { font-size: clamp(.95rem, .4vw + .8rem, 1.2rem); }
+/* Seconds: half size and quieter, so the eye rests on days, hours and minutes */
+.countdown .countdown__cell--s { color: #a9c7d8; }
+.countdown .countdown__cell--s .countdown__n, .countdown .countdown__cell--s .countdown__n span { font-size: calc(var(--cd) * .5); letter-spacing: 0; }
 .odo { display: inline-flex; }
 .countdown .odo__col { display: inline-block; height: 1.2em; margin-block: -.1em; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); }
 .countdown .odo__strip { display: flex; flex-direction: column; will-change: transform; }
 .countdown .odo__strip > span { display: block; height: 1.2em; line-height: 1.2em; }
-
-/* Section heads */
-.ob-head--center { margin-inline: auto; text-align: center; }
-.ob-head--center .section__intro { margin-inline: auto; }
-.ob-head--center .eyebrow { justify-content: center; }
 
 /* ── Programs: five names, set big; the picture follows the cursor ───────── */
 .ob-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 32px; margin-bottom: clamp(24px, 3vw, 44px); }
@@ -945,15 +952,17 @@ svg.icon:has(use[href="#i-arrow-right"]), svg.icon:has(use[href="#i-arrow-up-rig
 .ob-plist__name { font: 750 clamp(1.6rem, 3vw + .6rem, 3.6rem)/1 var(--f-display); font-stretch: 120%; letter-spacing: -0.025em; transition: color .3s, translate .5s var(--ease); }
 .ob-plist__meta { font-size: clamp(.95rem, .3vw + .88rem, 1.1rem); color: var(--c-muted); white-space: nowrap; }
 .ob-plist a:hover .ob-plist__name, .ob-plist a:focus-visible .ob-plist__name { color: var(--c-accent-ink); translate: 14px 0; }
-.ob-plist__img { position: absolute; z-index: 3; left: 0; top: 0; width: 300px; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; pointer-events: none; opacity: 0; scale: .8; transform: translate3d(calc(var(--px, -999px) - 50%), calc(var(--py, 0px) - 50%), 0) rotate(var(--pr, 0deg)); transition: opacity .25s ease, scale .45s var(--ease); box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .9); }
+.ob-plist__img { position: absolute; z-index: 3; left: 0; top: 0; width: 280px; aspect-ratio: 1; border-radius: 50%; overflow: hidden; pointer-events: none; opacity: 0; scale: .8; transform: translate3d(calc(var(--px, -999px) - 50%), calc(var(--py, 0px) - 50%), 0) rotate(var(--pr, 0deg)); transition: opacity .25s ease, scale .45s var(--ease); box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .9); }
 .ob-plist__img img, .ob-plist__img .graphic { display: block; width: 100%; height: 100%; object-fit: cover; padding: 0; }
+/* each program's picture is a small world: lit from the upper left, with a rim */
+.ob-plist__img::after { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; background: radial-gradient(78% 78% at 36% 30%, rgba(255, 255, 255, .14) 0, rgba(5, 14, 26, 0) 55%, rgba(5, 14, 26, .72) 100%); box-shadow: inset 0 0 0 1.5px rgba(191, 231, 248, .5); }
 .ob-plist li:hover .ob-plist__img { opacity: 1; scale: 1; }
 /* touch screens and narrow windows: the picture sits in the row */
 @media (hover: none), (max-width: 899px) {
   .ob-plist a { grid-template-columns: 68px minmax(0, 1fr); grid-template-areas: "img name" "img meta"; column-gap: 18px; }
   .ob-plist__name { grid-area: name; align-self: end; }
   .ob-plist__meta { grid-area: meta; align-self: start; }
-  .ob-plist__img { grid-area: img; position: relative; width: 68px; aspect-ratio: 1; border-radius: 12px; opacity: 1; scale: 1; transform: none; box-shadow: none; }
+  .ob-plist__img { grid-area: img; position: relative; width: 68px; aspect-ratio: 1; border-radius: 50%; opacity: 1; scale: 1; transform: none; box-shadow: none; }
 }
 
 /* Math artwork: a trajectory on graph paper */
@@ -970,7 +979,6 @@ svg.icon:has(use[href="#i-arrow-right"]), svg.icon:has(use[href="#i-arrow-up-rig
 .ob-plot__eq { font: italic 600 19px var(--f-display); letter-spacing: -0.01em; fill: #fff; }
 .ob-plot__probe { fill: #fff; }
 @media (prefers-reduced-motion: reduce) { .ob-plot__probe { display: none; } }
-.ob-more { margin: 28px 0 0; text-align: center; }
 .ob-partners + .ob-involved { padding-top: 0; }
 
 /* ── Ascent: a research balloon climbs to the edge of space as you scroll ───
@@ -1271,10 +1279,10 @@ svg.icon:has(use[href="#i-arrow-right"]), svg.icon:has(use[href="#i-arrow-up-rig
   .ob-orbit__planet { animation: ob-rise 1.4s cubic-bezier(.16, .84, .3, 1) .1s both; }
   .ob-orbit__half { animation: ob-ring-in 1.7s cubic-bezier(.16, .84, .3, 1) .3s both; }
   .ob-orbit__rocket { animation: ob-fade .8s ease 1.4s both; }
+  .ob-orbit__moons { animation: ob-fade 1.4s ease 1.1s both; }
   .ob-orbit__stars circle { animation: lg-twinkle 4.2s ease-in-out infinite; }
   .ob-orbit__stars circle:nth-child(2n) { animation-delay: 1.3s; }
   .ob-orbit__stars circle:nth-child(3n) { animation-delay: 2.4s; }
-  .ob-system--mini { animation: ob-rise 1.5s cubic-bezier(.2, .7, .2, 1) .1s both; }
 }
 @keyframes ob-ring-in { from { opacity: 0; rotate: -28deg; scale: .86; } }
 @keyframes ob-rise { from { opacity: 0; scale: .88; } }
@@ -1291,11 +1299,6 @@ svg.icon:has(use[href="#i-arrow-right"]), svg.icon:has(use[href="#i-arrow-up-rig
 .ob-phero--compact { padding-block: clamp(28px, 4vw, 56px) clamp(4px, 1vw, 16px); }
 .ob-phero--compact .phero__title { font-size: clamp(2rem, 2vw + 1rem, 3rem); }
 .ob-phero--compact::before { opacity: .55; }
-/* Photos too small for the frame: shown at (about) their own size in a lit viewport */
-.ob-viewport { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; border-radius: 20px; overflow: hidden; isolation: isolate; background: #04101c; box-shadow: var(--glow-blue); }
-.ob-viewport .ob-viewport__bg { position: absolute; inset: -12%; width: 124%; height: 124%; max-width: none; object-fit: cover; z-index: -1; filter: blur(30px) saturate(1.4) brightness(.5); }
-.ob-phero .ob-viewport .phero__img { width: auto; max-width: min(86%, calc(var(--w) * 1.12)); max-height: 84%; aspect-ratio: auto; object-fit: contain; border-radius: 16px; box-shadow: 0 30px 60px -24px rgba(0, 0, 0, .85), 0 0 0 1px rgba(255, 255, 255, .16); }
-.ob-phero__art--sun .ob-orrery__path { stroke: rgba(255, 210, 150, .2); }
 .ob-lost__trail { fill: none; stroke: rgba(255, 123, 168, .75); stroke-width: 2; stroke-dasharray: 2 7; stroke-linecap: round; }
 /* Staff: the crew on one orbit */
 .ob-phero__crew { justify-content: center; }
@@ -1317,7 +1320,6 @@ svg.icon:has(use[href="#i-arrow-right"]), svg.icon:has(use[href="#i-arrow-up-rig
 .ob-clockcard__what span { font-size: .92rem; color: var(--c-muted); }
 .ob-phero:has(.ob-phero__clock) ~ .section .event-feature .countdown { display: none; }
 /* Home-base mini map (contact hero, footer, location) */
-.ob-phero__map { justify-content: center; }
 .ob-homemap { position: relative; display: block; overflow: hidden; border-radius: 18px; border: 1px solid rgba(255, 255, 255, .1); background: radial-gradient(80% 90% at 60% 50%, rgba(0, 94, 128, .32), transparent 70%), #04101c; color: #fff; text-decoration: none; transition: border-color .25s; }
 .ob-homemap:hover { border-color: rgba(236, 53, 117, .55); }
 .ob-homemap > svg { display: block; width: 100%; height: auto; }
@@ -1326,9 +1328,8 @@ svg.icon:has(use[href="#i-arrow-right"]), svg.icon:has(use[href="#i-arrow-up-rig
 .ob-homemap__label .ob-label { margin: 0; font-size: .66rem; }
 .ob-homemap__label strong { font: 600 .95rem/1.2 var(--f-display); }
 .ob-homemap__go { display: inline-flex; gap: 4px; align-items: center; font-size: .82rem; font-weight: 600; color: var(--c-accent-ink); }
-.ob-homemap--hero { width: min(100%, 470px); border-radius: 20px; }
 .site-footer__map .ob-homemap__go, .ob-homemap + .backlink { display: none; }
-.section .ob-homemap:not(.ob-homemap--hero) { border-radius: 20px; }
+.section .ob-homemap { border-radius: 20px; }
 
 /* ── Labels: one voice for every small all-caps label ─────────────────────── */
 .finder__label, .detail-card__title, .camp__label, .pcard__audience, .reg__meta, .way__k, .hours-card__kicker, .resource__kind, .mega__heading, .person__role {
@@ -1367,13 +1368,19 @@ svg.icon:has(use[href="#i-arrow-right"]), svg.icon:has(use[href="#i-arrow-up-rig
 .form-shell .form-embed iframe { border-radius: 0; background: #f3f3fe; }
 .form-shell .form-embed__fallback { margin: 0; padding: 14px 20px 18px; }
 
-/* ── CTA band: a floating panel with its own orbit, not a flat stripe ─────── */
+/* ── CTA band: a dark panel the logo's orbit sweeps through ──────────────── */
 .cta-band--brand { background: none; border: 0; padding-block: clamp(24px, 4vw, 64px); }
-.cta-band--brand .cta-band__inner { position: relative; overflow: hidden; isolation: isolate; padding: clamp(28px, 4vw, 52px); border-radius: 22px; border: 1px solid rgba(255, 255, 255, .12);
-  background: radial-gradient(600px 260px at 88% 10%, rgba(236, 53, 117, .26), transparent 62%), linear-gradient(150deg, #0a5677, #062a40 70%); }
-.cta-band--brand .cta-band__inner::before { content: ""; position: absolute; z-index: -1; right: -12%; top: 50%; width: 760px; height: 210px; border-radius: 50%; border: 2px solid transparent; border-top-color: rgba(255, 123, 168, .7); border-left-color: rgba(255, 123, 168, .35); transform: translateY(-50%) rotate(-10deg); }
-.cta-band--brand .cta-band__inner::after { content: ""; position: absolute; z-index: -1; right: 9%; top: 14%; width: 9px; height: 9px; border-radius: 50%; background: #fff; }
-.cta-band__title { font-family: var(--f-display); }
+.cta-band--brand .cta-band__inner { position: relative; overflow: hidden; isolation: isolate; padding: clamp(30px, 4.4vw, 60px); border-radius: 22px; border: 1px solid rgba(255, 255, 255, .1);
+  background: radial-gradient(120% 160% at 0% 0%, #0c3550 0%, #08223a 45%, #061626 100%); }
+/* the ring: the same tapered pink band as every planet's, passing behind the buttons */
+.cta-band--brand .cta-band__inner::before { content: ""; position: absolute; z-index: -1; right: -9%; top: 50%; width: min(56%, 760px); aspect-ratio: 640 / 200; translate: 0 -50%; rotate: -12deg; opacity: .9; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 200'%3E%3Cpath fill='%23ec3575' fill-rule='evenodd' d='M10 100a310 90 0 1 0 620 0a310 90 0 1 0-620 0ZM23 95a297 80 0 1 0 594 0a297 80 0 1 0-594 0Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+.cta-band--brand .cta-band__inner::after { content: none; }
+@media (max-width: 760px) { .cta-band--brand .cta-band__inner::before { display: none; } }
+/* long titles wrap before they reach the ring */
+@media (min-width: 761px) { .cta-band--brand .cta-band__inner > div:first-child { max-width: min(600px, 50%); } }
+.cta-band__title { font: 800 clamp(1.9rem, 2.2vw + 1rem, 3rem)/1.02 var(--f-display); font-stretch: 118%; letter-spacing: -0.02em; text-wrap: balance; }
+.cta-band--brand .cta-band__text { color: #b9cfdc; opacity: 1; }
 
 /* ── CAD artwork ──────────────────────────────────────────────────────────── */
 .ob-cad { display: block; padding: 0; background: #051726; }
@@ -1431,12 +1438,6 @@ svg.icon:has(use[href="#i-arrow-right"]), svg.icon:has(use[href="#i-arrow-up-rig
 /* ── Second review: about, support and phone ─────────────────────────────── */
 /* Narrow content columns share the page's left edge instead of floating centred */
 .container--narrow { margin-left: max(0px, calc((100% - var(--container) - var(--gutter) * 2) / 2)); margin-right: auto; }
-.ob-orrery__q { font: 700 64px/1 var(--f-display); fill: #fff; opacity: .92; }
-/* Gallery hero: a small photo planet system */
-.ob-phero__gallery { justify-content: center; }
-.ob-system--mini { width: min(100%, 430px); }
-.ob-system--mini .ob-sat { width: 24%; }
-@media (max-width: 959px) { .ob-phero__gallery { display: none; } }
 /* Mission statement set like the home page's */
 .statement { margin: 0; font: 500 clamp(1.2rem, .7vw + 1rem, 1.6rem)/1.5 var(--f-display); letter-spacing: -0.015em; color: #e4f0f7; }
 .statement strong { font-weight: inherit; color: var(--c-accent-ink); }
@@ -1455,15 +1456,21 @@ svg.icon:has(use[href="#i-arrow-right"]), svg.icon:has(use[href="#i-arrow-up-rig
 .archive summary .icon:first-child { color: var(--c-accent-ink); }
 /* Contact: one map per screen (hero on desktop, the Location section on phones) */
 .page-contact .site-footer__map, .page-contact .site-footer__contact .textlink { display: none; }
-@media (min-width: 960px) { .page-contact .section .ob-homemap:not(.ob-homemap--hero) { display: none; } .page-contact .section .ob-homemap + .backlink { display: flex; } }
-/* Gallery: a tidy mosaic; tall and wide photos get the room they need */
-.masonry { columns: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); grid-auto-rows: 200px; grid-auto-flow: dense; gap: 14px; }
-.masonry__item { margin: 0; }
-.masonry__item a { height: 100%; border-radius: 14px; }
-.masonry__img { height: 100%; object-fit: cover; }
-.masonry__item--tall { grid-row: span 2; }
-.masonry__item--wide { grid-column: span 2; }
-@media (max-width: 640px) { .masonry { grid-template-columns: 1fr 1fr; grid-auto-rows: 140px; gap: 10px; } .masonry__item--wide { grid-column: 1 / -1; } }
+/* the Location section: a wide map of home base (4:3 on phones, so it stays readable) */
+.ob-homemap--wide > svg { aspect-ratio: 860 / 300; }
+@media (max-width: 640px) { .ob-homemap--wide > svg { aspect-ratio: 4 / 3; } }
+/* Gallery: justified rows. Every photo in a row shares one height and keeps
+   its own shape, so rows run edge to edge with no holes; the last row keeps the
+   base height instead of stretching. */
+.masonry { --row: clamp(150px, 16vw, 250px); columns: auto; display: flex; flex-wrap: wrap; gap: 12px; }
+.masonry::after { content: ""; flex: 1e4 1 0; }
+.masonry__item { flex: var(--ar, 1.33) 1 calc(var(--ar, 1.33) * var(--row)); margin: 0; }
+.masonry__item a { display: block; height: auto; aspect-ratio: var(--ar, 1.33); border-radius: 12px; }
+.masonry__img { width: 100%; height: 100%; object-fit: cover; }
+@media (hover: none) { .masonry__cap { display: none; } }
+/* a group of two or three photos gets taller rows, so it still fills the width */
+.masonry:not(:has(> :nth-child(4))) { --row: clamp(170px, 24vw, 340px); }
+@media (max-width: 640px) { .masonry { --row: 120px; gap: 8px; } .masonry:not(:has(> :nth-child(4))) { --row: 150px; } }
 /* Privacy & accessibility: the table of contents */
 .policy__toc { padding: 20px 22px; border-radius: 16px; background: rgba(255, 255, 255, .03); border: 1px solid rgba(255, 255, 255, .1); }
 .policy__toc-h { font: 600 .72rem/1.4 var(--f-label); letter-spacing: .08em; color: var(--c-label); }
@@ -1478,12 +1485,9 @@ svg.icon:has(use[href="#i-arrow-right"]), svg.icon:has(use[href="#i-arrow-up-rig
 .ob-drawercard { display: grid; gap: 12px; margin-top: auto; padding: 18px 0 0; border-top: 1px solid var(--c-line); text-decoration: none; color: #fff; }
 .ob-drawercard strong { font: 750 1.05rem/1.25 var(--f-display); font-stretch: 110%; }
 .ob-drawercard > span { font-size: .88rem; color: var(--c-muted); }
-.ob-drawercard .countdown { gap: 2px 14px; margin-top: 4px; }
-.ob-drawercard .countdown__n, .ob-drawercard .countdown__n span { font-size: 1.7rem; }
+.ob-drawercard .countdown { --cd: 1.7rem; gap: 2px 14px; margin-top: 4px; }
 .ob-drawercard ~ .drawer__actions { margin-top: 0; }
 @media (max-width: 640px) {
-  /* hero art becomes atmosphere behind the text instead of disappearing */
-  .ob-phero--art .ob-phero__art { display: flex; position: absolute; right: -70px; top: 0; width: 250px; opacity: .45; pointer-events: none; }
   /* footer link columns: Programs and FLL stacked on the left, STEM Space on the right */
   .ob-footer .site-footer__nav { grid-template-columns: 1fr 1fr; grid-template-areas: "a c" "b c"; }
   .ob-footer .site-footer__col:nth-child(1) { grid-area: a; }
@@ -1556,7 +1560,13 @@ svg.icon:has(use[href="#i-arrow-right"]), svg.icon:has(use[href="#i-arrow-up-rig
 /* Numbered reasons and stats: quiet numbers, not neon */
 .why__item { border-top: 1px solid var(--c-line); }
 .why__n { font: 500 .95rem/1 var(--f-tech); letter-spacing: 0; color: var(--c-accent-ink); }
+/* the reasons read as short statements, in the display face */
+.why__item p { font: 600 clamp(1.08rem, .3vw + 1rem, 1.25rem)/1.4 var(--f-display); font-stretch: 104%; letter-spacing: -0.01em; color: #fff; }
 .stats--donate .stat__value { color: #fff; }
+/* figures in the same wide face as the clock and the headlines */
+.stat__value { font-weight: 750; font-stretch: 122%; letter-spacing: -0.02em; }
+/* ways to help: the title says it; no kicker word above it */
+.way__k { display: none; }
 /* Ways to help, resources and contact methods: lists on hairlines, not tiles */
 .ways { gap: 0 clamp(24px, 3vw, 40px); }
 .way a { padding: 20px 0 8px; border: 0; border-top: 1px solid var(--c-line); border-radius: 0; background: none; }
@@ -1583,7 +1593,6 @@ svg.icon:has(use[href="#i-arrow-right"]), svg.icon:has(use[href="#i-arrow-up-rig
   .ob-involved__media { aspect-ratio: 16 / 9; }
 }
 /* Events page clock: sized to its card, on one line */
-.ob-clockcard .countdown { flex-wrap: nowrap; gap: 4px 14px; }
-.ob-clockcard .countdown__n, .ob-clockcard .countdown__n span { font-size: clamp(1.9rem, 1.4vw + 1.2rem, 2.5rem); }
+.ob-clockcard .countdown { --cd: clamp(1.9rem, 1.4vw + 1.2rem, 2.5rem); flex-wrap: nowrap; gap: 4px 14px; }
 /* Program cards: the filters already say the type, so no tag on the photo */
 .pcard__tag { display: none; }

@@ -4,7 +4,7 @@ Three complete redesign directions for [thestemspace.org](https://www.thestemspa
 
 | Direction | Feel | Open |
 | --- | --- | --- |
-| **Orbit** (chosen) | Deep space, drawn with restraint. Wide Archivo headlines, the logo's rocket orbiting a photo planet, a balloon that climbs to 100,000 ft as you scroll, an odometer countdown and a map of every STEM Space site. | `docs/orbit/index.html`, launch build in `site/` |
+| **Orbit** (chosen) | Deep space, drawn with restraint. Wide Archivo headlines, STEM Space photos as planets (a turning home planet with photo moons, and a world on every page), a balloon that climbs to 100,000 ft as you scroll, an odometer countdown and a map of every STEM Space site. | `docs/orbit/index.html`, launch build in `site/` |
 | **Launchpad** | Bright, playful and parent-first. The STEM Space flyers (blue panels, pink pills, framed photos, logo confetti) turned into a website. | `docs/launchpad/index.html` |
 | **Blueprint** | Editorial engineering journal. Blueprint paper, numbered sections, spec sheets, printed plates and red-pen annotations. | `docs/blueprint/index.html` |
 
@@ -22,29 +22,27 @@ Or publish with GitHub Pages: **Settings → Pages → Deploy from a branch →*
 
 ## Orbit, the chosen direction
 
-After it was picked, Orbit got a page-by-page polish, then two passes to make it read as designed rather than generated: fewer words, plain shapes, and motion that belongs to STEM Space rather than to a template.
+After it was picked, Orbit got a page-by-page polish, then passes to make it read as designed rather than generated: fewer words, plain shapes, and motion that belongs to STEM Space rather than to a template. The latest pass made photos into planets across the whole site.
 
 - **Type with a point of view.** Headlines and numbers are Archivo set wide, which echoes the logo's extended letters; everything else is Inter. There are no wide-tracked tech labels or monospace "readouts".
 - **Fewer words.** The home page is a headline, one line and two ways in, then the sections speak through pictures and big names. Coordinates, captions, eyebrow labels, stats rows and intro paragraphs are gone, and the inner pages lost the hero blurbs that only repeated their titles.
 - **Plain controls.** Buttons are flat, squared-off and arrow-free, and the second action in a pair is a plain underlined link. Cards have hairline edges, not glows, and nothing is boxed inside a box.
-- **Home hero.** The logo's own rocket orbits a planet made of a STEM Space photo. It rides the logo's tapered pink swoosh and passes behind the planet on the far side.
-- **Countdown.** The next event's clock is four big numbers whose digits roll like an odometer. The same clock is on the events page and in the phone menu.
-- **Programs.** Five program names are set big. On desktop the hovered program's photo follows the cursor; on phones it sits in the row.
+- **Home hero: a system of STEM Space worlds.** The planet is a STEM Space photo, and every 6.5 seconds it turns to the next program (five photos, each fading in over the last and drifting as if the planet were rotating; the other four load after the page). Two photo moons orbit on their own tilted paths, swelling on the near side and passing behind and across the planet, and the logo's rocket rides the tapered pink ring. With reduced motion it is one still photo with the moons parked.
+- **Countdown.** The next event's clock is big days, hours and minutes whose digits roll like an odometer, in a slow, even glide; the seconds are half size and quieter. The same clock is on the events page and in the phone menu.
+- **Programs.** Five program names are set big. On desktop the hovered program's photo follows the cursor as a small round world; on phones it sits in the row.
 - **The balloon flight.** As you scroll, a research balloon climbs from the ground to 100,000 ft. The sky goes black, the stars come out, the Earth curves away below, the balloon swells as the air thins, and the altimeter counts up. With reduced motion it is a still picture of the top of the flight.
 - **The logo moves.** The header logo assembles itself on the first page of a visit. At the foot of every page a large copy rises over a planet's horizon, and hovering either one fires the engine.
 - **Launch-site map.** All six STEM Space venues are plotted on a dotted map of central Maryland, with routes out from home base in Pasadena; hovering a venue lights up its pin. The coastline and county lines are US Census boundary files (public domain), and the venue positions are OpenStreetMap lookups of the live site's addresses. `scripts/build-map.py` rebuilds `src/data/launch-map.json`.
-- **Art made for each page:**
-  - staff: the crew on one orbit
-  - events: the countdown
-  - contact and footer: a dotted home-base map, replacing the Google Maps embeds
-  - gallery: a photo planet system
-  - FAQ: a "?" planet
-  - summer: a sun
-  - 404: a rocket off course
-  - math tutoring: a trajectory plot
-  - CAD: an Onshape-style wireframe
+- **Every page is a world.** Each page's hero photo is a planet with the pink ring and a small moon riding it; the photo drifts slowly, as if the planet were turning, and the ring swings in on arrival. Photos are never enlarged more than about 1.4× their own pixels, so small photos make smaller planets. Pages without a photo of their own get one that fits:
+  - programs and gallery: a planet with three photo moons
+  - mission, contact, summer (a warm world) and the 2025 camps: a photo planet
+  - FAQ: a "?" planet; 404: a rocket flying off course
+  - staff: the crew on one orbit; events: the countdown
+  - math tutoring: a trajectory plot; CAD: an Onshape-style wireframe
+- **Home-base maps.** The contact page's Location section and the footer use a dotted map of home base, replacing the Google Maps embeds.
+- **Gallery.** Photos sit in justified rows: each row shares one height and runs edge to edge, every photo keeps its own shape, and groups of two or three get taller rows.
+- **Calls to action.** A dark panel the logo's pink ring sweeps through, with the title kept clear of it.
 - **Scroll-linked motion that works.** The star field, the hero and the quote portraits drift with the scroll. Sections that clip their overflow use `overflow: clip`, because `hidden` turns a section into its own scroll box and freezes any scroll-driven animation inside it.
-- **Photos are never blown up.** Small or very wide photos sit at their own size in a frame lit by a blurred copy.
 - **Content clean-up:**
   - no repeated photos on a page
   - sentence case and LEGO casing throughout

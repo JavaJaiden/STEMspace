@@ -399,7 +399,7 @@ export const renderers = {
       ${hero(ctx, { eyebrow: `About STEM Space · ${count} photos`, title: p.title, lead: p.lead, cls: 'phero--gallery',
         actions: html`<nav class="jump" aria-label="Gallery sections">${p.groups.map((g) => html`<a class="jump__link" href="#${slugify(g.title)}">${g.title}<span>${g.ids.length}</span></a>`)}</nav>` })}
       ${p.groups.map((g, gi) => sec(ctx, { id: slugify(g.title), tone: gi % 2 ? 'tint' : undefined, eyebrow: `${g.ids.length} photos`, title: g.title, intro: g.text || undefined,
-        content: html`<ul class="masonry">${g.ids.map((id) => html`<li class="${cx('masonry__item', ctx.images[id].w / ctx.images[id].h < 0.85 && 'masonry__item--tall', ctx.images[id].w / ctx.images[id].h > 1.7 && 'masonry__item--wide')}" data-reveal><a href="${ui.imgUrl(ctx, id)}" data-lightbox="${slugify(g.title)}" data-caption="${ctx.alt[id]}">${ui.img(ctx, id, { cls: 'masonry__img' })}<span class="masonry__cap">${ctx.alt[id]}</span></a></li>`)}</ul>` }))}
+        content: html`<ul class="masonry">${g.ids.map((id) => html`<li class="${cx('masonry__item', ctx.images[id].w / ctx.images[id].h < 0.85 && 'masonry__item--tall', ctx.images[id].w / ctx.images[id].h > 1.7 && 'masonry__item--wide')}" style="--ar:${(ctx.images[id].w / ctx.images[id].h).toFixed(3)}" data-reveal><a href="${ui.imgUrl(ctx, id)}" data-lightbox="${slugify(g.title)}" data-caption="${ctx.alt[id]}">${ui.img(ctx, id, { cls: 'masonry__img' })}<span class="masonry__cap">${ctx.alt[id]}</span></a></li>`)}</ul>` }))}
       ${ctaBand(ctx, { title: 'See yourself in these photos?', text: 'Find the program that fits your child.', actions: html`${ui.btn(ctx, { label: 'Explore programs', href: 'programs.html' })}${ui.btn(ctx, { label: 'Follow on Instagram', href: ctx.org.instagram.url, variant: 'ghost', ico: 'instagram' })}` })}`;
   },
 
@@ -456,7 +456,7 @@ export const renderers = {
           </div>
         </div>`,
       })}
-      ${sec(ctx, { tone: 'tint', eyebrow: 'Location', title: ctx.org.home.name, intro: `${ctx.org.home.street}, ${ctx.org.home.locality}, ${ctx.org.home.region} ${ctx.org.home.postal}`, content: html`${ui.mapEmbed(ctx)}<p class="backlink"><a class="textlink" href="${ui.directionsUrl(ctx)}" target="_blank" rel="noopener">Get directions${icon('arrow-up-right', { size: 16 })}</a></p>` })}`;
+      ${sec(ctx, { tone: 'tint', eyebrow: 'Location', title: ctx.org.home.name, intro: `${ctx.org.home.street}, ${ctx.org.home.locality}, ${ctx.org.home.region} ${ctx.org.home.postal}`, content: html`${ui.mapEmbed(ctx, { w: 860, h: 300, cls: 'ob-homemap--wide' })}<p class="backlink"><a class="textlink" href="${ui.directionsUrl(ctx)}" target="_blank" rel="noopener">Get directions${icon('arrow-up-right', { size: 16 })}</a></p>` })}`;
   },
 
   register(ctx, p) {

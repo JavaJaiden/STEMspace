@@ -200,7 +200,8 @@
   // window. Counting down, the new digit drops in from above; when a digit wraps
   // (0 → 9, 00 → 59) it borrows the slot above the 0, then quietly snaps home.
   const odometer = document.body.classList.contains('theme-orbit') && !reduceMotion;
-  const ODO_EASE = 'transform .65s cubic-bezier(.2, .8, .2, 1)';
+  // A slow, even glide (no snap), finished well before the next second ticks
+  const ODO_EASE = 'transform .8s cubic-bezier(.6, 0, .3, 1)';
   const odoPlace = (strip, i, animate) => { strip.style.transition = animate ? ODO_EASE : 'none'; strip.style.transform = `translateY(${(-i * 100) / 11}%)`; };
   const odoColumn = (d) => {
     const col = document.createElement('span'); col.className = 'odo__col'; col.dataset.d = d;
@@ -213,12 +214,13 @@
     const strip = col.firstChild; const prev = +col.dataset.d;
     if (prev === d) return;
     col.dataset.d = d;
-    clearTimeout(col.t);
+    // a wrap still settling (showing the borrowed digit): finish it first
+    if (col.t) { clearTimeout(col.t); col.t = 0; odoPlace(strip, prev + 1, false); strip.getBoundingClientRect(); }
     if (d < prev) { odoPlace(strip, d + 1, true); return; }
     if (prev !== 0) { odoPlace(strip, d + 1, false); return; } // a jump (the tab was asleep): no spin
     strip.firstChild.textContent = d;
     odoPlace(strip, 0, true);
-    col.t = setTimeout(() => odoPlace(strip, d + 1, false), 700);
+    col.t = setTimeout(() => { col.t = 0; odoPlace(strip, d + 1, false); }, 850);
   };
   const setNum = (el, str) => {
     if (!odometer) { el.textContent = str; return; }
@@ -422,8 +424,38 @@
     update();
   }
 
-  /* ── Orbit: with reduced motion the hero rocket stays parked on its orbit ─── */
+  /* ── Orbit: with reduced motion the hero rocket and moons stay parked ────── */
   if (reduceMotion) $$('svg.ob-orbit').forEach((svg) => { if (svg.pauseAnimations) { svg.pauseAnimations(); svg.setCurrentTime(3.2); } });
+
+  /* ── Orbit: the home planet turns, one STEM Space photo after another ──────
+     Each new face is moved to the top of the stack and fades in over the one
+     before, so the planet never dims between photos. The other photos load
+     after the page has, and the planet rests while it is off screen. */
+  const faces = $$('.ob-orbit__face');
+  if (faces.length > 1 && !reduceMotion) {
+    const ready = new Set([faces[0]]);
+    const fetchFaces = () => faces.forEach((f) => {
+      if (ready.has(f) || !f.dataset.href) return;
+      const im = new Image(); im.src = f.dataset.href;
+      (im.decode ? im.decode() : Promise.resolve()).then(() => { f.setAttribute('href', f.dataset.href); ready.add(f); }).catch(() => {});
+    });
+    if (document.readyState === 'complete') setTimeout(fetchFaces, 900);
+    else window.addEventListener('load', () => setTimeout(fetchFaces, 900), { once: true });
+    let k = 0, timer = 0, onScreen = true;
+    const turn = () => {
+      let n = k;
+      do { n = (n + 1) % faces.length; } while (!ready.has(faces[n]) && n !== k);
+      if (n === k) return;
+      const f = faces[n]; k = n;
+      f.style.transition = 'none'; f.classList.remove('is-on');
+      f.parentNode.appendChild(f); f.getBoundingClientRect();
+      f.style.transition = ''; f.classList.add('is-on');
+    };
+    const run = () => { clearInterval(timer); timer = onScreen && !document.hidden ? setInterval(turn, 6500) : 0; };
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; run(); }).observe(faces[0].closest('svg'));
+    document.addEventListener('visibilitychange', run);
+    run();
+  }
 
   /* ── Venue map: a pannable map opens on its busiest area; hovering or
         focusing a venue in the list lights up its pin ─────────────────────── */
