@@ -1,14 +1,14 @@
-// ORBIT — cinematic deep-space. Night-sky gradients, pink orbit rings and a
-// mission-control voice; the logo's rocket-and-orbit motif at full scale.
+// ORBIT — deep space, drawn with restraint: a night sky, the logo's orbit and
+// rocket at full scale, honest photography and plain, confident type.
 import fs from 'node:fs';
 import { html, raw, cx, esc, isRaw } from '../../lib/html.mjs';
 import { icon, glyph } from '../../lib/icons.mjs';
 import { header, footer } from '../../lib/chrome.mjs';
 import { pageHero as basePageHero } from '../../lib/pages.mjs';
 import { graphic as baseGraphic } from '../../lib/ui.mjs';
+import { animatedLogo } from './logo.mjs';
 
 const MAP = JSON.parse(fs.readFileSync(new URL('../../data/launch-map.json', import.meta.url), 'utf8'));
-const pad2 = (n) => String(n).padStart(2, '0');
 // Runs of all-caps words (FIRST LEGO, STEM) in big titles get a touch of tracking
 const caps = (t) => raw((isRaw(t) ? String(t) : esc(t)).replace(/\b([A-Z]{2,}(?:[ -][A-Z]{2,})*)\b/g, '<span class="caps">$1</span>'));
 
@@ -184,7 +184,7 @@ function galleryArt(ctx) {
 // Phone menu: the next event, counting down, in the space above the buttons
 function drawerCard(ctx) {
   const { ui, scrimmage: s } = ctx;
-  return html`<a class="ob-drawercard" href="${s.slug}"><span class="ob-label">Next launch · T-minus</span>${ui.countdown(ctx, s.start)}<strong>${s.shortTitle}</strong><span>${s.dayLabel}, ${s.date}</span></a>`;
+  return html`<a class="ob-drawercard" href="${s.slug}"><span class="ob-label">Next event</span>${ui.countdown(ctx, s.start)}<strong>${s.shortTitle}</strong><span>${s.dayLabel}, ${s.date}</span></a>`;
 }
 
 // The crew on one orbit (staff page)
@@ -207,10 +207,11 @@ function crewArt(ctx) {
 function clockArt(ctx) {
   const { ui, scrimmage: s } = ctx;
   return html`<div class="phero__aside ob-phero__clock"><div class="ob-clockcard">
-    <p class="ob-panel__clockhead"><span class="ob-label">Next launch · T-minus</span><span class="ob-status"><span class="ob-status__dot" aria-hidden="true"></span>Registration open</span></p>
+    <p class="ob-next__label">Next event starts in</p>
     ${ui.countdown(ctx, s.start)}
     <p class="ob-clockcard__what"><strong>${s.shortTitle}</strong><span>${s.dayLabel}, ${s.date} · ${s.hours}</span></p>
     ${ui.btn(ctx, { label: 'Register your team', href: s.register, cls: 'btn--block' })}
+    <p class="ob-next__open">Registration is open</p>
   </div></div>`;
 }
 
@@ -318,17 +319,25 @@ function home(ctx, p) {
     </div>
   </section>
 
-  <section class="ob-launch" aria-labelledby="ob-launch-title">
+  <section class="ob-next" aria-labelledby="ob-next-title">
     <div class="container">
-      <div class="ob-panel" data-reveal>
-        <div class="ob-panel__main">
-          <p class="ob-label"><span class="nowrap">Next launch ·</span> <span class="nowrap">${s.edition} ·</span> <span>${s.audience}</span></p>
-          <h2 id="ob-launch-title" class="ob-panel__title">${s.title}</h2>
-          <p class="ob-panel__tag">${s.tagline}</p>
-          ${ui.eventMeta(ctx, s, { cls: 'event-meta--bar' })}
-          <div class="btn-row">${ui.btn(ctx, { label: 'Register your team', href: s.register })}${ui.btn(ctx, { label: 'Mission brief', href: s.slug, variant: 'ghost' })}<a class="textlink" href="${ctx.root}assets/files/rockville-robotics-scrimmage-2026.ics">${icon('calendar', { size: 18 })} Add to calendar</a></div>
+      <div class="ob-next__inner" data-reveal>
+        <div class="ob-next__main">
+          <p class="ob-next__kicker">Next event · ${s.edition}</p>
+          <h2 id="ob-next-title" class="ob-next__title">${s.title}</h2>
+          <p class="ob-next__tag">${s.tagline} ${s.audience}.</p>
+          <dl class="ob-next__facts">
+            <div><dt>When</dt><dd>${s.dayLabel}, ${s.date}<span>${s.hours}</span></dd></div>
+            <div><dt>Where</dt><dd>${s.venue}<span>${s.address}</span></dd></div>
+            <div><dt>Cost</dt><dd>${s.price} ${s.priceUnit}<span>${s.scarcity}</span></dd></div>
+          </dl>
+          <div class="ob-next__actions">${ui.btn(ctx, { label: 'Register your team', href: s.register })}<a class="ob-link" href="${s.slug}">Event details ${icon('arrow-right', { size: 16 })}</a><a class="ob-link ob-link--quiet" href="${ctx.root}assets/files/rockville-robotics-scrimmage-2026.ics">${icon('calendar', { size: 16 })} Add to calendar</a></div>
         </div>
-        <div class="ob-panel__clock"><p class="ob-panel__clockhead"><span class="ob-label">T-minus</span><span class="ob-status"><span class="ob-status__dot" aria-hidden="true"></span>Registration open</span></p>${ui.countdown(ctx, s.start)}<p class="ob-panel__price"><strong>${s.price}</strong> ${s.priceUnit} · ${s.scarcity}</p></div>
+        <div class="ob-next__clock">
+          <p class="ob-next__label">Starts in</p>
+          ${ui.countdown(ctx, s.start)}
+          <p class="ob-next__open">Registration is open</p>
+        </div>
       </div>
     </div>
   </section>
@@ -336,11 +345,13 @@ function home(ctx, p) {
   <section class="section section--plain ob-missions">
     <div class="container">
       <header class="section__head ob-head" data-reveal><p class="eyebrow">Programs</p><h2 class="section__title">Choose your mission</h2><p class="section__intro">Hands-on, small-group STEM for ages 4 through 12th grade — in person in Anne Arundel County and beyond, and online.</p></header>
-      <ul class="ob-bento">${missions.map((m) => html`<li class="ob-m ${m.cls}" data-reveal><a href="${m.href}">
-        <span class="ob-m__media">${m.graphic ? ui.graphic(m.graphic) : ui.img(ctx, m.img, { alt: '', pos: m.pos })}</span>
-        <span class="ob-m__body"><span class="ob-label">${m.kicker}</span><strong>${m.title}</strong><span class="ob-m__text">${m.text}</span><span class="ob-m__meta">${m.meta}${icon('arrow-right', { size: 18 })}</span></span>
-      </a></li>`)}</ul>
-      <p class="ob-more" data-reveal>${ui.btn(ctx, { label: `Browse all ${ctx.programs.length} programs`, href: 'programs.html', variant: 'ghost' })}</p>
+      <ol class="ob-index">${missions.map((m) => html`<li data-reveal><a class="ob-index__row" href="${m.href}">
+        <span class="ob-index__media">${m.graphic ? ui.graphic(m.graphic) : ui.img(ctx, m.img, { alt: '', pos: m.pos })}</span>
+        <span class="ob-index__head"><span class="ob-label">${m.kicker}</span><strong>${m.title}</strong></span>
+        <span class="ob-index__body"><span class="ob-index__text">${m.text}</span><span class="ob-index__meta">${m.meta}</span></span>
+        <span class="ob-index__go" aria-hidden="true">${icon('arrow-right', { size: 22 })}</span>
+      </a></li>`)}</ol>
+      <p class="ob-more" data-reveal><a class="ob-link" href="programs.html">Browse all ${ctx.programs.length} programs ${icon('arrow-right', { size: 16 })}</a></p>
     </div>
   </section>
 
@@ -348,11 +359,10 @@ function home(ctx, p) {
     <div class="ob-research__bg" aria-hidden="true">${ui.img(ctx, 'balloon-launch', { alt: '', pos: '50% 30%' })}</div>
     <div class="container ob-research__inner">
       <div class="ob-research__text" data-reveal>
-        <p class="eyebrow">Real space research</p>
-        <h2 class="section__title">Real payloads. <em class="ob-accent">Real flight.</em></h2>
+        <h2 class="section__title">Real payloads. Real flight.</h2>
         <p class="lede">Join a real aerospace project launching in Fall 2026 on a high-altitude research balloon led by experienced researchers and instructors.</p>
         <ol class="ob-flight">${steps.map(([n, t, d], i) => html`<li class="${cx('ob-flight__step', i === steps.length - 1 && 'ob-flight__step--launch')}"><span class="ob-flight__node" aria-hidden="true">${i === steps.length - 1 ? icon('rocket', { size: 16 }) : ''}</span><span class="ob-flight__t">${n}</span><strong>${t}</strong><span class="ob-flight__d">${d}</span></li>`)}</ol>
-        <div class="btn-row">${ui.btn(ctx, { label: 'Space Team · grades 9–12', href: 'space-team.html' })}${ui.btn(ctx, { label: 'Skylab Workshop · grades 4–8', href: 'skylab.html', variant: 'ghost' })}</div>
+        <div class="btn-row">${ui.btn(ctx, { label: 'Space Team · grades 9–12', href: 'space-team.html' })}<a class="ob-link" href="skylab.html">Skylab Workshop · grades 4–8 ${icon('arrow-right', { size: 16 })}</a></div>
       </div>
       <div class="ob-research__figs" data-reveal>
         <figure class="ob-fig ob-fig--a">${ui.img(ctx, 'mission-payload-red')}<figcaption>A research payload, prepped on the launch tarp</figcaption></figure>
@@ -364,7 +374,7 @@ function home(ctx, p) {
   <section class="section section--plain ob-approach">
     <div class="container ob-approach__inner">
       <div data-reveal>
-        <p class="eyebrow">Our Mission</p>
+        <p class="eyebrow">Our mission</p>
         <p class="ob-statement">At STEM Space, we prioritize the <em class="ob-accent">process over product</em> — fostering independence, creativity, and resilience in every learner.</p>
         <a class="textlink" href="mission.html">Read our full mission ${icon('arrow-right', { size: 16 })}</a>
       </div>
@@ -383,14 +393,14 @@ function home(ctx, p) {
           <li><strong>3 years in a row</strong><span>Ryan Rich’s teams reached the state championship</span></li>
           <li><strong>2025 FIRST Inspire the Future</strong><span>Educator Honoree — international recognition</span></li>
         </ul>
-        <div class="btn-row">${ui.btn(ctx, { label: 'Join a team', href: 'programs.html?type=fll' })}${ui.btn(ctx, { label: 'Coach resources', href: 'fll-team-support.html', variant: 'ghost' })}</div>
+        <div class="btn-row">${ui.btn(ctx, { label: 'Join a team', href: 'programs.html?type=fll' })}<a class="ob-link" href="fll-team-support.html">Coach resources ${icon('arrow-right', { size: 16 })}</a></div>
       </div>
     </div>
   </section>
 
   <section class="section section--plain ob-crew">
     <div class="container">
-      <header class="section__head ob-head ob-head--center" data-reveal><p class="eyebrow">Our Staff and Leadership</p><h2 class="section__title">Meet the crew</h2><p class="section__intro">Educators, an aerospace engineer at Kennedy Space Center, and university and high school students with strong STEM backgrounds.</p></header>
+      <header class="section__head ob-head ob-head--center" data-reveal><h2 class="section__title">Meet the crew</h2><p class="section__intro">Educators, an aerospace engineer at Kennedy Space Center, and university and high school students with strong STEM backgrounds.</p></header>
       <ul class="ob-crew__grid">${team.map((m) => html`<li data-reveal><a href="our-staff-and-leadership.html#${m.name.toLowerCase().replace(/[^a-z]+/g, '-')}"><span class="ob-crew__photo">${ui.img(ctx, m.img, { alt: '' })}</span><strong>${m.name}</strong><span>${m.role}</span></a></li>`)}</ul>
     </div>
   </section>
@@ -398,12 +408,12 @@ function home(ctx, p) {
   <section class="section section--tint ob-tx" aria-labelledby="ob-tx-title">
     <div class="container">
       <header class="section__head ob-head ob-head--split" data-reveal>
-        <div><p class="eyebrow">Transmissions</p><h2 class="section__title" id="ob-tx-title">News from the STEM Space</h2></div>
+        <h2 class="section__title" id="ob-tx-title">News from the STEM Space</h2>
         <a class="ob-ig" href="${org.instagram.url}" target="_blank" rel="noopener">${icon('instagram')}<span>${org.instagram.handle}</span><span class="sr-only"> (opens in a new tab)</span></a>
       </header>
       <ol class="ob-tx__grid">${ctx.banners.map((b, i) => html`<li data-reveal><a class="ob-tx__card" href="${b.href}">
         <span class="ob-tx__media">${ui.img(ctx, b.img, { alt: '', cls: `ob-tx__img ob-tx__img--${i + 1}` })}</span>
-        <span class="ob-tx__body"><span class="ob-label">Transmission ${pad2(i + 1)}</span><strong>${b.text}</strong><em>${b.cta}${icon('arrow-right', { size: 18 })}</em></span>
+        <span class="ob-tx__body"><strong>${b.text}</strong><em>${b.cta}${icon('arrow-right', { size: 16 })}</em></span>
       </a></li>`)}</ol>
     </div>
   </section>
@@ -412,7 +422,7 @@ function home(ctx, p) {
 
   <section class="section section--plain ob-partners">
     <div class="container ob-partners__inner">
-      <header class="section__head ob-head" data-reveal><p class="eyebrow">Mission partners &amp; launch sites</p><h2 class="section__title">Built with Maryland’s STEM community</h2><p class="section__intro">Where our students learn, build and fly — from a church hall in Pasadena to a college lab and a statewide space-grant mission.</p></header>
+      <header class="section__head ob-head" data-reveal><h2 class="section__title">Built with Maryland’s STEM community</h2><p class="section__intro">Where our students learn, build and fly — from a church hall in Pasadena to a college lab and a statewide space-grant mission.</p></header>
       ${launchMap(ctx)}
       ${ui.partners(ctx, { cls: 'ob-partner-list' })}
     </div>
@@ -420,7 +430,7 @@ function home(ctx, p) {
 
   <section class="section section--plain ob-involved">
     <div class="container">
-      <header class="section__head ob-head" data-reveal><p class="eyebrow">Get involved</p><h2 class="section__title">Help more kids reach orbit</h2></header>
+      <header class="section__head ob-head" data-reveal><h2 class="section__title">Help more kids reach orbit</h2></header>
       <ul class="ob-involved__grid">
         <li data-reveal><a href="volunteer.html"><span class="ob-involved__media">${ui.img(ctx, 'mission-team', { alt: '' })}</span><span class="ob-involved__body"><span class="ob-label">Volunteer</span><strong>Volunteer with STEM Space</strong><span>Share your STEM skills with the next generation of innovators.</span><em>Reach Out ${icon('arrow-right', { size: 16 })}</em></span></a></li>
         <li data-reveal><a href="donate.html"><span class="ob-involved__media">${ui.img(ctx, 'fll-award-crowd', { alt: '' })}</span><span class="ob-involved__body"><span class="ob-label">Donate</span><strong>Donate to STEM Space!</strong><span>Help make hands-on STEM learning accessible to all kids in our community.</span><em>Support the mission ${icon('arrow-right', { size: 16 })}</em></span></a></li>
@@ -433,13 +443,13 @@ function home(ctx, p) {
 export default {
   id: 'orbit',
   name: 'Orbit',
-  tagline: 'Cinematic deep-space',
-  summary: 'A night-sky experience built around the logo’s orbit and rocket — glowing pink rings, a mission-control countdown and real payload photography make STEM Space’s space research the headline.',
+  tagline: 'Deep space, with restraint',
+  summary: 'A night sky built around the logo’s orbit and rocket: the logo assembles itself, a live countdown to the next event, a dotted map of every program site and real payload photography — with plain, confident type and no gimmicks.',
   themeColor: '#050E1A',
   iconWeight: 'regular',
   preload: ['space-grotesk-latin-wght-normal.woff2', 'inter-latin-wght-normal.woff2'],
-  header: (ctx) => header(ctx, { cls: 'ob-header', logo: 'white', drawerExtra: drawerCard(ctx) }),
-  footer: (ctx) => footer(ctx, { cls: 'ob-footer', logo: 'white', top: html`<div class="ob-horizon" aria-hidden="true"></div>` }),
+  header: (ctx) => header(ctx, { cls: 'ob-header', logo: 'white', logoHtml: animatedLogo(), drawerExtra: drawerCard(ctx) }),
+  footer: (ctx) => footer(ctx, { cls: 'ob-footer', logo: 'white', brandLogo: false, top: html`<div class="ob-horizon"><a class="ob-rise" href="index.html" aria-label="STEM Space — home" data-reveal>${animatedLogo('ob-logo--xl')}</a></div>` }),
   pageHero,
   ui: { graphic, mapEmbed: (ctx) => homeMap(ctx) },
   pages: { home },

@@ -11,12 +11,12 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 const DIRECTIONS = {
   orbit: {
-    mood: 'Cinematic, immersive, a little bit NASA',
+    mood: 'Deep space, drawn with restraint',
     bestFor: 'Leading with what makes STEM Space unique: real space research, robotics competitions and big ambitions.',
-    type: 'Space Grotesk headlines · Inter body · Michroma labels (wide and technical)',
-    color: 'Deep-space navy with glowing pink orbits; brand blue lifted for contrast on dark',
+    type: 'Space Grotesk headlines · Inter text and labels · IBM Plex Mono for numbers (clock, coordinates, grades)',
+    color: 'Deep-space navy with the logo’s pink orbit; hairlines instead of glows; brand blue lifted for contrast on dark',
     photo: 'Circular “planet” crops on orbit rings, full-bleed photos under dark scrims',
-    moves: ['A photo “planet system” with orbiting student photos and HUD callouts that lean toward your cursor', 'A dotted map of central Maryland with routes from Pasadena to every STEM Space site', 'Full-bleed cinematic quotes, mission-control countdowns, a T−3 → T−0 flight plan, and a planet-horizon footer'],
+    moves: ['The logo assembles itself on arrival (orbit swings in, the rocket lifts off on its exhaust) and rises over a planet’s horizon at the foot of every page', 'A dotted map of central Maryland with routes from Pasadena to every STEM Space site', 'A live countdown to the next event, a programs index, a T−3 → T−0 flight plan and full-bleed cinematic quotes'],
     chosen: true,
     swatches: ['#050E1A', '#0B1E31', '#005E80', '#46B3E0', '#EC3575', '#FF7BA8'],
   },
@@ -338,10 +338,10 @@ code { font-family: var(--f-mono); font-size: .85em; }
 <section class="sec next" id="next"><div class="wrap">
   <header class="sec__head"><p class="mono">Next steps</p><h2>From preview to launch</h2></header>
   <ol>
-    <li>Pick a direction (or the parts you love from each).</li>
+    <li>Direction chosen: Orbit. Its launch build (<code>npm run launch</code>) is ready in <code>site/</code>; see LAUNCH.md.</li>
     <li>Settle the notes above and refresh the summer 2027 schedule.</li>
     <li>Add an online giving link and a form endpoint for the contact and newsletter forms.</li>
-    <li>Publish the chosen folder (GitHub Pages, Netlify or similar) and point thestemspace.org at it — page addresses stay the same.</li>
+    <li>Move the two things that still live on Weebly (Space Team payment page, robotics PDF), publish <code>site/</code> on Netlify or GitHub Pages and point thestemspace.org at it — page addresses stay the same.</li>
   </ol>
 </div></section>
 </main>

@@ -2,15 +2,20 @@
   "name": "stem-space-redesign",
   "version": "1.0.0",
   "private": true,
-  "description": "Three complete redesign directions for thestemspace.org, built from one content source.",
+  "description": "STEM Space's website: three redesign directions built from one content source, and the launch build of the chosen one (Orbit).",
   "type": "module",
   "scripts": {
     "build": "node src/build.mjs && node scripts/check-coverage.mjs --report && node src/build-hub.mjs",
+    "launch": "node src/build.mjs --launch && node scripts/check-coverage.mjs --launch",
     "check": "node scripts/check-coverage.mjs",
     "shots": "node scripts/screenshots.cjs --out .cache/shots",
     "hub-shots": "node scripts/hub-shots.cjs",
+    "social-cards": "node scripts/social-cards.cjs",
     "logo": "cd scripts/logo && python3 build.py ../../docs/assets/brand && cd ../.. && node scripts/brand-rasters.cjs",
-    "serve": "python3 -m http.server 8090 --directory docs"
+    "serve": "python3 -m http.server 8090 --directory docs",
+    "serve:launch": "python3 -m http.server 8091 --directory site"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }

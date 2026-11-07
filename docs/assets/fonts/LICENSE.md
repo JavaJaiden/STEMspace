@@ -6,7 +6,6 @@ and were obtained from Fontsource (npm), which redistributes the Google Fonts re
 | Family | Copyright |
 | --- | --- |
 | Poppins | © 2020 The Poppins Project Authors |
-| Michroma | © 2011 Vernon Adams |
 | Inter | © 2020 The Inter Project Authors |
 | Space Grotesk | © 2020 The Space Grotesk Project Authors |
 | Archivo | © 2019 The Archivo Project Authors |

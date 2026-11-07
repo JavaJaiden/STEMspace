@@ -4,9 +4,11 @@ Three complete redesign directions for [thestemspace.org](https://www.thestemspa
 
 | Direction | Feel | Open |
 | --- | --- | --- |
-| **Orbit** (chosen) | Cinematic deep-space. Glowing orbit rings, a mission-control countdown, a map of every STEM Space site, full-bleed portrait quotes and payload photography make the space research the headline. | `docs/orbit/index.html` |
+| **Orbit** (chosen) | Deep space, drawn with restraint. The logo assembles itself and rises over a planet's horizon, a live countdown to the next event, a map of every STEM Space site, full-bleed portrait quotes and payload photography make the space research the headline. | `docs/orbit/index.html`, launch build in `site/` |
 | **Launchpad** | Bright, playful and parent-first. The STEM Space flyers (blue panels, pink pills, framed photos, logo confetti) turned into a website. | `docs/launchpad/index.html` |
 | **Blueprint** | Editorial engineering journal. Blueprint paper, numbered sections, spec sheets, printed plates and red-pen annotations. | `docs/blueprint/index.html` |
+
+**Orbit was chosen.** Its launch build (Orbit alone at the site root, ready to deploy) is generated into `site/` by `npm run launch`; see [LAUNCH.md](LAUNCH.md) for what it adds, what still depends on Weebly, and how to put it live.
 
 `docs/index.html` is a review hub. It compares the three directions, shows how the redesign stacks up against six Maryland STEM nonprofits' websites, links every page in every version, and lists the content decisions to make before launch.
 
@@ -20,41 +22,34 @@ Or publish with GitHub Pages: **Settings → Pages → Deploy from a branch →*
 
 ## Orbit, the chosen direction
 
-Orbit got a second, page-by-page polish after it was picked:
+After it was picked, Orbit got a page-by-page polish and then a restraint pass, so it reads as designed rather than generated:
 
-- **Launch-site map.** The home page plots all six STEM Space venues on a dotted map of central Maryland, with glowing routes out from home base in Pasadena. Hovering a venue in the list lights up its pin. On phones the map pans sideways and opens on the busiest area. The coastline and county lines come from US Census boundary files (public domain), and the venue positions are OpenStreetMap lookups of the addresses on the live site; `scripts/build-map.py` rebuilds `src/data/launch-map.json`.
-- **Art made for each page instead of a stock graphic:**
-  - home: the photo planet system leans toward your cursor
-  - staff: the whole crew on one orbit
-  - events: a live mission clock
+- **The logo moves.** The header logo is inline SVG built from the brand file. On the first page of a visit it assembles itself: the letters rise, the orbit swings into place, the rocket lifts in on its exhaust and the stars come out. At the foot of every page a large copy rises over a planet's horizon as you scroll to it. Hovering either one fires the rocket's engine. With reduced motion everything is static.
+- **Plain, confident type and no glows.**
+  - Labels are Inter, lightly tracked; numbers (the clock, coordinates, grades) are IBM Plex Mono.
+  - Buttons are flat, and the second action in a pair is a plain text link.
+  - Cards have hairline edges instead of glows. Nothing is boxed inside a box: event details, perks, resources, ways to help and summer weeks sit on hairlines.
+- **Next event.** On the home page, a bulletin under the hero lists when, where and cost, with a countdown whose digits roll as they change. The same clock is on the events page and in the phone menu.
+- **Programs index.** The four program families are listed as rows (photo, name, facts) instead of a tile mosaic. News and get-involved cards put their words under the photo, not over it.
+- **Launch-site map.** All six STEM Space venues are plotted on a dotted map of central Maryland, with routes out from home base in Pasadena; hovering a venue lights up its pin. The coastline and county lines are US Census boundary files (public domain), and the venue positions are OpenStreetMap lookups of the live site's addresses. `scripts/build-map.py` rebuilds `src/data/launch-map.json`.
+- **Art made for each page:**
+  - staff: the crew on one orbit
+  - events: the countdown
   - contact and footer: a dotted home-base map, replacing the Google Maps embeds
   - gallery: a photo planet system
   - FAQ: a "?" planet
   - summer: a sun
   - 404: a rocket off course
-  - math tutoring: a drawn trajectory plot, h(t) = 19.6t − 4.9t²
-  - CAD: an Onshape-style wireframe bracket
-  - forms and policy pages: a compact hero with no art
-- **Photos are never blown up.** Small or very wide photos sit at their own size in a "viewport" lit by a blurred copy, with HUD corner brackets, instead of being stretched to fill the frame.
-- **Mission language throughout:**
-  - a T−3 → T−0 flight plan for the Space Team
-  - "mission brief" detail cards with stacked Michroma labels
-  - summer weeks laid out on a dashed orbit timeline with date chips
-  - a "Registration open" status light beside every countdown
-  - the next launch, counting down, inside the phone menu
-- **Cinematic finishes:**
-  - every dark layer fades into the star field, so there are no hard section edges
-  - the footer comes in over a planet's horizon with sunrise on the rim
-  - the star field drifts at its own depth as you scroll
-  - cards light up under the cursor, and primary buttons catch a sweep of light
-  - CTA and price bands are floating panels with their own orbit
+  - math tutoring: a trajectory plot
+  - CAD: an Onshape-style wireframe
+- **Scroll-linked motion that works.** The star field, hero, research and quote photos drift with the scroll. Sections that clip their overflow use `overflow: clip`, because `hidden` turns a section into its own scroll box and freezes any scroll-driven animation inside it.
+- **Photos are never blown up.** Small or very wide photos sit at their own size in a frame lit by a blurred copy.
 - **Content clean-up:**
   - no repeated photos on a page
   - sentence case and LEGO casing throughout
-  - year ranges and em dashes that never break badly
   - consistent price units
-  - a real Contract Services page and a Volunteer page with ways to help
-  - Privacy and Accessibility pages with a table of contents
+  - real Contract Services and Volunteer pages
+  - a table of contents on the policy pages
   - a call to action at the end of every page
 
 ## What's included in every version
@@ -71,8 +66,8 @@ Orbit got a second, page-by-page polish after it was picked:
 - **Photo gallery** grouped by program, with jump links and a lightbox.
 - **Flyer details as real text.** Information that only lived in flyer images is now readable and searchable; the flyers are still viewable and downloadable.
 - **Vector logo, rebuilt as clean geometry.** The logo file on the live site is a 197×100 px screenshot, so every part of the logo was modelled as geometry and fitted to the largest copy on the site (the Space Research Team flyer). That covers the uniform-stroke lettering, the symmetric rocket, the elliptical orbit swooshes, and the exact stars, triangle and dots. It overlaps the original by about 95% (blue) and 93% (pink), with crisp corners at any size. See [`scripts/logo/`](scripts/logo/README.md). Logo, icon and hub-preview file names carry a content hash (for example `stem-space-logo.d58a057a.svg`), so browsers never show a stale cached copy after an update. `docs/assets/brand/` has color, white and navy versions plus a rocket app icon. `scripts/brand-rasters.cjs` renders the share card and home-screen icon from them.
-- **Accessible.** Meaningful alt text, keyboard-friendly menus and drawer, skip link, visible focus, reduced-motion support and AA contrast. axe-core reports 0 WCAG 2.1 AA violations across all 126 pages (42 per version) at desktop and phone widths, html-validate passes, and all 16,144 local links, images and anchors resolve.
-- **Fast and findable.** No frameworks, WebP images (2.7 MB of site photos, down from about 15 MB, plus about 1 MB of portraits), self-hosted fonts, lazy-loaded media. Pages include descriptions, Open Graph tags and schema.org data (organization, event, courses, FAQ, breadcrumbs). Each version ships `sitemap.xml`, `robots.txt` and a web manifest.
+- **Accessible.** Meaningful alt text, keyboard-friendly menus and drawer, skip link, visible focus, reduced-motion support and AA contrast. axe-core reports 0 WCAG 2.1 AA violations across all 126 pages (42 per version) and the launch build at desktop and phone widths. html-validate passes, and every local link, image and anchor resolves: 16,183 in the review build and 5,275 in the launch build.
+- **Fast and findable.** No frameworks, WebP images (2.7 MB of site photos, down from about 15 MB, plus about 1 MB of portraits), self-hosted fonts, lazy-loaded media. Pages include descriptions, Open Graph tags with a designed 1200×630 share card per page (`scripts/social-cards.cjs`), a favicon, and schema.org data (organization, event, courses, FAQ, breadcrumbs). Each version ships `sitemap.xml`, `robots.txt` and a web manifest.
 
 ## How it's built
 
@@ -85,12 +80,14 @@ src/data/                 image sizes and portrait credits (images.json, portrai
 src/lib/                  HTML helper, icons (+ vendored Phosphor), shared UI parts, page renderers, document shell
 src/themes/<name>/        theme.mjs (header, footer, homepage, overrides) + <name>.css
 src/shared/               core.css (shared structure), fonts.css, site.js (menus, finder, countdown…)
-docs/                     built output: one folder per version + shared assets
+docs/                     review build: one folder per version + the shared asset store (images, fonts, brand, share cards)
+site/                     launch build (Orbit at the root; generated by `npm run launch`, not committed)
 scripts/                  image optimizer, portrait fetcher, icon vendoring, logo geometry (logo/), coverage check, screenshot tools
 ```
 
 ```bash
 npm run build    # render all versions → run the coverage check → rebuild the hub
+npm run launch   # render the launch build into site/ → check it against the live site
 npm run check    # coverage check only (exits non-zero if anything is missing)
 ```
 
@@ -98,15 +95,15 @@ To change content, edit `src/content/*.mjs` and rebuild; all three versions upda
 
 ## Before launch
 
-1. **Pick a direction.** Delete the other two theme folders (or keep favorite pieces) and build with `THEMES=<name> PREVIEW=0 node src/build.mjs` so pages can be indexed.
-2. **Connect the forms.** The contact and newsletter forms used Weebly's form handler. Until you add an endpoint (for example Formspree, or a JotForm) in `data-endpoint` (see `newsletter()` and `contactForm()` in `src/lib/ui.mjs`), they open the visitor's email app addressed to information@thestemspace.org.
-3. **Set up online giving.** Paste a giving link (Zeffy, Givebutter, PayPal Giving Fund or a Stripe Payment Link) into `org.links.donateOnline` in `src/content/site.mjs`. Until then, the Donate page offers giving by email.
-4. **Review the content notes** in the hub. These include confirming the 501(c)(3)/EIN line, reviewing the privacy and accessibility drafts, adding a refund policy and testimonials, a dead Register button, conflicting Space Team locations and FLL Explore times, and summer dates that have passed.
-5. **Point the domain** at the published folder. Page names are unchanged, so no redirects are needed.
+See [LAUNCH.md](LAUNCH.md). In short:
+1. Move the two things that still live on Weebly: the Space Team payment page and the robotics PDF.
+2. Connect the forms (or keep the email fallback) and export the newsletter list.
+3. Settle the content notes in the hub.
+4. Publish `site/` and point the domain at it.
 
 ## Notes
 
 - Photos, flyers, logo and copy belong to STEM Space and were taken from thestemspace.org.
-- Fonts (Poppins, Inter, Space Grotesk, Michroma, Archivo, IBM Plex Mono) are SIL Open Font License; see `docs/assets/fonts/LICENSE.md`.
+- Fonts (Poppins, Inter, Space Grotesk, Archivo, IBM Plex Mono) are SIL Open Font License; see `docs/assets/fonts/LICENSE.md`.
 - Portraits are public domain (Wikimedia Commons); credits are in `src/data/portraits.json` and on each page. Icons are Phosphor (MIT), and the notice is in `src/lib/phosphor.mjs`.
-- Not carried over: the Weebly theme's stock wood-desk background image and the third-party Setmore button artwork (replaced by a branded button to the same booking link). The 19 MB robotics PDF is linked from its current location on thestemspace.org.
+- Not carried over: the Weebly theme's stock wood-desk background image and the third-party Setmore button artwork (replaced by a branded button to the same booking link). The 19 MB robotics PDF is linked from its current location on thestemspace.org; it needs a new home before launch (LAUNCH.md).

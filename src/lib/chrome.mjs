@@ -33,7 +33,7 @@ export function header(ctx, o = {}) {
   const groups = ctx.nav;
   return html`<header class="${cx('site-header', o.cls)}" data-header>
   <div class="container site-header__inner">
-    <a class="brand" href="index.html" aria-label="STEM Space — home">${logo(ctx, o.logo)}</a>
+    <a class="brand" href="index.html" aria-label="STEM Space — home">${o.logoHtml || logo(ctx, o.logo)}</a>
     <nav class="nav" aria-label="Main">
       <ul class="nav__list">
         ${groups.map((g, gi) => (g.items
@@ -89,7 +89,7 @@ export function footer(ctx, o = {}) {
   <div class="container">
     <div class="site-footer__grid">
       <div class="site-footer__brand">
-        <a class="brand" href="index.html" aria-label="STEM Space — home">${logo(ctx, o.logo)}</a>
+        ${o.brandLogo === false ? '' : html`<a class="brand" href="index.html" aria-label="STEM Space — home">${logo(ctx, o.logo)}</a>`}
         <p class="site-footer__about">${org.about}</p>
         ${ui.socials(ctx)}
       </div>

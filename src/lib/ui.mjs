@@ -264,7 +264,7 @@ export function socials(ctx, o = {}) {
 
 export function newsletter(ctx, o = {}) {
   const id = `nl-${o.id || 'footer'}`;
-  return html`<form class="${cx('newsletter', o.cls)}" data-form="newsletter" data-mailto="${ctx.org.email}" data-endpoint="" novalidate>
+  return html`<form class="${cx('newsletter', o.cls)}" data-form="newsletter" data-mailto="${ctx.org.email}" data-endpoint="${ctx.org.forms?.newsletter || ''}" novalidate>
     <p class="newsletter__title">${o.title || 'Subscribe Today!'}</p>
     ${o.text ? html`<p class="newsletter__text">${o.text}</p>` : ''}
     <div class="newsletter__row">
@@ -278,7 +278,7 @@ export function newsletter(ctx, o = {}) {
 }
 
 export function contactForm(ctx) {
-  return html`<form class="cform" data-form="contact" data-mailto="${ctx.org.email}" data-endpoint="" novalidate>
+  return html`<form class="cform" data-form="contact" data-mailto="${ctx.org.email}" data-endpoint="${ctx.org.forms?.contact || ''}" novalidate>
     <p class="form-note">* Indicates required field</p>
     <fieldset class="cform__name"><legend>Name *</legend>
       <div class="field"><input id="cf-first" name="first" type="text" autocomplete="given-name" required placeholder=" "><label for="cf-first">First</label></div>

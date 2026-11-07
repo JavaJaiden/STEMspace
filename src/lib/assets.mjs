@@ -24,3 +24,6 @@ export function fingerprint(rel) {
   seen.set(rel, out);
   return out;
 }
+
+// True when docs/<rel> exists (optional assets such as a page's share card)
+export const hasAsset = (rel) => fs.existsSync(path.join(DOCS, rel));

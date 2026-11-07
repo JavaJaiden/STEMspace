@@ -30,6 +30,10 @@ export const org = {
     roboticsPdf: 'https://www.thestemspace.org/uploads/1/1/9/6/119606850/robotics_presentation.pdf',
     msj: 'https://www.msjnet.edu/summer-enrichment-opportunities',
   },
+  // Where the contact and newsletter forms send submissions: any service that takes a
+  // form POST and answers 2xx (Formspree, Basin, Web3Forms…). Left empty, a form opens
+  // the visitor's email app with the message addressed to `email` — no service needed.
+  forms: { contact: '', newsletter: '' },
   // About copy from the 2026 Summer Enrichment flyer (back side).
   about: 'STEM Space is dedicated to providing high-quality, accessible technology education for kids in Anne Arundel County and nearby communities. Our camps are all about learning by doing, building confidence, and having fun with friends.',
   why: [

@@ -3,6 +3,7 @@
 // (scripts/live-inventory.json) appears in every redesigned version in /docs.
 //   node scripts/check-coverage.mjs            → console summary, exit 1 on gaps
 //   node scripts/check-coverage.mjs --report   → also writes docs/coverage.json + docs/COVERAGE.md
+//   node scripts/check-coverage.mjs --launch   → checks the launch build in /site instead
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,7 +11,9 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DOCS = path.join(ROOT, 'docs');
 const inv = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/live-inventory.json'), 'utf8'));
-const THEMES = ['orbit', 'launchpad', 'blueprint'];
+const LAUNCH = process.argv.includes('--launch');
+const THEMES = LAUNCH ? ['launch'] : ['orbit', 'launchpad', 'blueprint'];
+const dirFor = (theme) => (theme === 'launch' ? path.join(ROOT, 'site') : path.join(DOCS, theme));
 
 // Intentional, documented differences (live → redesign).
 const ALIASES = {
@@ -84,7 +87,7 @@ let gaps = 0;
 for (const theme of THEMES) {
   const r = { pages: 0, text: [0, 0], images: [0, 0], links: [0, 0], nav: [0, 0], footer: [0, 0], missing: [] };
   for (const [slug, live] of Object.entries(inv.pages)) {
-    const file = path.join(DOCS, theme, `${slug}.html`);
+    const file = path.join(dirFor(theme), `${slug}.html`);
     if (!fs.existsSync(file)) { r.missing.push({ page: slug, kind: 'page', item: `${slug}.html` }); continue; }
     r.pages += 1;
     const d = pageData(file);
@@ -127,7 +130,7 @@ for (const theme of THEMES) {
   r.missing.slice(0, 40).forEach((m) => console.log(`   - [${m.page}] ${m.kind}: ${String(m.item).slice(0, 110)}`));
 }
 
-if (process.argv.includes('--report')) {
+if (process.argv.includes('--report') && !LAUNCH) {
   fs.writeFileSync(path.join(DOCS, 'coverage.json'), JSON.stringify(report, null, 1));
   const rows = THEMES.map((t) => { const r = report.themes[t]; return `| ${t} | ${r.pages} | ${r.text.join(' / ')} | ${r.images.join(' / ')} | ${r.links.join(' / ')} | ${r.nav.join(' / ')} | ${r.footer.join(' / ')} | ${r.missing.length} |`; });
   const md = `# Content coverage report\n\nGenerated ${report.generated} by \`scripts/check-coverage.mjs\` against an inventory of the live site (\`scripts/live-inventory.json\`, built from a crawl of every page in the sitemap).\n\nEach live page is matched to the redesigned page with the same file name, and every text fragment, image and link from its main content must appear there. The navigation labels and footer (contact details, social links, newsletter) are checked on every page.\n\n| Version | Pages | Text fragments | Images | Links | Nav labels | Footer items | Gaps |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n${rows.join('\n')}\n\n## Intentional differences\n\n- Math Tutoring “Key Details” had line-break glitches on the live page (“All Levels SAT/ACT”, “Math Prep One-on-One Sessions…”); the same words are kept, on the correct lines.\n- 2025 Summer Camps (hidden page): the two “Register Here” buttons pointed at deleted store pages; they now read “Registration closed”.\n- Not carried over: Weebly’s stock wood-desk theme background and the third-party Setmore “Book now” button artwork (replaced with a branded “Book a Session” button to the same Setmore link).\n`;

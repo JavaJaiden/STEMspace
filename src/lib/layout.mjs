@@ -1,6 +1,6 @@
 // Document shell: <head> (SEO, Open Graph, JSON-LD), skip link, header/footer.
 import { html, raw, esc } from './html.mjs';
-import { fingerprint } from './assets.mjs';
+import { fingerprint, hasAsset } from './assets.mjs';
 import { iconSprite } from './icons.mjs';
 
 const SECTION_TRAIL = {
@@ -75,7 +75,9 @@ export function shell(ctx, main) {
   // header/footer render after <main>, so collect the page's icon sprite last
   const head = theme.header(ctx), foot = theme.footer(ctx), after = theme.afterFooter ? theme.afterFooter(ctx) : '';
   const sprite = iconSprite();
-  const og = page.ogImage ? `${org.url}/assets/img/${page.ogImage}.webp` : `${org.url}/assets/brand/og-card.png`;
+  // A designed 1200×630 card when there is one (scripts/social-cards.cjs), else the page photo
+  const card = hasAsset(`assets/social/${page.slug}.jpg`);
+  const og = card ? `${org.url}/assets/social/${page.slug}.jpg` : page.ogImage ? `${org.url}/assets/img/${page.ogImage}.webp` : `${org.url}/assets/brand/og-card.png`;
   const title = page.seoTitle || `${page.title} — ${org.name}`;
   return `<!DOCTYPE html>
 <html lang="en" class="no-js">
@@ -92,13 +94,14 @@ ${ctx.preview || page.noindex ? '<meta name="robots" content="noindex, nofollow"
 <meta property="og:description" content="${esc(page.description)}">
 <meta property="og:url" content="${canonical(ctx, page)}">
 <meta property="og:image" content="${og}">
+${card ? `<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="${esc(page.title)} — ${org.name}">\n` : ''}
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="${ctx.root}${fingerprint('assets/brand/stem-space-mark.svg')}" type="image/svg+xml">
+${hasAsset('assets/brand/favicon.ico') ? `<link rel="icon" href="${ctx.root}${fingerprint('assets/brand/favicon.ico')}" sizes="32x32">\n` : ''}<link rel="icon" href="${ctx.root}${fingerprint('assets/brand/stem-space-mark.svg')}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${ctx.root}${fingerprint('assets/brand/apple-touch-icon.png')}">
 <link rel="manifest" href="site.webmanifest">
 ${(theme.preload || []).map((f) => `<link rel="preload" href="${ctx.root}assets/fonts/${f}" as="font" type="font/woff2" crossorigin>`).join('\n')}
-<link rel="stylesheet" href="styles.css">
-<script>document.documentElement.classList.replace('no-js','js')</script>
+<link rel="stylesheet" href="${ctx.css || 'styles.css'}">
+<script>document.documentElement.classList.replace('no-js','js');try{if(!sessionStorage.getItem('ss-intro')){document.documentElement.classList.add('logo-intro');sessionStorage.setItem('ss-intro','1')}}catch(e){}</script>
 <script>addEventListener('pagereveal',e=>{const v=e.viewTransition;if(v){v.ready.catch(()=>{});v.finished.catch(()=>{});}})</script>
 <script type="application/ld+json">${jsonLd(ctx, page)}</script>
 </head>
@@ -112,7 +115,7 @@ ${main}
 </main>
 ${foot}
 ${after}
-<script src="${ctx.root}assets/js/site.js" defer></script>
+<script src="${ctx.js || `${ctx.root}assets/js/site.js`}" defer></script>
 </body>
 </html>
 `;
