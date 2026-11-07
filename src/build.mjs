@@ -121,8 +121,9 @@ if (LAUNCH) {
   }
   if (fs.existsSync(path.join(DOCS, 'assets/brand/favicon.ico'))) fs.copyFileSync(path.join(DOCS, 'assets/brand/favicon.ico'), path.join(OUT, 'favicon.ico'));
 
-  // Host files: GitHub Pages reads CNAME; Netlify and Cloudflare Pages read _headers
+  // Host files: GitHub Pages reads CNAME; Netlify and Cloudflare Pages read _headers and _redirects
   fs.writeFileSync(path.join(OUT, 'CNAME'), `${new URL(site.org.url).host}\n`);
+  fs.writeFileSync(path.join(OUT, '_redirects'), `# Old Weebly addresses → their new homes (Netlify / Cloudflare Pages)\n${site.redirects.map(([from, to]) => `${from}  ${to}  301`).join('\n')}\n`);
   fs.writeFileSync(path.join(OUT, '_headers'), [
     '# Response headers for Netlify / Cloudflare Pages (GitHub Pages ignores this file)',
     '/*', '  X-Content-Type-Options: nosniff', '  Referrer-Policy: strict-origin-when-cross-origin', '  X-Frame-Options: SAMEORIGIN',
@@ -137,8 +138,8 @@ if (LAUNCH) {
   console.log(`Built the launch site: ${count} Orbit pages, ${files.length} files (${(kb / 1024).toFixed(1)} MB) → ${path.relative(ROOT, OUT)}/`);
   const gaps = offsiteGaps(OUT, site.org.url);
   if (gaps.size) {
-    console.log(`\n⚠  ${gaps.size} link${gaps.size === 1 ? '' : 's'} still point at files that only exist on the current Weebly site.`);
-    console.log('   They stop working when thestemspace.org moves to the new host — see LAUNCH.md:');
+    console.log(gaps.size === 1 ? '\n⚠  1 link still points at a page that only exists on the current Weebly site.' : `\n⚠  ${gaps.size} links still point at pages that only exist on the current Weebly site.`);
+    console.log(`   ${gaps.size === 1 ? 'It stops' : 'They stop'} working when thestemspace.org moves to the new host — see LAUNCH.md:`);
     for (const [p, from] of gaps) console.log(`   ${p}  (on ${[...from].map((f) => f.replace(/\.html$/, '')).join(', ')})`);
   }
 } else {

@@ -96,7 +96,7 @@ To change content, edit `src/content/*.mjs` and rebuild; all three versions upda
 ## Before launch
 
 See [LAUNCH.md](LAUNCH.md). In short:
-1. Move the two things that still live on Weebly: the Space Team payment page and the robotics PDF.
+1. Move the Space Team payment page off Weebly. The robotics PDF has already moved, and its old address redirects.
 2. Connect the forms (or keep the email fallback) and export the newsletter list.
 3. Settle the content notes in the hub.
 4. Publish `site/` and point the domain at it.
@@ -106,4 +106,4 @@ See [LAUNCH.md](LAUNCH.md). In short:
 - Photos, flyers, logo and copy belong to STEM Space and were taken from thestemspace.org.
 - Fonts (Poppins, Inter, Space Grotesk, Archivo, IBM Plex Mono) are SIL Open Font License; see `docs/assets/fonts/LICENSE.md`.
 - Portraits are public domain (Wikimedia Commons); credits are in `src/data/portraits.json` and on each page. Icons are Phosphor (MIT), and the notice is in `src/lib/phosphor.mjs`.
-- Not carried over: the Weebly theme's stock wood-desk background image and the third-party Setmore button artwork (replaced by a branded button to the same booking link). The 19 MB robotics PDF is linked from its current location on thestemspace.org; it needs a new home before launch (LAUNCH.md).
+- Not carried over: the Weebly theme's stock wood-desk background image and the third-party Setmore button artwork (replaced by a branded button to the same booking link). The 19 MB "Design Before You Build" robotics PDF now ships with the site (`docs/assets/files/design-before-you-build.pdf`); the launch build redirects its old Weebly address.

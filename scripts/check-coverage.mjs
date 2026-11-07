@@ -24,6 +24,9 @@ const ALIASES = {
   'summer-camps': { 'Register Here': ['Registration closed'] }, // 2025 camps are over; store pages no longer exist
 };
 const LINK_EXCEPTIONS = {
+  'fll-team-support': {
+    '/uploads/1/1/9/6/119606850/robotics_presentation.pdf': 'Re-hosted with the site as assets/files/design-before-you-build.pdf (Weebly uploads go away at launch; _redirects maps the old address).',
+  },
   'summer-camps': {
     '/store/p4/RoboticsCampSession2.html': 'Deleted 2025 store page (not in sitemap); shown as “Registration closed”.',
     '/store/p5/RoboticsCampSession3.html': 'Deleted 2025 store page (not in sitemap); shown as “Registration closed”.',

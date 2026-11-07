@@ -491,7 +491,7 @@ export const pages = [
       { label: 'FIRST LEGO League YouTube Channel', href: 'https://www.youtube.com/@FIRSTLEGOLeagueofficial', kind: 'video', featured: true },
       { label: 'Intro to Spike Prime Video', href: 'https://www.youtube.com/watch?v=ko_2Cl6w6aY', kind: 'video' },
       { label: 'IET YouTube Channel-The UK’s Program Delivery Partner', href: 'https://www.youtube.com/watch?v=mnOBCN4pM5I&list=PLtlC0J_-ClBt17OXEdJrYu0fQAsToxGUy', kind: 'video' },
-      { label: 'Design Before You Build: How to Design a Robot', href: org.links.roboticsPdf, kind: 'pdf' },
+      { label: 'Design Before You Build: How to Design a Robot', href: org.links.roboticsPdf, kind: 'pdf', size: '19 MB' },
       { label: 'Spike Prime 101 Coaches Kickoff 2025', href: 'https://docs.google.com/presentation/d/1gJlsrxXETMfnDpCgf1G8iP1ZBZoOA-30ctY3s6jLCkI/edit?slide=id.g3842a767ce6_0_302#slide=id.g3842a767ce6_0_302', kind: 'slides' },
       { label: 'Spike Prime 102 Coaches Kickoff 2025', href: 'https://docs.google.com/presentation/d/14qKzAZc4pZm6iMShfymuCM9X5HyRR6Hu9i1qYuiKEgU/edit?usp=sharing', kind: 'slides' },
       { label: 'Spike Prime 102 Workshop', href: 'https://docs.google.com/presentation/d/1OUaiVeQF7MoaQjWyPbAT-eGToT_wP7pCdq0NAacPlBs/edit?slide=id.g3031978b92c_0_296#slide=id.g3031978b92c_0_296', kind: 'slides' },

@@ -9,6 +9,7 @@ const extAttrs = (href) => (/^https?:/.test(href) ? { target: '_blank', rel: 'no
 export function link(ctx, href) {
   if (!href) return '#';
   if (isExternal(href) || href.startsWith('#')) return href;
+  if (href.startsWith('assets/')) return ctx.root + href; // files live at the site root
   return href; // pages live side-by-side within each version folder
 }
 
@@ -216,8 +217,8 @@ export function faq(ctx, items) {
 const RES_ICON = { video: 'video', pdf: 'pdf', slides: 'slides', course: 'book', link: 'link' };
 const RES_LABEL = { video: 'Video', pdf: 'PDF guide', slides: 'Slide deck', course: 'Free course', link: 'Website' };
 export function resources(ctx, list) {
-  return html`<ul class="resources">${list.map((r) => html`<li class="resource resource--${r.kind}" data-reveal><a href="${r.href}" target="_blank" rel="noopener">
-    <span class="resource__kind">${icon(RES_ICON[r.kind] || 'link', { size: 16 })}${RES_LABEL[r.kind] || 'Link'}</span>
+  return html`<ul class="resources">${list.map((r) => html`<li class="resource resource--${r.kind}" data-reveal><a href="${link(ctx, r.href)}" target="_blank" rel="noopener">
+    <span class="resource__kind">${icon(RES_ICON[r.kind] || 'link', { size: 16 })}${RES_LABEL[r.kind] || 'Link'}${r.size ? ` · ${r.size}` : ''}</span>
     <span class="resource__label">${r.label}</span>
     ${icon('arrow-up-right', { cls: 'icon resource__go' })}<span class="sr-only"> (opens in a new tab)</span>
   </a></li>`)}</ul>`;

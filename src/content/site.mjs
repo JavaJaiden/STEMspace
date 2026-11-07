@@ -27,7 +27,8 @@ export const org = {
     // Online giving page (Zeffy, Givebutter, PayPal Giving Fund, a Stripe Payment Link…).
     // Empty until STEM Space sets one up: the Donate page then offers giving by email.
     donateOnline: '',
-    roboticsPdf: 'https://www.thestemspace.org/uploads/1/1/9/6/119606850/robotics_presentation.pdf',
+    // "Design Before You Build" (FLL Berman Scrimmage Day), moved off Weebly with the site
+    roboticsPdf: 'assets/files/design-before-you-build.pdf',
     msj: 'https://www.msjnet.edu/summer-enrichment-opportunities',
   },
   // Where the contact and newsletter forms send submissions: any service that takes a
@@ -274,4 +275,10 @@ export const facts = [
   { value: '1:4', label: 'Staff-to-student ratio', src: '2026 Summer Enrichment flyer' },
   { value: 'Fall 2026', label: 'High-altitude balloon mission', src: 'Space Team' },
   { value: '3rd', label: 'Annual Rockville Robotics Scrimmage', src: 'STEM Events' },
+];
+
+// Old addresses that moved when the site left Weebly. The launch build writes them to
+// _redirects, which Netlify and Cloudflare Pages follow (GitHub Pages can't redirect).
+export const redirects = [
+  ['/uploads/1/1/9/6/119606850/robotics_presentation.pdf', '/assets/files/design-before-you-build.pdf'],
 ];
