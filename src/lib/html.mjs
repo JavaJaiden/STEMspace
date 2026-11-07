@@ -10,7 +10,7 @@ export const isRaw = (v) => v instanceof Raw;
 
 const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 // Typographic apostrophes in running text (can't → can’t); never occurs in this site's URLs.
-const smart = (s) => s.replace(/([A-Za-z])'([A-Za-z])/g, '$1\u2019$2');
+const smart = (s) => s.replace(/([A-Za-z])'([A-Za-z])/g, '$1\u2019$2').replace(/ — /g, '\u00a0— ');
 export const esc = (s) => smart(String(s ?? '')).replace(/[&<>"']/g, (c) => ESC[c]);
 
 function render(v) {
@@ -37,7 +37,7 @@ export const cx = (...c) => c.flat().filter(Boolean).join(' ');
 
 // Light inline formatting for content strings: **bold** and trademark-safe text.
 export function fmt(s) {
-  return raw(esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'));
+  return raw(esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>'));
 }
 
 export const slugify = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');

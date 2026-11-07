@@ -353,4 +353,23 @@
 
   /* ── Mobile drawer items cascade in ────────────────────────────────────── */
   $$('.drawer__list > li, .drawer__actions > *').forEach((li, i) => li.style.setProperty('--i', i));
+
+  /* ── Venue map: a pannable map opens on its busiest area; hovering or
+        focusing a venue in the list lights up its pin ─────────────────────── */
+  $$('[data-map-focus]').forEach((frame) => {
+    const fit = () => { if (frame.scrollWidth > frame.clientWidth) frame.scrollLeft = frame.scrollWidth * Number(frame.dataset.mapFocus) - frame.clientWidth / 2; };
+    fit();
+    window.addEventListener('load', fit, { once: true });
+  });
+  const pins = new Map($$('[data-site]').filter((el) => el.closest('svg')).map((g) => [g.dataset.site, g]));
+  if (pins.size) {
+    $$('[data-site]').filter((el) => !el.closest('svg')).forEach((item) => {
+      const pin = pins.get(item.dataset.site);
+      if (!pin) return;
+      const on = () => pin.classList.add('is-hot');
+      const off = () => pin.classList.remove('is-hot');
+      item.addEventListener('mouseenter', on); item.addEventListener('mouseleave', off);
+      item.addEventListener('focusin', on); item.addEventListener('focusout', off);
+    });
+  }
 })();

@@ -85,6 +85,10 @@ IMAGES = {
     "flyer-fll-info-night": ("after_orig.png", "flyer"),
 }
 
+# Pixels to trim from an original (left, top, right, bottom) — e.g. a dark strip
+# baked into the edge of a screenshot.
+TRIM = {"fll-award-crowd": (0, 0, 7, 0)}
+
 SETTINGS = {
     "photo": {"q": 82, "max": 1600},
     "person": {"q": 86, "max": 800},
@@ -123,6 +127,9 @@ def main():
         im = im.convert("RGBA") if im.mode in ("P", "LA", "RGBA") else im.convert("RGB")
         if im.mode == "RGBA" and im.getchannel("A").getextrema() == (255, 255):
             im = im.convert("RGB")
+        if img_id in TRIM:
+            l, t, r, b = TRIM[img_id]
+            im = im.crop((l, t, im.width - r, im.height - b))
         s = SETTINGS[kind]
         if im.width > s["max"]:
             h = round(im.height * s["max"] / im.width)

@@ -47,13 +47,14 @@ const hero = (ctx, o) => (ctx.T.pageHero || pageHero)(ctx, o);
 const sec = (ctx, o) => (ctx.T.section || section)(ctx, o);
 const quoteSec = (ctx, key) => (key ? sec(ctx, { cls: 'section--quote', content: ctx.ui.quote(ctx, key) }) : '');
 
-function detailCard(ctx, { title, price, priceUnit, rows, register, registerLabel = 'Register Now!', note, external, extra }) {
+function detailCard(ctx, { title, price, priceUnit, fine, rows, register, registerLabel = 'Register Now!', lead, note, external, extra }) {
   const { ui } = ctx;
-  return html`<div class="detail-card" role="group" aria-label="${title || 'Program details'}" data-reveal>
+  return html`<div class="detail-card" role="group" aria-label="${(title || 'Program details').replace(/:$/, '')}" data-reveal>
     ${title ? html`<p class="detail-card__title">${title}</p>` : ''}
-    ${price ? html`<p class="detail-card__price"><strong>${price}</strong><span>${priceUnit}</span></p>` : ''}
+    ${price ? html`<div class="detail-card__pricing"><p class="detail-card__price"><strong>${price}</strong><span>${priceUnit}</span></p>${fine ? html`<p class="detail-card__fine">${fine}</p>` : ''}</div>` : ''}
     ${rows ? ui.specList(ctx, rows) : ''}
     ${extra || ''}
+    ${lead ? html`<p class="detail-card__lead">${lead}</p>` : ''}
     ${register ? ui.btn(ctx, { label: registerLabel, href: register, size: 'lg', cls: 'btn--block', external }) : ''}
     ${note ? html`<p class="detail-card__note">${note}</p>` : ''}
   </div>`;
@@ -148,7 +149,7 @@ export const renderers = {
             ${p.flyerExtras ? ui.checkList(ctx, p.flyerExtras, { cls: 'checks--extras' }) : ''}
             ${p.requirements ? html`<div class="callout" data-reveal><h2 class="h4">${icon('monitor', { size: 20 })} ${p.requirementsTitle}</h2>${ui.checkList(ctx, p.requirements)}<p class="callout__note">${p.requirementsNote}</p></div>` : ''}
           </div>
-          ${detailCard(ctx, { title: 'Key Details:', price: p.price, priceUnit: p.priceUnit, rows: p.keyDetails, register: p.register, note: html`Questions? <a href="mailto:${ctx.org.email}">${ctx.org.email}</a>` })}
+          ${detailCard(ctx, { title: 'Key Details:', price: p.price, priceUnit: 'per student', fine: 'Full Season Tuition', rows: p.keyDetails.filter(([k]) => k !== 'Full Season Tuition'), register: p.register, note: html`Questions? <a href="mailto:${ctx.org.email}">${ctx.org.email}</a>` })}
         </div>
         <div class="flyer-row">${ui.flyer(ctx, p.flyer, { caption: 'Class flyer' })}</div>`,
       })}
@@ -166,13 +167,13 @@ export const renderers = {
           <div class="prose">
             <p class="lede">${p.body}</p>
             ${p.flyerBlurb ? html`<p>${p.flyerBlurb}</p>` : ''}
-            ${p.imgLarge ? ui.figure(ctx, p.img, { cls: 'fig--inline', caption: ctx.alt[p.img] }) : ''}
+            ${p.imgLarge ? ui.figure(ctx, p.img, { cls: 'fig--inline', caption: ctx.alt[p.img], natural: true }) : ''}
             ${p.benefits ? html`<h2 class="h4">${p.benefitsTitle}</h2>${ui.checkList(ctx, p.benefits)}` : ''}
           </div>
-          ${detailCard(ctx, { price: p.price, priceUnit: p.priceUnit, rows: [['Tuition', p.tuition.replace('Full Season Tuition: ', '')], ['Who', p.audience], ['Meetings', p.schedule], ['Where', 'Jenkins Memorial Church, 133 Riviera Dr, Pasadena, MD 21122'], ...(p.facts || [])], register: p.register, registerLabel: 'Register Here', extra: html`<p class="detail-card__tuition">${p.tuition}</p>` })}
+          ${detailCard(ctx, { title: 'Team details', price: p.price, priceUnit: 'per student', fine: 'Full Season Tuition', rows: [['Who', p.audience], ['Meetings', p.schedule], ['Where', 'Jenkins Memorial Church\n133 Riviera Dr, Pasadena, MD 21122'], ...(p.facts || [])], register: p.register, registerLabel: 'Register Here', note: html`Questions? <a href="mailto:${ctx.org.email}">${ctx.org.email}</a>` })}
         </div>`,
       })}
-      ${p.highlight ? sec(ctx, { tone: 'tint', eyebrow: '2025–2026 Season · UNEARTHED', title: 'Robot Performance Award', content: ui.figure(ctx, p.highlight.img, { cls: 'fig--wide', caption: p.highlight.caption, lightbox: 'fll' }) }) : ''}
+      ${p.highlight ? sec(ctx, { tone: 'tint', eyebrow: '2025–2026 Season · UNEARTHED', title: 'Robot Performance Award', content: ui.figure(ctx, p.highlight.img, { cls: 'fig--wide', caption: p.highlight.caption, lightbox: 'fll', natural: true }) }) : ''}
       ${sec(ctx, { cls: 'section--flyer', content: html`<div class="flyer-row">${ui.flyer(ctx, p.flyer, { caption: 'Team flyer' })}</div>` })}
       ${quoteSec(ctx, p.quote)}`;
   },
@@ -193,7 +194,8 @@ export const renderers = {
             <h2 class="month__title" data-reveal>${m.month}</h2>
             ${m.weeks.map((w) => html`<div class="week" data-week data-reveal>
               <header class="week__head">
-                <p class="week__dates">${icon('calendar', { size: 18 })}<strong>${w.venue} ${w.dates}</strong></p>
+                <p class="week__venue"><strong>${w.venue}</strong></p>
+                <p class="week__dates">${icon('calendar', { size: 18 })}<span>${w.dates}</span></p>
                 <p class="week__addr">${icon('pin', { size: 18 })}<span>${w.address}</span></p>
               </header>
               <ul class="camps" data-finder-list>${w.camps.map((c) => html`<li class="camp" data-type="summer" data-stages="${stagesFor(c.grades)}">
@@ -217,8 +219,10 @@ export const renderers = {
 
   camp(ctx, p) {
     const { ui } = ctx;
+    // the hero gets the catalog's one-line summary, so the overview isn't said twice
+    const blurb = ctx.programs.find((x) => x.href === `${p.slug}.html`)?.blurb;
     return html`
-      ${hero(ctx, { eyebrow: 'Summer Programs', title: p.title, sub: p.grades, lead: p.overview.split(/(?<=[!.])\s/)[0], img: p.img, cls: 'phero--camp',
+      ${hero(ctx, { eyebrow: 'Summer Programs', title: p.title, sub: p.grades, lead: blurb || p.overview.split(/(?<=[!.])\s/)[0], img: p.img, cls: 'phero--camp',
         pills: html`${ui.pill(p.details.find((d) => d[0] === 'Price')[1])}${ui.pill(p.details.find((d) => d[0] === 'Time')[1], 'blue')}`,
         actions: html`${ui.btn(ctx, { label: 'Register Now!', href: p.register, size: 'lg' })}${ui.btn(ctx, { label: 'All summer programs', href: 'summer-programs.html', variant: 'ghost', ico: 'arrow-right' })}` })}
       ${sec(ctx, {
@@ -252,7 +256,7 @@ export const renderers = {
             ${p.overview.slice(1).map((t, i) => html`<p class="${i === 0 ? 'lede' : ''}">${t}</p>`)}
             ${ui.gallery(ctx, p.gallery, { cls: 'gallery--trio', group: 'space' })}
           </div>
-          ${detailCard(ctx, { rows: p.details, register: p.register, registerLabel: p.registerLabel, external: true, extra: html`<p class="detail-card__title">${p.detailsTitle}</p>`, note: p.cta })}
+          ${detailCard(ctx, { title: p.detailsTitle, rows: p.details, register: p.register, registerLabel: p.registerLabel, external: true, lead: p.cta, note: html`Questions? <a href="mailto:${ctx.org.email}">${ctx.org.email}</a>` })}
         </div>`,
       })}
       ${sec(ctx, { tone: 'tint', cls: 'section--flyer', content: html`<div class="flyer-row">${ui.flyer(ctx, p.flyer, { caption: 'Space Research Team flyer · Students Grades 9-12' })}</div>` })}`;
@@ -271,10 +275,10 @@ export const renderers = {
             <p class="lede">${s.tagline}</p>
             ${ui.eventMeta(ctx, s)}
             ${ui.countdown(ctx, s.start)}
-            <div class="btn-row">${ui.btn(ctx, { label: 'Read More', href: s.slug })}${ui.btn(ctx, { label: 'Register your team', href: s.register, variant: 'ghost' })}${ui.btn(ctx, { label: 'Add to calendar', href: `${ctx.root}assets/files/rockville-robotics-scrimmage-2026.ics`, variant: 'text', ico: 'calendar' })}</div>
+            <div class="btn-row">${ui.btn(ctx, { label: 'Register your team', href: s.register })}${ui.btn(ctx, { label: 'Read More', href: s.slug, variant: 'ghost' })}${ui.btn(ctx, { label: 'Add to calendar', href: `${ctx.root}assets/files/rockville-robotics-scrimmage-2026.ics`, variant: 'text', ico: 'calendar' })}</div>
           </div>
         </article>
-        <div class="empty-state" data-reveal><p>${p.empty}</p>${ui.newsletter(ctx, { id: 'events', title: 'Get event updates', text: 'Join our email list.' })}</div>`,
+        <div class="empty-state" data-reveal><p>${p.empty}</p>${ui.btn(ctx, { label: 'Join the email list', href: '#nl-footer', variant: 'ghost', ico: 'mail' })}</div>`,
       })}
       ${sec(ctx, { tone: 'tint', eyebrow: 'Archive', title: 'Past programs & events', content: html`<ul class="past">${p.past.map((e) => html`<li class="past__item" data-reveal><a href="${e.href}">
         <span class="past__media">${ui.img(ctx, e.img, { alt: '' })}</span>
@@ -290,7 +294,8 @@ export const renderers = {
         aside: html`<div class="phero__aside">${ui.flyer(ctx, p.flyer, { group: 'event' })}</div>`,
         actions: html`${ui.btn(ctx, { label: 'Register Here', href: p.register, size: 'lg' })}${ui.btn(ctx, { label: 'Add to calendar', href: `${ctx.root}assets/files/rockville-robotics-scrimmage-2026.ics`, variant: 'ghost', ico: 'calendar' })}` })}
       ${sec(ctx, {
-        cls: 'section--eventbar', content: html`<div class="eventbar" data-reveal>${ui.eventMeta(ctx, s, { cls: 'event-meta--bar' })}${ui.countdown(ctx, s.start)}</div>`,
+        cls: 'section--eventbar', content: html`<div class="eventbar" data-reveal>${ui.eventMeta(ctx, s, { cls: 'event-meta--bar' })}${ui.countdown(ctx, s.start)}</div>
+          <p class="backlink backlink--event"><a class="textlink" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.address)}" target="_blank" rel="noopener">Map: ${s.address}${icon('arrow-up-right', { size: 16 })}</a><a class="textlink" href="stem-events.html">${icon('arrow-left', { size: 18 })} All STEM Events</a></p>`,
       })}
       ${sec(ctx, {
         eyebrow: 'Open to all Maryland FLL teams', title: 'What your team gets',
@@ -299,11 +304,11 @@ export const renderers = {
       ${sec(ctx, {
         tone: 'brand', cls: 'section--price', content: html`<div class="pricebox" data-reveal>
           <div><p class="pricebox__price"><strong>${s.price}</strong> ${s.priceUnit}</p>${ui.pill(s.scarcity)}</div>
-          <div class="pricebox__reserve"><p>${s.reserve}</p><a class="pricebox__email" href="mailto:${ctx.org.email}">${ctx.org.email}</a></div>
+          <div class="pricebox__reserve"><p>${s.reserve}</p>${ui.btn(ctx, { label: ctx.org.email, href: `mailto:${ctx.org.email}`, variant: 'ghost', ico: 'mail', cls: 'pricebox__email' })}</div>
           <div class="btn-row">${ui.btn(ctx, { label: 'Register Here', href: p.register, size: 'lg' })}</div>
         </div>`,
       })}
-      ${sec(ctx, { content: html`<p class="backlink"><a class="textlink" href="stem-events.html">${icon('arrow-left', { size: 18 })} All STEM Events</a> · <a class="textlink" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.address)}" target="_blank" rel="noopener">Map: ${s.address}${icon('arrow-up-right', { size: 16 })}</a></p>` })}`;
+    `;
   },
 
   fllsupport(ctx, p) {
@@ -410,7 +415,20 @@ export const renderers = {
     return html`
       ${hero(ctx, { eyebrow: 'For schools & organizations', title: p.title, lead: p.lead, img: p.img, cls: 'phero--contract',
         actions: html`${ui.btn(ctx, { label: 'Email us', href: `mailto:${ctx.org.email}?subject=Contracted%20STEM%20Education%20Programs`, size: 'lg', ico: 'mail' })}${ui.btn(ctx, { label: 'Contact form', href: 'contact.html', variant: 'ghost' })}` })}
-      ${sec(ctx, { content: ui.figure(ctx, p.img, { cls: 'fig--wide', caption: ctx.alt[p.img] }) })}`;
+      ${sec(ctx, { tone: 'tint', eyebrow: 'What we bring', title: 'Small groups, real projects', content: ui.whyList(ctx, ctx.org.why) })}
+      ${sec(ctx, {
+        eyebrow: 'Programs we run today', title: 'Pick a focus for your group', // new copy
+        intro: 'Any of these can be the starting point for a program at your school or organization.',
+        content: html`<ul class="reg-grid reg-grid--focus">${[
+          ['robotics-camp.html', 'lunar-arena', 'Robotics', 'LEGO-style robots, sensors and code, from first builds to FIRST LEGO League missions.'],
+          ['engineering-camp.html', 'robot-wide', 'Engineering', 'Design, build, test: catapults, bridges, rockets and team design challenges.'],
+          ['3d-printing-camp.html', 'printed-robot', '3D design & printing', 'From a sketch to a printed part, with professional CAD along the way.'],
+          ['game-development-class.html', 'game-dev-art', 'Game development', 'Learn to code, then learn to build with Godot 4.'],
+          ['space-team.html', 'mission-payload-red', 'Space research', 'Payload design, electronics and real high-altitude balloon flights.'],
+          ['math-tutoring.html', null, 'Math', 'One-on-one tutoring and SAT/ACT math prep.'],
+        ].map(([href, img, t, d]) => html`<li class="reg" data-reveal><a href="${href}"><span class="reg__media">${img ? ui.img(ctx, img, { alt: '' }) : ui.graphic('math')}</span><strong class="reg__title">${t}</strong><span class="reg__text">${d}</span><span class="reg__go">See the program${icon('arrow-right', { size: 18 })}</span></a></li>`)}</ul>`,
+      })}
+      ${ctaBand(ctx, { title: 'Let’s plan a program together', text: `Email ${ctx.org.email} or call ${ctx.org.phone}.`, actions: html`${ui.btn(ctx, { label: 'Email us', href: `mailto:${ctx.org.email}?subject=Contracted%20STEM%20Education%20Programs`, ico: 'mail' })}${ui.btn(ctx, { label: 'Contact form', href: 'contact.html', variant: 'ghost' })}` })}`;
   },
 
   contact(ctx, p) {

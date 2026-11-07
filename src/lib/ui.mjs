@@ -82,7 +82,7 @@ export function whyList(ctx, items, o = {}) {
 
 // Partners and venues named on the live site, set in type (no borrowed logos).
 export function partners(ctx, o = {}) {
-  return html`<ul class="${cx('partners', o.cls)}">${ctx.partners.map((p) => html`<li class="partner" data-reveal><a href="${p.href}"><strong class="partner__name">${p.name}</strong><span class="partner__role">${p.role}</span></a></li>`)}</ul>`;
+  return html`<ul class="${cx('partners', o.cls)}">${ctx.partners.map((p) => html`<li class="partner"${attrs({ 'data-site': p.site })} data-reveal><a href="${p.href}"><strong class="partner__name">${p.name}</strong><span class="partner__role">${p.role}</span></a></li>`)}</ul>`;
 }
 
 export function flyer(ctx, id, o = {}) {
@@ -100,7 +100,8 @@ export function flyer(ctx, id, o = {}) {
 }
 
 export function figure(ctx, id, o = {}) {
-  return html`<figure class="${cx('fig', o.cls)}" data-reveal>
+  // natural: never show the photo larger than its real pixel width
+  return html`<figure class="${cx('fig', o.natural && 'fig--natural', o.cls)}"${attrs({ style: o.natural ? `--w:${ctx.images[id].w}px` : undefined })} data-reveal>
     ${o.lightbox ? html`<a href="${imgUrl(ctx, id)}" data-lightbox="${o.lightbox}" data-caption="${o.caption || ctx.alt[id]}">${img(ctx, id, o)}</a>` : img(ctx, id, o)}
     ${o.caption ? html`<figcaption>${o.label ? html`<span class="fig__label">${o.label}</span>` : ''}${o.caption}</figcaption>` : ''}
   </figure>`;
@@ -132,7 +133,7 @@ export function programCard(ctx, p, o = {}) {
   const ext = p.external;
   return html`<li class="${cx('pcard', o.cls)}" data-type="${p.type}" data-stages="${p.stages.join(' ')}" data-reveal>
     <a class="pcard__link" href="${link(ctx, p.href)}"${attrs(ext ? { target: '_blank', rel: 'noopener' } : {})}>
-      <div class="pcard__media">${p.graphic ? graphic(p.graphic) : img(ctx, p.img, { pos: p.imgPos, alt: '' })}<span class="pcard__tag">${ctx.typeLabel[p.type]}</span></div>
+      <div class="pcard__media">${p.graphic ? (ctx.ui?.graphic || graphic)(p.graphic) : img(ctx, p.img, { pos: p.imgPos, alt: '' })}<span class="pcard__tag">${ctx.typeLabel[p.type]}</span></div>
       <div class="pcard__body">
         <p class="pcard__audience">${p.audience}</p>
         <h3 class="pcard__title">${p.name}</h3>
@@ -152,7 +153,7 @@ export function programCard(ctx, p, o = {}) {
 
 // Typographic stand-in artwork for programs without photography (e.g. tutoring).
 export function graphic(kind) {
-  const sets = { math: ['+', '−', '×', '÷', '=', '√', 'π', '%'] };
+  const sets = { math: ['+', '−', '×', '÷', '=', '√', 'π', '%'], cad: ['⌀', '∠', '△', '□', '⊥', '∥', '°', '±'] };
   return html`<span class="${cx('graphic', `graphic--${kind}`)}" aria-hidden="true">${(sets[kind] || []).map((c, i) => html`<span class="graphic__g graphic__g--${i}">${c}</span>`)}</span>`;
 }
 
