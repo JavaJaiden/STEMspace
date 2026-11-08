@@ -293,7 +293,7 @@ export const renderers = {
     return html`
       ${hero(ctx, { eyebrow: `${s.edition} · ${s.presentedBy}`, title: p.title, sub: s.tagline, lead: s.audience, cls: 'phero--event',
         aside: html`<div class="phero__aside">${ui.flyer(ctx, p.flyer, { group: 'event' })}</div>`,
-        actions: html`${ui.btn(ctx, { label: 'Register Here', href: p.register, size: 'lg' })}${ui.btn(ctx, { label: 'Add to calendar', href: `${ctx.root}assets/files/rockville-robotics-scrimmage-2026.ics`, variant: 'ghost', ico: 'calendar' })}` })}
+        actions: html`${ui.btn(ctx, { label: 'Register Here', href: p.register, size: 'lg' })}${ui.btn(ctx, { label: 'Add to calendar', href: `${ctx.root}assets/files/rockville-robotics-scrimmage-2026.ics`, variant: 'ghost', ico: 'calendar' })}<button type="button" class="btn btn--text" data-share hidden><span>Share</span></button><span class="sr-only" aria-live="polite" data-share-status></span>` })}
       ${sec(ctx, {
         cls: 'section--eventbar', content: html`<div class="eventbar" data-reveal>${ui.eventMeta(ctx, s, { cls: 'event-meta--bar' })}${ui.countdown(ctx, s.start)}</div>
           <p class="backlink backlink--event"><a class="textlink" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.address)}" target="_blank" rel="noopener">Map: ${s.address}${icon('arrow-up-right', { size: 16 })}</a><a class="textlink" href="stem-events.html">${icon('arrow-left', { size: 18 })} All STEM Events</a></p>`,

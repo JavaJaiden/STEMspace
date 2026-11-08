@@ -345,7 +345,7 @@ function heroOrbit(ctx) {
       <g class="ob-orbit__rocket"><animateMotion dur="16s" repeatCount="indefinite" rotate="auto"><mpath href="#obOrbitPath"/></animateMotion>${rocketGlyph(0.86)}</g>
     </g>`;
   const box = { x: C - R - D, y: C - R - D, s: 2 * (R + D) };
-  return html`<div class="ob-hero__art" aria-hidden="true"><svg class="ob-orbit" viewBox="0 0 640 640" focusable="false">
+  return html`<div class="ob-hero__art"><svg class="ob-orbit" viewBox="0 0 640 640" aria-hidden="true" focusable="false">
     <defs>
       <path id="obOrbitPath" d="${ellipse(RX, RY)}"/>
       ${HERO_MOONS.map((m, i) => html`<path id="obMoonPath${i}" d="${ellipse(m.rx, m.ry)}"/><clipPath id="obMoonClip${i}"><circle r="${m.r}"/></clipPath>`)}
@@ -369,7 +369,16 @@ function heroOrbit(ctx) {
     <g class="ob-orbit__moons">${moons('Front')}</g>
     <g class="ob-orbit__ring" transform="rotate(-17 ${C} ${C})">${half('Front')}</g>
     <g class="ob-orbit__stars"><circle cx="40" cy="70" r="3"/><circle cx="604" cy="40" r="2.2"/><circle cx="626" cy="560" r="3.2"/><circle cx="22" cy="560" r="2"/><circle cx="430" cy="632" r="2.4"/></g>
-  </svg></div>`;
+  </svg>${motionToggle(ctx, 'hero')}</div>`;
+}
+
+// Pause motion: one switch for every ongoing animation on the site. site.js
+// reveals it (it does nothing without JavaScript) and remembers the choice.
+function motionToggle(ctx, where = 'footer') {
+  const icons = html`${icon('pause', { cls: 'icon i-pause' })}${icon('play', { cls: 'icon i-play' })}`;
+  return where === 'hero'
+    ? html`<button type="button" class="ob-motion ob-motion--hero" data-motion-toggle aria-pressed="false" aria-label="Pause motion" title="Pause motion" hidden>${icons}</button>`
+    : html`<button type="button" class="ob-motion" data-motion-toggle aria-pressed="false" hidden>${icons}<span data-motion-label>Pause motion</span></button>`;
 }
 
 // Space Team, told by scrolling: a research balloon climbs from the ground to the
@@ -509,6 +518,6 @@ export default {
   footer: (ctx) => footer(ctx, { cls: 'ob-footer', logo: 'white', brandLogo: false, top: html`<div class="ob-horizon"><a class="ob-rise" href="index.html" aria-label="STEM Space — home" data-reveal>${animatedLogo('ob-logo--xl')}</a></div>` }),
   pageHero,
   section,
-  ui: { graphic, countdown, mapEmbed: (ctx, o) => homeMap(ctx, o) },
+  ui: { graphic, countdown, motionToggle, mapEmbed: (ctx, o) => homeMap(ctx, o) },
   pages: { home },
 };

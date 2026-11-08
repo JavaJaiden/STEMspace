@@ -58,27 +58,37 @@ const IMPROVEMENTS = [
   ['Same URLs', 'Every page keeps its current file name (math-tutoring.html, skylab.html…), so existing links, QR codes and search results keep working. Each version also ships a sitemap, robots file, web manifest and a friendly 404 page.'],
 ];
 
-// Maryland peers, as observed on Nov 6, 2026 (homepage plus 2–4 key pages each).
+// Peers, as observed on Nov 7, 2026 (homepage plus 6–10 key pages each): six
+// Maryland STEM nonprofits, the Maryland Science Center, and the nearest Code
+// Ninjas, the kind of camp business families compare against.
 const PEERS = [
   ['FIRST Chesapeake', 'https://www.firstchesapeake.org'], ['Digital Harbor Foundation', 'https://digitalharbor.org'], ['Code in the Schools', 'https://www.codeintheschools.org'],
   ['growingSTEMS', 'https://growingstems.org'], ['Discovery Center at Water’s Edge', 'https://discoverycentermd.org'], ['BUGSS', 'https://bugssonline.org'],
+  ['Maryland Science Center', 'https://www.mdsci.org/educational-programs/camp-msc/'], ['Code Ninjas Hanover', 'https://www.codeninjas.com/locations/en-us/md/hanover/coding-school-453.html'],
 ];
 // [feature, STEM Space redesign, ...peers]: 2 = has it, 1 = partly, 0 = not seen
 const PEER_ROWS = [
-  ['Filter every program by age and type', 2, 0, 0, 0, 0, 0, 0],
-  ['Price, schedule and place on every program', 2, 2, 0, 2, 2, 2, 0],
-  ['One place to register for anything', 2, 0, 0, 2, 2, 0, 0],
-  ['Event page with countdown and calendar file', 2, 0, 0, 0, 0, 0, 0],
-  ['501(c)(3) status and EIN shown', 2, 2, 2, 1, 1, 1, 1],
-  ['Online giving with amounts or monthly gifts', 1, 2, 2, 2, 1, 1, 0],
-  ['Partners or sponsors named', 2, 0, 2, 2, 2, 1, 2],
-  ['Photo gallery', 2, 0, 0, 0, 0, 2, 0],
-  ['Privacy policy', 2, 2, 2, 0, 2, 0, 0],
-  ['Accessibility statement', 2, 0, 0, 1, 0, 0, 0],
-  ['Coach and team resource library', 2, 2, 0, 0, 0, 0, 0],
-  ['Family and student testimonials', 0, 0, 0, 2, 0, 0, 0],
-  ['Refund and cancellation policy', 0, 0, 0, 0, 2, 0, 0],
-  ['Annual or impact report', 0, 2, 1, 0, 0, 0, 0],
+  ['Filter every program by age and type', 2, 0, 0, 0, 0, 0, 0, 1, 0],
+  ['Price, schedule and place on every program', 2, 2, 1, 2, 2, 2, 1, 2, 0],
+  ['Staff-to-student ratio stated', 2, 0, 0, 0, 1, 0, 0, 0, 0],
+  ['One place to register for anything', 2, 0, 0, 2, 2, 0, 0, 0, 1],
+  ['Event page with countdown and calendar file', 2, 0, 0, 0, 0, 0, 0, 0, 0],
+  ['Staff bios with photos', 2, 0, 1, 1, 1, 0, 1, 1, 0],
+  ['Photo gallery', 2, 0, 0, 0, 0, 2, 1, 1, 0],
+  ['Partners or sponsors named', 2, 1, 2, 2, 2, 2, 2, 1, 0],
+  ['501(c)(3) status and EIN shown', 2, 2, 2, 1, 1, 1, 1, 2, 0],
+  ['Privacy policy', 2, 2, 2, 0, 2, 0, 0, 0, 0],
+  ['Accessibility statement', 2, 0, 0, 2, 0, 0, 0, 2, 0],
+  ['A switch to pause motion', 2, 0, 0, 0, 0, 0, 0, 2, 0],
+  ['Coach and team resource library', 2, 2, 0, 0, 0, 0, 0, 0, 0],
+  ['Camp-day logistics (drop-off, pickup, meds, sick days)', 1, 0, 0, 1, 1, 1, 0, 2, 0],
+  ['Online giving with amounts or monthly gifts', 1, 2, 2, 2, 1, 1, 0, 1, 0],
+  ['Sponsorship levels with amounts', 0, 0, 0, 0, 2, 2, 2, 1, 0],
+  ['Family and student testimonials', 0, 0, 0, 2, 0, 0, 0, 0, 2],
+  ['Refund and cancellation policy', 0, 0, 0, 0, 2, 1, 0, 2, 0],
+  ['Child-safety or background-check statement', 0, 0, 0, 0, 0, 1, 1, 1, 1],
+  ['Press coverage', 0, 0, 0, 2, 1, 2, 0, 0, 1],
+  ['Annual or impact report', 0, 2, 1, 0, 0, 0, 0, 0, 0],
 ];
 
 const NOTES = [
@@ -95,8 +105,12 @@ const NOTES = [
   ['Who founded STEM Space?', 'The 2026 summer flyer says “founded by Ryan Rich… and Ryan Schrenk”; the staff page lists Ryan Rich, Owen Coffee and Kit Kellam as Founders. The flyer is kept as-is.'],
   ['Outdated hidden pages', 'The hidden FAQ and Summer Camps pages describe 2025 camps ($275, 9am–2pm, 1:3 ratio). They’re kept as clearly-labeled archives, and a new FAQ answers with current 2026 details.'],
   ['Forms need a destination', 'Weebly’s contact and newsletter forms only work on Weebly. In the redesign they open the visitor’s email app until you add a form endpoint (e.g. Formspree or a JotForm). JotForm registrations, Setmore booking and the volunteer Google Form work as-is.'],
-  ['Collect a few testimonials', 'Code in the Schools attributes quotes to a parent, students, an alum, an instructor and a partner. STEM Space has none yet; three to five short quotes (with permission) would slot into any homepage.'],
+  ['Collect a few testimonials', 'Code in the Schools attributes quotes to a parent, students, an alum, an instructor and a partner, and Code Ninjas leads with parent quotes. STEM Space has none yet; three to five short quotes (with permission) would slot into the home and program pages.'],
   ['Youth-protection and photo policies', 'FIRST Chesapeake states its coach screening; Annapolis Makerspace publishes a minors policy. A short note on staff background checks and how student photos are used would reassure parents.'],
+  ['Answer the camp-day questions', 'The Maryland Science Center answers drop-off and pickup windows, late pickup, medication, sick days and what to wear. STEM Space already lists hours, what to bring and the 1:4 ratio; the rest needs your policy, and one FAQ entry each would cover it.'],
+  ['Discounts, waitlists and payment plans', 'growingSTEMS states a waitlist and lets families pay in installments; the Science Center has an early-bird price. If STEM Space offers any of these (sibling or early-bird pricing, a waitlist, a payment plan), say so on the program pages.'],
+  ['Sponsorship levels', 'growingSTEMS, the Discovery Center and BUGSS publish sponsor levels with dollar amounts and perks. A short sponsor section on the Donate page would make it easier for a local company to say yes.'],
+  ['Press and awards', 'Code in the Schools and the Discovery Center list their press coverage. Send links to any articles or awards; the FLL team’s Robot Performance Award is already on its page.'],
 ];
 
 function cov() {
@@ -319,10 +333,10 @@ code { font-family: var(--f-mono); font-size: .85em; }
 </div></section>
 
 <section class="sec" id="peers"><div class="wrap">
-  <header class="sec__head"><p class="mono">Maryland peers</p><h2>How it compares with Maryland STEM nonprofits</h2><p>Six peer organizations’ websites, checked on November 6, 2026. The redesign leads on program discovery and registration; the gaps it still has are content only STEM Space can supply, and they’re listed under “Decisions for you”.</p></header>
+  <header class="sec__head"><p class="mono">Maryland peers</p><h2>How it compares with Maryland STEM programs</h2><p>Eight peer websites, checked page by page on November 7, 2026: six Maryland STEM nonprofits, the Maryland Science Center, and the nearest Code Ninjas, the kind of camp business families also compare. The redesign leads on finding a program, registering, events, staff and access. Every gap it still has is content only STEM Space can supply, and each one is listed under “Decisions for you”.</p></header>
   <div class="tbl peers"><table><thead><tr><th scope="col">Feature</th><th scope="col">STEM Space (redesign)</th>${PEERS.map(([n, u]) => `<th scope="col"><a href="${u}" target="_blank" rel="noopener">${esc(n)}</a></th>`).join('')}</tr></thead>
   <tbody>${PEER_ROWS.map(([f, ...v]) => `<tr><th scope="row">${esc(f)}</th>${v.map((x, i) => `<td class="pv pv--${x}${i === 0 ? ' pv--us' : ''}"><span aria-hidden="true">${['—', '◐', '●'][x]}</span><span class="sr-only">${['Not seen', 'Partly', 'Yes'][x]}</span></td>`).join('')}</tr>`).join('')}</tbody></table></div>
-  <p class="peers__legend">● has it · ◐ partly · — not seen on the pages checked (which doesn’t mean it doesn’t exist). Also reviewed: Annapolis Makerspace and Maryland MESA.</p>
+  <p class="peers__legend">● has it · ◐ partly · — not seen on the pages checked (which doesn’t mean it doesn’t exist). Also reviewed: Annapolis Makerspace, Maryland MESA, Snapology, Engineering For Kids and Bricks 4 Kidz (none of those three camp chains showed an Anne Arundel location).</p>
 </div></section>
 
 <section class="sec" id="coverage"><div class="wrap">

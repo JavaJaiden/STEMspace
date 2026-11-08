@@ -33,6 +33,9 @@ export function btn(ctx, { label, href, variant = 'primary', ico = 'arrow-right'
   return html`<a${attrs({ class: cx('btn', `btn--${variant}`, size && `btn--${size}`, cls), href: link(ctx, href), ...(ext ? extAttrs(href) : {}), ...extra })}>${i === 'arrow-left' ? glyphEl : ''}<span>${label}</span>${i === 'arrow-left' ? '' : glyphEl}${ext ? html`<span class="sr-only"> (opens in a new tab)</span>` : ''}</a>`;
 }
 
+// A switch that pauses the site's ongoing animations; a theme with lasting motion supplies one
+export const motionToggle = () => '';
+
 export const pill = (text, variant = 'pink', cls = '') => html`<span class="${cx('pill', `pill--${variant}`, cls)}">${text}</span>`;
 
 export function specList(ctx, rows, o = {}) {

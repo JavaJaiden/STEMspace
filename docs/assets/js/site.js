@@ -6,6 +6,35 @@
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ── Pause motion: one switch stops every ongoing animation (orbits, the
+        turning planets, twinkling stars, map pulses, slideshows, the ticking
+        seconds) and the choice is remembered from page to page. Short one-off
+        entrances still play. With reduced motion set, the switch isn't needed. */
+  let motionOff = false;
+  try { motionOff = !reduceMotion && localStorage.getItem('ss-motion') === 'paused'; } catch (e) { /* storage blocked */ }
+  const applyMotion = () => {
+    document.documentElement.classList.toggle('motion-paused', motionOff);
+    $$('svg').forEach((s) => { if (s.pauseAnimations) { if (motionOff) s.pauseAnimations(); else s.unpauseAnimations(); } });
+    $$('[data-motion-toggle]').forEach((b) => {
+      const word = motionOff ? 'Play motion' : 'Pause motion';
+      b.setAttribute('aria-pressed', String(motionOff)); b.title = word;
+      const label = $('[data-motion-label]', b);
+      if (label) label.textContent = word; else b.setAttribute('aria-label', word);
+    });
+    document.dispatchEvent(new Event('ss:motion'));
+  };
+  if (!reduceMotion) {
+    $$('[data-motion-toggle]').forEach((b) => {
+      b.hidden = false;
+      b.addEventListener('click', () => {
+        motionOff = !motionOff;
+        try { localStorage.setItem('ss-motion', motionOff ? 'paused' : 'on'); } catch (e) { /* storage blocked */ }
+        applyMotion();
+      });
+    });
+    if (motionOff) applyMotion();
+  }
+
   /* ── Header: scrolled state; tucks away while reading down, returns on scroll up ── */
   const header = $('[data-header]');
   if (header) {
@@ -203,7 +232,7 @@
   // Seconds click over in a quarter of a second and then rest, so they read as
   // a clock, not a blur; minutes, hours and days take a slower, fuller roll.
   const odoEase = (strip) => (strip.closest('[data-cd="s"]') ? 'transform .26s cubic-bezier(.3, .7, .2, 1)' : 'transform .7s cubic-bezier(.25, .8, .25, 1)');
-  const odoPlace = (strip, i, animate) => { strip.style.transition = animate ? odoEase(strip) : 'none'; strip.style.transform = `translateY(${(-i * 100) / 11}%)`; };
+  const odoPlace = (strip, i, animate) => { strip.style.transition = animate && !motionOff ? odoEase(strip) : 'none'; strip.style.transform = `translateY(${(-i * 100) / 11}%)`; };
   const odoColumn = (d) => {
     const col = document.createElement('span'); col.className = 'odo__col'; col.dataset.d = d;
     const strip = document.createElement('span'); strip.className = 'odo__strip';
@@ -250,6 +279,26 @@
     if (tick()) { const t = setInterval(() => { if (!tick()) clearInterval(t); }, 1000); }
   });
 
+  /* ── Share an event: the phone's share sheet where there is one, otherwise
+        copy the link. Hidden unless the browser can do one or the other. ── */
+  $$('[data-share]').forEach((b) => {
+    if (!navigator.share && !(navigator.clipboard && window.isSecureContext)) return;
+    const label = $('span', b); const word = label.textContent;
+    const status = b.parentNode.querySelector('[data-share-status]');
+    b.hidden = false;
+    b.addEventListener('click', async () => {
+      const url = location.href.split('#')[0];
+      try {
+        if (navigator.share) await navigator.share({ title: document.title, url });
+        else {
+          await navigator.clipboard.writeText(url);
+          label.textContent = 'Link copied'; if (status) status.textContent = 'Link copied';
+          setTimeout(() => { label.textContent = word; if (status) status.textContent = ''; }, 2400);
+        }
+      } catch (e) { /* the share sheet was closed */ }
+    });
+  });
+
   /* ── Carousel (scroll-snap track; JS adds arrows, dots, autoplay) ─────── */
   $$('[data-carousel]').forEach((root) => {
     const track = $('.carousel__track', root);
@@ -258,7 +307,7 @@
     const toggleBtn = $('[data-toggle]', root);
     if (!track || slides.length < 2) { root.classList.add('is-static'); return; }
     let index = 0, timer = null;
-    let playing = !reduceMotion && Number(root.dataset.autoplay) > 0;
+    let playing = !reduceMotion && !motionOff && Number(root.dataset.autoplay) > 0;
     const dots = slides.map((_, i) => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'carousel__dot'; b.setAttribute('aria-label', `Go to slide ${i + 1}`);
@@ -292,6 +341,7 @@
     root.addEventListener('mouseenter', () => clearInterval(timer));
     root.addEventListener('mouseleave', start);
     root.addEventListener('focusin', () => clearInterval(timer));
+    document.addEventListener('ss:motion', () => { if (motionOff && playing) stop(); });
     mark(); start();
   });
 
@@ -452,9 +502,10 @@
       f.parentNode.appendChild(f); f.getBoundingClientRect();
       f.style.transition = ''; f.classList.add('is-on');
     };
-    const run = () => { clearInterval(timer); timer = onScreen && !document.hidden ? setInterval(turn, 6500) : 0; };
+    const run = () => { clearInterval(timer); timer = onScreen && !document.hidden && !motionOff ? setInterval(turn, 6500) : 0; };
     if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; run(); }).observe(faces[0].closest('svg'));
     document.addEventListener('visibilitychange', run);
+    document.addEventListener('ss:motion', run);
     run();
   }
 

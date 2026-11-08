@@ -109,7 +109,7 @@ export function footer(ctx, o = {}) {
     </div>
     <div class="site-footer__bottom">
       <p>© ${ctx.year} ${org.name} · Pasadena, Maryland${org.nonprofit ? html` · <span class="nowrap">${org.nonprofit.status}</span> · <span class="nowrap">EIN ${org.nonprofit.ein}</span>` : ''}</p>
-      <p class="site-footer__legal"><a href="privacy.html">Privacy</a><a href="accessibility.html">Accessibility</a><a href="donate.html">Donate</a></p>
+      <p class="site-footer__legal"><a href="privacy.html">Privacy</a><a href="accessibility.html">Accessibility</a><a href="donate.html">Donate</a>${ui.motionToggle(ctx, 'footer')}</p>
       ${ctx.preview ? html`<p class="site-footer__preview">Redesign preview · <a href="${ctx.root}index.html">Compare all three versions</a></p>` : ''}
     </div>
   </div>
