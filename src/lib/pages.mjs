@@ -119,7 +119,7 @@ export const renderers = {
         eyebrow: 'Year-round · 100% virtual', title: p.title, lead: p.lead, cls: 'phero--math',
         pills: html`${ui.pill('Grades 2–12')}${ui.pill('SAT/ACT prep', 'blue')}${ui.pill('One-on-one', 'blue')}`,
         actions: html`${ui.btn(ctx, { label: p.book.label, href: p.book.href, size: 'lg', ico: 'calendar' })}${ui.btn(ctx, { label: 'See pricing', href: '#math-details', variant: 'ghost', ico: 'arrow-right' })}`,
-        aside: html`<div class="phero__aside">${ui.flyer(ctx, p.flyer)}</div>`,
+        aside: html`<div class="phero__aside">${ui.flyer(ctx, p.flyer, { eager: true, sizes: '(min-width: 960px) 320px, 240px' })}</div>`,
       })}
       ${sec(ctx, {
         id: 'math-details', content: html`<div class="split split--detail">
@@ -205,7 +205,7 @@ export const renderers = {
                   <h3 class="camp__title">${c.title}</h3>
                   <p class="camp__for">${c.for}</p>
                   <p class="camp__text">${c.text}</p>
-                  ${ui.btn(ctx, { label: c.cta || 'Read More', href: c.href, variant: 'ghost', size: 'sm', external: c.external })}
+                  ${ui.btn(ctx, { label: c.cta || html`Read More<span class="sr-only"> about ${c.title}</span>`, href: c.href, variant: 'ghost', size: 'sm', external: c.external })}
                 </div>
               </li>`)}</ul>
             </div>`)}
@@ -276,13 +276,13 @@ export const renderers = {
             <p class="lede">${s.tagline}</p>
             ${ui.eventMeta(ctx, s)}
             ${ui.countdown(ctx, s.start)}
-            <div class="btn-row">${ui.btn(ctx, { label: 'Register your team', href: s.register })}${ui.btn(ctx, { label: 'Read More', href: s.slug, variant: 'ghost' })}${ui.btn(ctx, { label: 'Add to calendar', href: `${ctx.root}assets/files/rockville-robotics-scrimmage-2026.ics`, variant: 'text', ico: 'calendar' })}</div>
+            <div class="btn-row">${ui.btn(ctx, { label: 'Register your team', href: s.register })}${ui.btn(ctx, { label: html`Read More<span class="sr-only"> about the ${s.title}</span>`, href: s.slug, variant: 'ghost' })}${ui.btn(ctx, { label: 'Add to calendar', href: `${ctx.root}assets/files/rockville-robotics-scrimmage-2026.ics`, variant: 'text', ico: 'calendar' })}</div>
           </div>
         </article>
         <div class="empty-state" data-reveal><p>${p.empty}</p>${ui.btn(ctx, { label: 'Join the email list', href: '#nl-footer', variant: 'ghost', ico: 'mail' })}</div>`,
       })}
       ${sec(ctx, { tone: 'tint', eyebrow: 'Archive', title: 'Past programs & events', content: html`<ul class="past">${p.past.map((e) => html`<li class="past__item" data-reveal><a href="${e.href}">
-        <span class="past__media">${ui.img(ctx, e.img, { alt: '' })}</span>
+        <span class="past__media">${ui.img(ctx, e.img, { alt: '', sizes: '96px' })}</span>
         <span class="past__body"><span class="pill pill--muted">Past</span><strong>${e.title}</strong><span>${e.when}</span><span>${e.where}</span></span>
         ${icon('arrow-right')}</a></li>`)}</ul>` })}
       ${quoteSec(ctx, p.quote)}`;
@@ -292,7 +292,7 @@ export const renderers = {
     const { ui, scrimmage: s } = ctx;
     return html`
       ${hero(ctx, { eyebrow: `${s.edition} · ${s.presentedBy}`, title: p.title, sub: s.tagline, lead: s.audience, cls: 'phero--event',
-        aside: html`<div class="phero__aside">${ui.flyer(ctx, p.flyer, { group: 'event' })}</div>`,
+        aside: html`<div class="phero__aside">${ui.flyer(ctx, p.flyer, { group: 'event', eager: true, sizes: '(min-width: 960px) 320px, 240px' })}</div>`,
         actions: html`${ui.btn(ctx, { label: 'Register Here', href: p.register, size: 'lg' })}${ui.btn(ctx, { label: 'Add to calendar', href: `${ctx.root}assets/files/rockville-robotics-scrimmage-2026.ics`, variant: 'ghost', ico: 'calendar' })}<button type="button" class="btn btn--text" data-share hidden><span>Share</span></button><span class="sr-only" aria-live="polite" data-share-status></span>` })}
       ${sec(ctx, {
         cls: 'section--eventbar', content: html`<div class="eventbar" data-reveal>${ui.eventMeta(ctx, s, { cls: 'event-meta--bar' })}${ui.countdown(ctx, s.start)}</div>
@@ -399,7 +399,7 @@ export const renderers = {
       ${hero(ctx, { eyebrow: `About STEM Space · ${count} photos`, title: p.title, lead: p.lead, cls: 'phero--gallery',
         actions: html`<nav class="jump" aria-label="Gallery sections">${p.groups.map((g) => html`<a class="jump__link" href="#${slugify(g.title)}">${g.title}<span>${g.ids.length}</span></a>`)}</nav>` })}
       ${p.groups.map((g, gi) => sec(ctx, { id: slugify(g.title), tone: gi % 2 ? 'tint' : undefined, eyebrow: `${g.ids.length} photos`, title: g.title, intro: g.text || undefined,
-        content: html`<ul class="masonry">${g.ids.map((id) => html`<li class="${cx('masonry__item', ctx.images[id].w / ctx.images[id].h < 0.85 && 'masonry__item--tall', ctx.images[id].w / ctx.images[id].h > 1.7 && 'masonry__item--wide')}" style="--ar:${(ctx.images[id].w / ctx.images[id].h).toFixed(3)}" data-reveal><a href="${ui.imgUrl(ctx, id)}" data-lightbox="${slugify(g.title)}" data-caption="${ctx.alt[id]}">${ui.img(ctx, id, { cls: 'masonry__img' })}<span class="masonry__cap">${ctx.alt[id]}</span></a></li>`)}</ul>` }))}
+        content: html`<ul class="masonry">${g.ids.map((id) => html`<li class="${cx('masonry__item', ctx.images[id].w / ctx.images[id].h < 0.85 && 'masonry__item--tall', ctx.images[id].w / ctx.images[id].h > 1.7 && 'masonry__item--wide')}" style="--ar:${(ctx.images[id].w / ctx.images[id].h).toFixed(3)}" data-reveal><a href="${ui.imgUrl(ctx, id)}" data-lightbox="${slugify(g.title)}" data-caption="${ctx.alt[id]}">${ui.img(ctx, id, { cls: 'masonry__img', sizes: '(min-width: 900px) 34vw, 60vw' })}<span class="masonry__cap">${ctx.alt[id]}</span></a></li>`)}</ul>` }))}
       ${ctaBand(ctx, { title: 'See yourself in these photos?', text: 'Find the program that fits your child.', actions: html`${ui.btn(ctx, { label: 'Explore programs', href: 'programs.html' })}${ui.btn(ctx, { label: 'Follow on Instagram', href: ctx.org.instagram.url, variant: 'ghost', ico: 'instagram' })}` })}`;
   },
 
@@ -450,7 +450,7 @@ export const renderers = {
           <div class="contact-side">
             ${ui.contactList(ctx)}
             <a class="ig-card" href="${ctx.org.instagram.url}" target="_blank" rel="noopener" data-reveal>
-              <span class="ig-card__grid">${['fll-award-crowd', 'cardboard-rocket', 'mission-payload-red', 'wedo-tablet'].map((id) => ui.img(ctx, id, { alt: '' }))}</span>
+              <span class="ig-card__grid">${['fll-award-crowd', 'cardboard-rocket', 'mission-payload-red', 'wedo-tablet'].map((id) => ui.img(ctx, id, { alt: '', sizes: '120px' }))}</span>
               <span class="ig-card__text">${icon('instagram')}<span><strong>Follow along on Instagram</strong><span>${ctx.org.instagram.handle}</span></span></span>
             </a>
           </div>
@@ -485,7 +485,7 @@ export const renderers = {
     const { ui } = ctx;
     const noEmoji = (s) => String(s).replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, '').trim();
     return html`
-      ${hero(ctx, { eyebrow: 'Past event', title: p.title, lead: noEmoji(p.intro), cls: 'phero--archive', aside: html`<div class="phero__aside">${ui.flyer(ctx, p.flyer)}</div>` })}
+      ${hero(ctx, { eyebrow: 'Past event', title: p.title, lead: noEmoji(p.intro), cls: 'phero--archive', aside: html`<div class="phero__aside">${ui.flyer(ctx, p.flyer, { eager: true, sizes: '(min-width: 960px) 320px, 240px' })}</div>` })}
       ${sec(ctx, { width: 'narrow', content: html`
         ${ui.notice(ctx, { title: 'This event has already happened.', text: 'See what’s coming up next on our events page.', actions: html`<p>${ui.btn(ctx, { label: 'STEM Events', href: 'stem-events.html', variant: 'text' })}</p>` })}
         <div class="prose" data-reveal>

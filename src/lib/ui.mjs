@@ -13,18 +13,25 @@ export function link(ctx, href) {
   return href; // pages live side-by-side within each version folder
 }
 
+// Card-sized by default: three across on wide screens, two on tablets, one on phones.
+// Lazy images also offer `auto`, so browsers that support it use the laid-out width.
+const CARD_SIZES = '(min-width: 1100px) 420px, (min-width: 640px) 46vw, 100vw';
 export function img(ctx, id, o = {}) {
   const m = ctx.images[id];
   if (!m) throw new Error(`Unknown image id: ${id}`);
   const alt = o.alt !== undefined ? o.alt : (ctx.alt[id] || '');
   const style = o.pos ? `object-position:${o.pos}` : undefined;
+  const base = `${ctx.root}assets/img/${id}`;
+  const srcset = m.variants?.length ? [...m.variants.map((w) => `${base}-${w}.webp ${w}w`), `${base}.webp ${m.w}w`].join(', ') : undefined;
+  const sizes = srcset ? `${o.eager ? '' : 'auto, '}${o.sizes || CARD_SIZES}` : undefined;
   return html`<img${attrs({
-    class: o.cls, src: `${ctx.root}assets/img/${id}.webp`, width: m.w, height: m.h, alt,
+    class: o.cls, src: `${base}.webp`, srcset, sizes, width: m.w, height: m.h, alt,
     loading: o.eager ? 'eager' : 'lazy', decoding: 'async', fetchpriority: o.eager ? 'high' : undefined,
-    sizes: o.sizes, style, 'data-img': id,
+    style, 'data-img': id,
   })}>`;
 }
-export const imgUrl = (ctx, id) => `${ctx.root}assets/img/${id}.webp`;
+// The full image, or with `w` the smaller copy of that width when there is one
+export const imgUrl = (ctx, id, w) => `${ctx.root}assets/img/${id}${w && ctx.images[id]?.variants?.includes(w) ? `-${w}` : ''}.webp`;
 
 export function btn(ctx, { label, href, variant = 'primary', ico = 'arrow-right', size, cls, external, attrs: extra = {} }) {
   const ext = external ?? /^https?:/.test(href);
@@ -95,7 +102,7 @@ export function flyer(ctx, id, o = {}) {
   return html`<div class="${cx('flyer', o.cls)}" data-reveal>
     <figure class="flyer__fig">
       <a class="flyer__link" href="${imgUrl(ctx, id)}" data-lightbox="${o.group || 'flyers'}" data-caption="${ctx.alt[id]}">
-        ${img(ctx, id, { cls: 'flyer__img' })}
+        ${img(ctx, id, { cls: 'flyer__img', eager: o.eager, sizes: o.sizes || '(min-width: 760px) 400px, 72vw' })}
         <span class="flyer__zoom">${icon('zoom')}<span>View flyer</span></span>
       </a>
       ${o.caption ? html`<figcaption>${o.caption}</figcaption>` : ''}
@@ -190,7 +197,7 @@ export function personCard(ctx, p, o = {}) {
   const first = p.bio[0];
   const rest = p.bio.slice(1);
   return html`<article class="${cx('person', o.cls)}" id="${slugify(p.name)}${o.suffix ? '-' + o.suffix : ''}" data-reveal>
-    <div class="person__photo">${img(ctx, p.img, { alt: ctx.alt[p.img] })}</div>
+    <div class="person__photo">${img(ctx, p.img, { alt: ctx.alt[p.img], sizes: '240px' })}</div>
     <div class="person__body">
       <h3 class="person__name">${p.name}</h3>
       ${p.role ? html`<p class="person__role">${p.role}</p>` : ''}

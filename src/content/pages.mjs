@@ -34,7 +34,7 @@ export const pages = [
     slug: 'index', type: 'home', section: 'home',
     seoTitle: 'STEM Space — Hands-on STEM programs in Pasadena, MD',
     title: org.welcome,
-    description: "Enhance Your Child's Learning. Hands-on, small-group STEM: summer camps, after-school classes, FIRST LEGO League teams, math tutoring and a high school space research team in Pasadena, MD.",
+    description: "Enhance Your Child's Learning: hands-on, small-group STEM camps, after-school classes, FIRST LEGO League teams, tutoring and space research in Pasadena, MD.",
     ogImage: 'banner-register',
     quote: 'tesla',
   },
@@ -173,12 +173,12 @@ export const pages = [
   },
   {
     slug: 'cad-class', type: 'class', section: 'afterschool',
-    seoTitle: '3D Modeling with Onshape — CAD Class (Grades 7–12) — STEM Space',
+    seoTitle: '3D Modeling with Onshape (Grades 7–12) — STEM Space',
     title: '3D Modeling with Onshape Class',
     audience: 'Students in Grades 7 to 12',
     subtitle: 'An introduction to professional CAD with Onshape',
     img: 'printed-robot',
-    description: 'An introduction to professional CAD with Onshape for grades 7–12. Six virtual Saturday sessions via Google Meet, taught by a UMD mechanical engineering student. $125.',
+    description: 'Professional CAD with Onshape for grades 7–12: six virtual Saturday sessions on Google Meet, taught by a UMD mechanical engineering student. $125.',
     body: [
       'Get hands-on with the same professional CAD software used by engineers in the real world. Students learn to design and build 3D parts and assemblies in Onshape, developing the skills to take an idea from concept to a fully modeled design. Along the way, students connect what they’re building to real-world engineering applications — seeing how the parts and assemblies they create relate to the products and systems around them.',
     ],
@@ -264,7 +264,7 @@ export const pages = [
     slug: 'summer-programs', type: 'summer', section: 'summer',
     seoTitle: 'STEM Summer Enrichment Camps — STEM Space',
     title: 'STEM Summer Enrichment',
-    description: 'Week-long STEM summer camps and workshops for grades 1–9 in Pasadena, Severna Park, Highland and Baltimore, MD: robotics, engineering, maker, 3D printing and space research.',
+    description: 'Week-long STEM camps and workshops for grades 1–9 in Pasadena, Severna Park, Highland and Baltimore, MD: robotics, engineering, 3D printing and more.',
     months: [
       {
         month: 'June Programs', weeks: [
@@ -397,7 +397,7 @@ export const pages = [
     sessions: [{ dates: 'July 6th to 10th', ...V.spumc }],
   }),
   camp({
-    slug: 'fllworkshop', seoTitle: 'FIRST LEGO League Robotics Workshop (Grades 4–8) — STEM Space', title: 'FIRST LEGO League Robotics Workshop', grades: 'For Grades 4–8', img: 'fll-workshop',
+    slug: 'fllworkshop', seoTitle: 'FIRST LEGO League Robotics Workshop, Grades 4–8 — STEM Space', title: 'FIRST LEGO League Robotics Workshop', grades: 'For Grades 4–8', img: 'fll-workshop',
     description: 'A week-long FIRST LEGO League robotics workshop for ages 9–14 with a 1:1 student-to-robot ratio. August 3–7, 2026, 9:00am–3:00pm. $300.',
     overview: 'Get hands-on with LEGO robotics! Students will use LEGO Mindstorm kits to build and program robots that complete missions, solve challenges, and navigate obstacles. Learn how sensors, motors, and code work together as you design, test, and refine your builds all week long.',
     learn: ['Building with LEGO Mindstorm kits', 'Programming robots to complete missions', 'How sensors (touch, color, distance) work', 'Designing robots to solve challenges', 'Debugging and improving designs', 'Teamwork and collaboration'],
@@ -424,7 +424,7 @@ export const pages = [
     title: 'Space Research Team for High School Students!',
     audience: 'Students Grades 9-12',
     img: 'balloon-launch',
-    description: 'High school students design and build a payload for a Fall 2026 high-altitude research balloon mission in partnership with the Maryland Space Grant. Saturdays at AACC. $500.',
+    description: 'High school students build a payload for a Fall 2026 high-altitude balloon mission with the Maryland Space Grant. Saturdays at AACC, $500 per student.',
     overviewTitle: 'Program Overview',
     overview: [
       'Join a real aerospace project launching in Fall 2026 on a high-altitude research balloon led by experienced researchers and instructors.',
@@ -464,7 +464,7 @@ export const pages = [
   },
   {
     slug: 'fll-scrimmage-and-workshop', type: 'event', section: 'events',
-    seoTitle: '3rd Annual Rockville Robotics Scrimmage & Workshop — Nov 22, 2026 — STEM Space',
+    seoTitle: 'Rockville Robotics Scrimmage & Workshop, Nov 22 — STEM Space',
     title: scrimmage.title,
     description: 'Get match-ready, judge-ready, and season-ready. Open to all Maryland FLL teams — Sunday, November 22, 2026, 9:00 AM–3:00 PM in Rockville, MD. $65 per team.',
     register: 'fllscrimmageregister.html',
@@ -660,7 +660,7 @@ export const pages = [
     ogImage: 'banner-register',
   },
   { slug: 'summerregistration', type: 'form', section: 'register', seoTitle: 'Summer Enrichment Registration — STEM Space', title: 'STEM Space Summer Enrichment Registration', description: 'Register for STEM Space Summer Enrichment camps and workshops.', formId: '260111100363031', back: ['Summer Programs', 'summer-programs.html'] },
-  { slug: 'campregistration', type: 'form', section: 'register', seoTitle: 'Summer Enrichment Registration — STEM Space', title: 'STEM Space Summer Enrichment Registration', description: 'Register for STEM Space Summer Enrichment camps and workshops.', formId: '260111100363031', back: ['Summer Programs', 'summer-programs.html'] },
+  { slug: 'campregistration', canonical: 'summerregistration.html', type: 'form', section: 'register', seoTitle: 'Summer Enrichment Registration — STEM Space', title: 'STEM Space Summer Enrichment Registration', description: 'Register for STEM Space Summer Enrichment camps and workshops.', formId: '260111100363031', back: ['Summer Programs', 'summer-programs.html'] },
   { slug: 'afterschool-courses-register', type: 'form', section: 'register', seoTitle: 'After-School Courses Registration — STEM Space', title: 'After-School Courses Registration', description: 'Register for STEM Space after-school courses: Game Development and 3D Modeling with Onshape.', formId: '262319440662153', back: ['Game Development Class', 'game-development-class.html'], back2: ['CAD Class', 'cad-class.html'] },
   { slug: 'jenkinsrobotics', type: 'form', section: 'register', seoTitle: 'FIRST LEGO League Team Registration — STEM Space', title: 'FIRST LEGO League Robotics Team Registration', sub: 'At Jenkins Memorial Church 133 Riviera Dr, Pasadena, MD 21122 in Pasadena, Maryland', description: 'Register for a STEM Space FIRST LEGO League robotics team at Jenkins Memorial Church in Pasadena, Maryland.', formId: '261701052759153', back: ['FLL Explore Team', 'first-lego-league-explore-team.html'], back2: ['FLL Discover Team', 'first-lego-league-discover-team.html'] },
   { slug: 'fllscrimmageregister', type: 'form', section: 'register', seoTitle: 'Rockville Robotics Scrimmage Registration — STEM Space', title: 'Rockville Robotics Scrimmage Registration', description: 'Register your FIRST LEGO League team for the 3rd Annual Rockville Robotics Scrimmage & Workshop.', formId: '262621636148054', back: ['Scrimmage details', 'fll-scrimmage-and-workshop.html'] },

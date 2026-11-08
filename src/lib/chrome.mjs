@@ -23,7 +23,7 @@ function megaPrograms(ctx, group) {
       <ul class="menu menu--plain">${after.children.map((c) => html`<li><a${attrs({ href: c.href, ...cur(ctx, c.href) })}>${c.label}</a></li>`)}</ul>
     </div>
     <a class="mega__card" href="${s.slug}">
-      <span class="mega__card-media">${ctx.ui.img(ctx, 'fll-cheer', { alt: '' })}</span>
+      <span class="mega__card-media">${ctx.ui.img(ctx, 'fll-cheer', { alt: '', sizes: '280px' })}</span>
       <span class="mega__card-body"><span class="pill pill--pink">Upcoming</span><strong>${s.shortTitle}</strong><span>${s.dayLabel}, ${s.date} · Rockville, MD</span></span>
     </a>
   </div>`;

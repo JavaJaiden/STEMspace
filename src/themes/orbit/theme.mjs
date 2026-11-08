@@ -165,7 +165,8 @@ function world(ctx, { img, alt, pos, d = 440, moons = [], variant = '', glyph = 
   const { cx: X, cy: Y, rx: RX, ry: RY } = W;
   const band = `M${X - RX} ${Y}a${RX} ${RY} 0 1 0 ${2 * RX} 0a${RX} ${RY} 0 1 0 ${-2 * RX} 0Z`
     + `M${X - RX + 11} ${Y - 4}a${RX - 11} ${RY - 10} 0 1 0 ${2 * (RX - 11)} 0a${RX - 11} ${RY - 10} 0 1 0 ${-2 * (RX - 11)} 0Z`;
-  const src = (id) => `${ctx.root}assets/img/${id}.webp`;
+  // moons are small: a 320-pixel copy is sharp even on a phone
+  const src = (id) => ctx.ui.imgUrl(ctx, id, 320);
   const moon = (o, i, side) => {
     const t = raw(`dur="${o.dur}s" begin="${o.at}s" repeatCount="indefinite"`);
     return html`<g transform="rotate(${o.tilt} ${X} ${Y})"><g clip-path="url(#obWHalf${side})"><g><animateMotion ${t}><mpath href="#obWMoon${i}"/></animateMotion>
@@ -180,7 +181,7 @@ function world(ctx, { img, alt, pos, d = 440, moons = [], variant = '', glyph = 
     </g></g>`;
   };
   const planet = img
-    ? ui.img(ctx, img, { eager: true, pos, alt, cls: 'phero__img ob-world__img' })
+    ? ui.img(ctx, img, { eager: true, pos, alt, cls: 'phero__img ob-world__img', sizes: '(min-width: 960px) 36vw, 74vw' })
     : html`<span class="ob-world__glyph" aria-hidden="true">${glyph}</span>`;
   return html`<div class="${cx('phero__media ob-world', variant && `ob-world--${variant}`)}" style="--d:${size}px">
     <svg class="ob-world__layer" viewBox="0 0 ${W.w} ${W.h}" aria-hidden="true" focusable="false">
@@ -220,7 +221,7 @@ function crewArt(ctx) {
       <span class="ob-crewring__core">${glyph.star('ob-crewring__star')}<span>${n} crew</span></span>
       ${people.map((m, i) => {
         const a = (i / n) * Math.PI * 2 - Math.PI / 2;
-        return html`<span class="ob-crewring__p" style="--x:${(50 + Math.cos(a) * 44).toFixed(2)}%;--y:${(50 + Math.sin(a) * 44).toFixed(2)}%;--i:${i}">${ctx.ui.img(ctx, m.img, { alt: '' })}</span>`;
+        return html`<span class="ob-crewring__p" style="--x:${(50 + Math.cos(a) * 44).toFixed(2)}%;--y:${(50 + Math.sin(a) * 44).toFixed(2)}%;--i:${i}">${ctx.ui.img(ctx, m.img, { alt: '', sizes: '96px' })}</span>`;
       })}
     </div>
   </div>`;
@@ -323,7 +324,9 @@ function heroOrbit(ctx) {
   const ellipse = (rx, ry) => `M${C - rx} ${C}A${rx} ${ry} 0 1 0 ${C + rx} ${C}A${rx} ${ry} 0 1 0 ${C - rx} ${C}`;
   const band = `M${C - RX} ${C}a${RX} ${RY} 0 1 0 ${2 * RX} 0a${RX} ${RY} 0 1 0 ${-2 * RX} 0Z`
     + `M${C - RX + 12} ${C - 5}a${RX - 12} ${RY - 11} 0 1 0 ${2 * (RX - 12)} 0a${RX - 12} ${RY - 11} 0 1 0 ${-2 * (RX - 12)} 0Z`;
-  const src = (id) => `${ctx.root}assets/img/${id}.webp`;
+  // moons are small: a 320-pixel copy is sharp even on a phone; the planet's faces use the 960 copy
+  const src = (id) => ctx.ui.imgUrl(ctx, id, 320);
+  const face = (id) => ctx.ui.imgUrl(ctx, id, 960);
   // A moon is drawn at the origin and carried round its orbit by animateMotion;
   // it swells a little on the near side and shrinks on the far side.
   const moon = (m, i) => {
@@ -361,7 +364,7 @@ function heroOrbit(ctx) {
     <g class="ob-orbit__planet">
       <g clip-path="url(#obPlanetClip)">
         <circle cx="${C}" cy="${C}" r="${R}" fill="#0b2a42"/>
-        ${HERO_FACES.map((id, i) => html`<image class="${cx('ob-orbit__face', i === 0 && 'is-on')}" ${raw(i === 0 ? `href="${src(id)}"` : `data-href="${src(id)}"`)} x="${box.x}" y="${box.y}" width="${box.s}" height="${box.s}" preserveAspectRatio="xMidYMid slice"/>`)}
+        ${HERO_FACES.map((id, i) => html`<image class="${cx('ob-orbit__face', i === 0 && 'is-on')}" ${raw(i === 0 ? `href="${face(id)}"` : `data-href="${face(id)}"`)} x="${box.x}" y="${box.y}" width="${box.s}" height="${box.s}" preserveAspectRatio="xMidYMid slice"/>`)}
       </g>
       <circle cx="${C}" cy="${C}" r="${R}" fill="url(#obShade)"/>
       <circle cx="${C}" cy="${C}" r="${R - .75}" fill="none" stroke="rgba(191, 231, 248, .55)" stroke-width="1.5"/>
@@ -457,7 +460,7 @@ function home(ctx, p) {
       <ol class="ob-plist" data-reveal>${programs.map((m) => html`<li><a href="${m.href}">
         <span class="ob-plist__name">${m.name}</span>
         <span class="ob-plist__meta">${m.meta}</span>
-        <span class="ob-plist__img">${m.graphic ? ui.graphic(m.graphic) : ui.img(ctx, m.img, { alt: '', pos: m.pos })}</span>
+        <span class="ob-plist__img">${m.graphic ? ui.graphic(m.graphic) : ui.img(ctx, m.img, { alt: '', pos: m.pos, sizes: '(hover: hover) and (min-width: 900px) 280px, 68px' })}</span>
       </a></li>`)}</ol>
     </div>
   </section>
@@ -474,7 +477,7 @@ function home(ctx, p) {
   <section class="section section--plain ob-crew" aria-labelledby="ob-crew-title">
     <div class="container">
       <div class="ob-row" data-reveal><h2 class="section__title" id="ob-crew-title">The crew</h2><a class="ob-link" href="our-staff-and-leadership.html">Meet everyone</a></div>
-      <ul class="ob-crew__grid">${team.map((m) => html`<li data-reveal><a href="our-staff-and-leadership.html#${m.name.toLowerCase().replace(/[^a-z]+/g, '-')}"><span class="ob-crew__photo">${ui.img(ctx, m.img, { alt: '' })}</span><strong>${m.name}</strong></a></li>`)}</ul>
+      <ul class="ob-crew__grid">${team.map((m) => html`<li data-reveal><a href="our-staff-and-leadership.html#${m.name.toLowerCase().replace(/[^a-z]+/g, '-')}"><span class="ob-crew__photo">${ui.img(ctx, m.img, { alt: '', sizes: '150px' })}</span><strong>${m.name}</strong></a></li>`)}</ul>
     </div>
   </section>
 
@@ -484,7 +487,7 @@ function home(ctx, p) {
     <div class="container">
       <div class="ob-row" data-reveal><h2 class="section__title" id="ob-tx-title">News</h2><a class="ob-link" href="${org.instagram.url}" target="_blank" rel="noopener">${org.instagram.handle}<span class="sr-only"> on Instagram (opens in a new tab)</span></a></div>
       <ol class="ob-tx__grid">${ctx.banners.map((b, i) => html`<li data-reveal><a class="ob-tx__card" href="${b.href}">
-        <span class="ob-tx__media">${ui.img(ctx, b.img, { alt: '', cls: `ob-tx__img ob-tx__img--${i + 1}` })}</span>
+        <span class="ob-tx__media">${ui.img(ctx, b.img, { alt: '', cls: `ob-tx__img ob-tx__img--${i + 1}`, sizes: '(min-width: 900px) 400px, 74vw' })}</span>
         <strong>${b.text}</strong>
       </a></li>`)}</ol>
     </div>
@@ -501,7 +504,7 @@ function home(ctx, p) {
   <section class="section section--plain ob-involved" aria-labelledby="ob-involved-title">
     <div class="container">
       <div class="ob-row" data-reveal><h2 class="section__title" id="ob-involved-title">Get involved</h2></div>
-      <ul class="ob-involved__grid">${involved.map((x) => html`<li data-reveal><a href="${x.href}"><span class="ob-involved__media">${ui.img(ctx, x.img, { alt: '' })}</span><strong>${x.title}</strong></a></li>`)}</ul>
+      <ul class="ob-involved__grid">${involved.map((x) => html`<li data-reveal><a href="${x.href}"><span class="ob-involved__media">${ui.img(ctx, x.img, { alt: '', sizes: '(min-width: 900px) 400px, 100vw' })}</span><strong>${x.title}</strong></a></li>`)}</ul>
     </div>
   </section>`;
 }
@@ -514,6 +517,10 @@ export default {
   themeColor: '#050E1A',
   iconWeight: 'regular',
   preload: ['archivo-latin-standard-normal.woff2', 'inter-latin-wght-normal.woff2'],
+  // Archivo italic is only used for a few words (a map label, two equations): those are drawn slanted instead of downloading 100 KB
+  dropFonts: ['archivo-latin-standard-italic.woff2'],
+  // The home planet's first face is the largest thing on the first screen: fetch it straight away
+  headLinks: (ctx, page) => (page.type === 'home' ? `<link rel="preload" as="image" href="${ctx.ui.imgUrl(ctx, HERO_FACES[0], 960)}" fetchpriority="high">` : ''),
   header: (ctx) => header(ctx, { cls: 'ob-header', logo: 'white', logoHtml: animatedLogo(), drawerExtra: drawerCard(ctx) }),
   footer: (ctx) => footer(ctx, { cls: 'ob-footer', logo: 'white', brandLogo: false, top: html`<div class="ob-horizon"><a class="ob-rise" href="index.html" aria-label="STEM Space — home" data-reveal>${animatedLogo('ob-logo--xl')}</a></div>` }),
   pageHero,

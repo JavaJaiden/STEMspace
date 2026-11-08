@@ -308,8 +308,9 @@ main:focus { outline: none; }
 .flyer__fig { display: grid; gap: 10px; justify-items: center; width: 100%; }
 a[href^="tel:"] { white-space: nowrap; }
 .flyer-row--pair .flyer { width: min(100%, 400px); }
-.flyer__link { position: relative; display: block; border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
-.flyer__img { width: 100%; }
+/* the link spans the flyer's column, so the image's space is held before it loads (no jump) */
+.flyer__link { position: relative; display: block; width: 100%; border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
+.flyer__img { width: 100%; height: auto; }
 .flyer__zoom { position: absolute; right: 12px; bottom: 12px; display: inline-flex; gap: 8px; align-items: center; padding: 8px 14px; border-radius: var(--radius-pill); background: rgba(8, 24, 36, .82); color: #fff; font-size: .85rem; font-weight: 600; opacity: 0; transform: translateY(6px); transition: .2s var(--ease); }
 .flyer__link:hover .flyer__zoom, .flyer__link:focus-visible .flyer__zoom { opacity: 1; transform: none; }
 .flyer figcaption { font-size: .88rem; color: var(--c-muted); }

@@ -14,7 +14,7 @@
   try { motionOff = !reduceMotion && localStorage.getItem('ss-motion') === 'paused'; } catch (e) { /* storage blocked */ }
   const applyMotion = () => {
     document.documentElement.classList.toggle('motion-paused', motionOff);
-    $$('svg').forEach((s) => { if (s.pauseAnimations) { if (motionOff) s.pauseAnimations(); else s.unpauseAnimations(); } });
+    $$('svg').forEach((s) => { if (s.pauseAnimations) { if (motionOff) s.pauseAnimations(); else if (s.dataset.offscreen !== '1') s.unpauseAnimations(); } });
     $$('[data-motion-toggle]').forEach((b) => {
       const word = motionOff ? 'Play motion' : 'Pause motion';
       b.setAttribute('aria-pressed', String(motionOff)); b.title = word;
@@ -33,6 +33,17 @@
       });
     });
     if (motionOff) applyMotion();
+  }
+
+  /* ── Orbits rest while they're off screen: an SVG animation nobody can see
+        still costs a phone work on every frame, so it pauses until it's back. */
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    const moving = $$('svg').filter((s) => s.pauseAnimations && s.querySelector('animate, animateMotion, animateTransform'));
+    const watch = new IntersectionObserver((entries) => entries.forEach(({ target: s, isIntersecting }) => {
+      s.dataset.offscreen = isIntersecting ? '' : '1';
+      if (!isIntersecting) s.pauseAnimations(); else if (!motionOff) s.unpauseAnimations();
+    }), { rootMargin: '120px 0px' });
+    moving.forEach((s) => watch.observe(s));
   }
 
   /* ── Header: scrolled state; tucks away while reading down, returns on scroll up ── */

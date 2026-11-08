@@ -25,6 +25,7 @@ export function trailFor(page) {
 }
 
 export function canonical(ctx, page) {
+  if (page.canonical) return `${ctx.org.url}/${page.canonical}`; // a second address for the same page
   return page.slug === 'index' ? `${ctx.org.url}/` : `${ctx.org.url}/${page.slug}.html`;
 }
 
@@ -36,6 +37,8 @@ function jsonLd(ctx, page) {
     email: org.email, telephone: org.phone, sameAs: [org.instagram.url, org.linkedin.url],
     address: { '@type': 'PostalAddress', streetAddress: org.home.street, addressLocality: org.home.locality, addressRegion: org.home.region, postalCode: org.home.postal, addressCountry: 'US' },
     description: org.about,
+    ...(org.nonprofit ? { nonprofitStatus: 'https://schema.org/Nonprofit501c3', taxID: org.nonprofit.ein } : {}),
+    areaServed: { '@type': 'AdministrativeArea', name: 'Anne Arundel County, Maryland' },
   }];
   const s = ctx.scrimmage;
   if (['home', 'events', 'event'].includes(page.type)) {
@@ -100,6 +103,7 @@ ${hasAsset('assets/brand/favicon.ico') ? `<link rel="icon" href="${ctx.root}${fi
 <link rel="apple-touch-icon" href="${ctx.root}${fingerprint('assets/brand/apple-touch-icon.png')}">
 <link rel="manifest" href="site.webmanifest">
 ${(theme.preload || []).map((f) => `<link rel="preload" href="${ctx.root}assets/fonts/${f}" as="font" type="font/woff2" crossorigin>`).join('\n')}
+${theme.headLinks ? theme.headLinks(ctx, page) : ''}
 <link rel="stylesheet" href="${ctx.css || 'styles.css'}">
 <script>document.documentElement.classList.replace('no-js','js');try{if(!sessionStorage.getItem('ss-intro')){document.documentElement.classList.add('logo-intro');sessionStorage.setItem('ss-intro','1')}}catch(e){}</script>
 <script>addEventListener('pagereveal',e=>{const v=e.viewTransition;if(v){v.ready.catch(()=>{});v.finished.catch(()=>{});}})</script>

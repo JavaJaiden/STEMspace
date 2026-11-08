@@ -579,7 +579,8 @@ svg.icon:has(use[href="#i-arrow-right"]), svg.icon:has(use[href="#i-arrow-up-rig
   .ob-hero__lead { animation: ob-fade-up .9s cubic-bezier(.2, .7, .2, 1) .3s both; }
   .ob-hero .ob-actions { animation: ob-fade-up .9s cubic-bezier(.2, .7, .2, 1) .42s both; }
   .ob-orbit__planet, .ob-orbit__half { transform-box: view-box; transform-origin: 320px 320px; }
-  .ob-orbit__planet { animation: ob-rise 1.4s cubic-bezier(.16, .84, .3, 1) .1s both; }
+  /* the planet fades in at full size: it is the page's largest picture, and growing it in would make the browser count it again later */
+  .ob-orbit__planet { animation: ob-fade 1.1s ease .05s both; }
   .ob-orbit__half { animation: ob-ring-in 1.7s cubic-bezier(.16, .84, .3, 1) .3s both; }
   .ob-orbit__rocket { animation: ob-fade .8s ease 1.4s both; }
   .ob-orbit__moons { animation: ob-fade 1.4s ease 1.1s both; }

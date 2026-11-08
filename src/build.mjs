@@ -20,6 +20,8 @@ const LAUNCH_THEME = 'orbit';
 const OUT = LAUNCH ? path.join(ROOT, 'site') : DOCS;
 const images = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/images.json'), 'utf8'));
 const portraits = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/portraits.json'), 'utf8'));
+// Smaller copies of each photo (scripts/image-variants.py) that srcset can offer
+for (const [id, m] of Object.entries(images)) m.variants = [160, 320, 640, 960].filter((w) => w < m.w && fs.existsSync(path.join(DOCS, 'assets/img', `${id}-${w}.webp`)));
 const THEME_IDS = LAUNCH ? [LAUNCH_THEME] : (process.env.THEMES || 'orbit,launchpad,blueprint').split(',');
 const themes = [];
 for (const id of THEME_IDS) themes.push((await import(`./themes/${id}/theme.mjs`)).default);
@@ -47,7 +49,10 @@ for (const theme of themes) {
   const ui = { ...baseUI, ...(theme.ui || {}) };
   setIconWeight(theme.iconWeight || 'regular');
 
-  const css = ['src/shared/fonts.css', 'src/shared/core.css', `src/themes/${theme.id}/${theme.id}.css`].map(read).join('\n');
+  // A theme can leave out font files it would only use for a word or two; the browser
+  // draws those words in a slanted version of the upright font instead
+  const dropFace = (c, file) => c.replace(new RegExp(`@font-face\\s*\\{[^}]*${file.replace(/\./g, '\\.')}[^}]*\\}\\s*`, 'g'), '');
+  const css = (theme.dropFonts || []).reduce(dropFace, ['src/shared/fonts.css', 'src/shared/core.css', `src/themes/${theme.id}/${theme.id}.css`].map(read).join('\n'));
   let cssHref = 'styles.css';
   let jsSrc = `${root}assets/js/site.js`;
   if (LAUNCH) {
@@ -73,7 +78,7 @@ for (const theme of themes) {
 
   // Search & install metadata (each review folder mirrors what the launch root gets)
   const today = new Date().toISOString().slice(0, 10);
-  const urls = pages.filter((p) => !p.noindex).map((p) => `  <url><loc>${p.slug === 'index' ? `${site.org.url}/` : `${site.org.url}/${p.slug}.html`}</loc><lastmod>${today}</lastmod></url>`);
+  const urls = pages.filter((p) => !p.noindex && !p.canonical).map((p) => `  <url><loc>${p.slug === 'index' ? `${site.org.url}/` : `${site.org.url}/${p.slug}.html`}</loc><lastmod>${today}</lastmod></url>`);
   fs.writeFileSync(path.join(dir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
   fs.writeFileSync(path.join(dir, 'robots.txt'), preview ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n\nSitemap: ${site.org.url}/sitemap.xml\n`);
   fs.writeFileSync(path.join(dir, 'site.webmanifest'), JSON.stringify({
