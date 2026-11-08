@@ -1417,19 +1417,26 @@ svg.icon:has(use[href="#i-arrow-right"]), svg.icon:has(use[href="#i-arrow-up-rig
 .form-shell .form-embed iframe { border-radius: 0; background: #f3f3fe; }
 .form-shell .form-embed__fallback { margin: 0; padding: 14px 20px 18px; }
 
-/* ── CTA band: a dark panel the logo's orbit sweeps through ──────────────── */
-.cta-band--brand { background: none; border: 0; padding-block: clamp(24px, 4vw, 64px); }
-.cta-band--brand .cta-band__inner { position: relative; overflow: hidden; isolation: isolate; padding: clamp(30px, 4.4vw, 60px); border-radius: 22px; border: 1px solid rgba(255, 255, 255, .1);
-  background: radial-gradient(120% 160% at 0% 0%, #0c3550 0%, #08223a 45%, #061626 100%); }
-/* the ring: the same tapered pink band as every planet's, passing behind the buttons */
-.cta-band--brand .cta-band__inner::before { content: ""; position: absolute; z-index: -1; right: -9%; top: 50%; width: min(56%, 760px); aspect-ratio: 640 / 200; translate: 0 -50%; rotate: -12deg; opacity: .9; pointer-events: none;
+/* ── The end of every page: a launch, not a box ──────────────────────────────
+   The last call to action stands open in the night sky above the footer's
+   horizon, centred and set big, and the logo's orbit (the same tapered band as
+   every planet's ring) swings round its words, drawing itself in as it arrives. */
+.cta-band--brand { position: relative; background: none; border: 0; padding-block: clamp(80px, 9vw, 150px) clamp(56px, 6vw, 96px); overflow: clip; }
+.cta-band--brand .cta-band__inner { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr); justify-content: stretch; justify-items: center; gap: clamp(26px, 3vw, 38px); padding: 0; border: 0; border-radius: 0; background: none; text-align: center; overflow: visible; }
+.cta-band--brand .cta-band__inner::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 44%; width: min(960px, 135vw); aspect-ratio: 640 / 200; translate: -50% -50%; rotate: -8deg; opacity: .55; pointer-events: none;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 200'%3E%3Cpath fill='%23ec3575' fill-rule='evenodd' d='M10 100a310 90 0 1 0 620 0a310 90 0 1 0-620 0ZM23 95a297 80 0 1 0 594 0a297 80 0 1 0-594 0Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+.cta-band--brand .cta-band__inner::before { --orbit: 360deg; -webkit-mask: conic-gradient(from 150deg, #000 var(--orbit), transparent 0); mask: conic-gradient(from 150deg, #000 var(--orbit), transparent 0); transition: --orbit 1.8s cubic-bezier(.3, .7, .2, 1) .2s; }
+.reveal-ready .cta-band--brand .cta-band__inner:not(.is-revealed)::before { --orbit: 0deg; }
+@media (prefers-reduced-motion: reduce) { .cta-band--brand .cta-band__inner::before { transition: none; } }
+/* phones: the orbit rings the words only, and stays quieter behind the buttons */
+@media (max-width: 640px) { .cta-band--brand .cta-band__inner::before { top: 24%; width: 150vw; opacity: .42; } }
 .cta-band--brand .cta-band__inner::after { content: none; }
-@media (max-width: 760px) { .cta-band--brand .cta-band__inner::before { display: none; } }
-/* long titles wrap before they reach the ring */
-@media (min-width: 761px) { .cta-band--brand .cta-band__inner > div:first-child { max-width: min(600px, 50%); } }
+.cta-band--brand .cta-band__inner > div:first-child { max-width: 980px; }
 .cta-band__title { font: 800 clamp(1.9rem, 2.2vw + 1rem, 3rem)/1.02 var(--f-display); font-stretch: 118%; letter-spacing: -0.02em; text-wrap: balance; }
-.cta-band--brand .cta-band__text { color: #b9cfdc; opacity: 1; }
+.cta-band--brand .cta-band__title { font-size: clamp(2.2rem, 3vw + 1rem, 4rem); line-height: .96; font-stretch: 125%; letter-spacing: -0.025em; }
+.cta-band--brand .cta-band__text { max-width: 46ch; margin: 18px auto 0; font-size: clamp(1.02rem, .3vw + .95rem, 1.2rem); color: #b9cfdc; opacity: 1; }
+.cta-band--brand .cta-band__actions { justify-content: center; }
+.cta-band--brand .btn--ghost:hover { --btn-bg: rgba(255, 255, 255, .06); --btn-fg: #fff; --btn-bd: rgba(255, 255, 255, .8); }
 
 /* ── CAD artwork ──────────────────────────────────────────────────────────── */
 .ob-cad { display: block; padding: 0; background: #051726; }
@@ -1692,3 +1699,56 @@ svg.icon:has(use[href="#i-arrow-right"]), svg.icon:has(use[href="#i-arrow-up-rig
 .motion-paused .countdown__cell--s, .motion-paused .countdown__sep:has(+ .countdown__cell--s) { display: none; }
 /* the event page's Share link keeps its own size beside full-width buttons on phones */
 .phero__actions .btn--text { flex: 0 0 auto; }
+
+/* ── Fourth review: fewer boxes ───────────────────────────────────────────────
+   The orbit on hover is for compact buttons; a full-width button would stretch
+   it flat, and on phones there is no hover to draw it. */
+.btn--block::before { display: none; }
+@media (max-width: 640px) { .btn--primary::before { display: none; } }
+/* Cards without boxes: a photo with rounded corners and the words beneath it,
+   like the news and get-involved cards on the home page */
+.pcards { gap: clamp(36px, 4vw, 52px) clamp(20px, 2.4vw, 32px); }
+.pcard__link, .reg a, .camp { overflow: visible; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.pcard__link:hover, .reg a:hover { transform: none; border-color: transparent; box-shadow: none; }
+.pcard__media, .reg__media, .camp__media { border-radius: 14px; overflow: hidden; }
+.pcard__body { padding: 18px 0 12px; }
+.pcard__foot { padding: 14px 0 0; }
+.reg-grid { gap: clamp(36px, 4vw, 52px) clamp(20px, 2.4vw, 32px); }
+.reg a { gap: 10px; padding: 0; }
+.reg a > :not(.reg__media) { margin-inline: 0; }
+.reg__media { margin-bottom: 8px; }
+.camps { gap: clamp(32px, 3vw, 44px) clamp(20px, 2.4vw, 32px); }
+.camp__body { padding: 16px 0 0; }
+@media (min-width: 760px) { .camps > .camp:only-child .camp__body { padding: 4px 0 0 clamp(20px, 3vw, 36px); } }
+:is(.pcard__title, .reg__title, .camp__title) { transition: color .2s; }
+.pcard__link:hover .pcard__title, .reg a:hover .reg__title, .camp:hover .camp__title { color: var(--c-accent-ink); }
+/* Past events, the empty-calendar note, FLL office hours and the FAQ archive:
+   rows on hairlines */
+.past { gap: 0; }
+.past__item a { padding: 18px 0; border: 0; border-top: 1px solid var(--c-line); border-radius: 0; background: none; }
+.past__item:last-child a { border-bottom: 1px solid var(--c-line); }
+.past__item a:hover strong { color: var(--c-accent-ink); }
+.past__body strong { transition: color .2s; }
+.empty-state { justify-items: start; padding: 24px 0; border: 0; border-block: 1px solid var(--c-line); border-radius: 0; background: none; text-align: left; }
+.hours-card, .assist-card { padding: 22px 0 0; border: 0; border-top: 1px solid var(--c-line); border-radius: 0; background: none; }
+.archive { border: 0; border-block: 1px solid var(--c-line); border-radius: 0; background: none; }
+.archive summary { padding-inline: 4px; }
+/* The featured event and the event's price: open, on hairlines */
+.event-feature { padding: 0; border: 0; border-radius: 0; background: none; }
+.section--price .pricebox { padding: clamp(24px, 3vw, 36px) 0; border: 0; border-block: 1px solid var(--c-line); border-radius: 0; background: none; }
+.section--price .pricebox::before { display: none; }
+/* A lone flyer: the thumbnail and its words, no frame around them */
+.flyer-row:not(.flyer-row--pair) > .flyer { padding: 0; border: 0; border-radius: 0; background: none; }
+/* The details card's note: a status light, not a pink bar */
+.detail-card__lead { display: flex; gap: 10px; align-items: baseline; padding: 0; border: 0; color: #cfe0ea; font-size: .92rem; }
+.detail-card__lead::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--c-accent-ink); box-shadow: 0 0 0 3px rgba(255, 123, 168, .22); translate: 0 -1px; }
+/* Lists of what students learn: a small orbit ring instead of a tick */
+.checks .checks__icon { display: none; }
+.checks li::before { content: ""; flex: none; width: 9px; height: 9px; margin-top: .55em; border-radius: 50%; border: 1.5px solid var(--c-accent-ink); }
+/* The details card speaks in the headline face: each fact a little larger and
+   wider-set than body text, so the card reads as a mission brief, not a form */
+.detail-card .specs dd { font: 600 1.02rem/1.38 var(--f-display); font-stretch: 106%; letter-spacing: -0.005em; color: #fff; }
+.detail-card { background: linear-gradient(180deg, rgba(14, 38, 60, .9), rgba(8, 24, 40, .9)); border-color: rgba(255, 255, 255, .1); }
+/* outline buttons at the end of a page carry the night sky, so the orbit passes behind them */
+.cta-band--brand .btn--ghost { --btn-bg: #050e1a; }
+.cta-band--brand .btn--ghost:hover { --btn-bg: #0f1d2c; }
