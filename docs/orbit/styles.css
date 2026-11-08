@@ -802,32 +802,55 @@ h1, h2, h3, h4 { font-family: var(--f-display); font-stretch: 108%; letter-spaci
 .eyebrow, .ob-label { font: 600 .74rem/1.4 var(--f-label); letter-spacing: .08em; text-transform: uppercase; color: var(--c-label); }
 .eyebrow { display: block; }
 .ob-label { margin: 0 0 10px; }
-/* A plain text link: white, underlined; the underline turns pink on hover */
-.ob-link, .textlink { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: #fff; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .3); text-decoration-thickness: 1px; text-underline-offset: 6px; transition: color .2s, text-decoration-color .2s; }
+/* A plain text link: white, underlined; the underline turns pink on hover.
+   Beside a button it speaks in the button's voice, the headline face. */
+.ob-link, .textlink { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: #fff; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .3); text-decoration-thickness: 1.5px; text-underline-offset: 6px; transition: color .2s, text-decoration-color .2s; }
 .ob-link:hover, .textlink:hover { color: #fff; text-decoration-color: var(--c-accent-ink); }
+.ob-link { font: 600 1rem/1.2 var(--f-display); font-stretch: 112%; letter-spacing: -0.005em; }
 ::selection { background: var(--c-accent); color: #fff; }
 
-/* Buttons */
-/* Buttons: a flat, squared-off shape with plain words; no arrows, no glow */
-.btn { --btn-bg: var(--c-accent-strong); min-height: 52px; padding: 0 24px; gap: 10px; border-width: 1px; border-radius: 12px; background: var(--btn-bg); box-shadow: none; font: 600 1rem/1 var(--f-body); letter-spacing: -0.005em; transition: background-color .2s, color .2s, border-color .2s, translate .15s; }
-.btn:hover { --btn-bg: #e8407e; box-shadow: none; transform: none; }
-.btn:active { translate: 0 1px; }
-.btn--lg { min-height: 58px; padding: 0 30px; font-size: 1.06rem; }
-.btn--sm { min-height: 42px; padding: 0 18px; border-radius: 10px; font-size: .95rem; }
-.btn--ghost { --btn-bg: transparent; --btn-fg: #fff; --btn-bd: rgba(255, 255, 255, .3); }
-/* Arrows on every button and link are decoration; the words are enough */
+/* Buttons: pills, round like the planets, with their words in the headline
+   face. The fill sits on its own layer (::after), so on hover the logo's
+   orbit (::before) can swing round behind a pink button. */
+@property --orbit { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.btn { --btn-bg: var(--c-accent-strong); --btn-fg: #fff; --btn-bd: transparent; --btn-hi: rgba(255, 255, 255, .2);
+  position: relative; isolation: isolate; min-height: 54px; padding: 0 26px; gap: 10px; border: 0; border-radius: 999px; background: none; box-shadow: none; color: var(--btn-fg);
+  font: 700 1rem/1.15 var(--f-display); font-stretch: 114%; letter-spacing: -0.01em; transition: color .25s, scale .3s var(--ease); }
+.btn::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--btn-bg); box-shadow: inset 0 0 0 1.5px var(--btn-bd), inset 0 1px 0 var(--btn-hi); transition: background-color .25s, box-shadow .25s; }
+.btn:hover { --btn-bg: #dc2b6c; transform: none; }
+.btn:active { scale: .97; transition-duration: .1s; }
+.btn:focus-visible { border-radius: 999px; }
+.btn--lg { min-height: 60px; padding: 0 32px; font-size: 1.06rem; }
+.btn--sm { min-height: 42px; padding: 0 18px; font-size: .9rem; }
+.btn--primary::before { content: ""; position: absolute; z-index: -2; inset: -8px -13px; border-radius: 50%; border: 1.5px solid var(--c-accent-ink); rotate: -5deg; pointer-events: none;
+  -webkit-mask: conic-gradient(from 235deg, #000 var(--orbit), transparent 0); mask: conic-gradient(from 235deg, #000 var(--orbit), transparent 0); transition: --orbit .8s cubic-bezier(.3, .7, .2, 1); }
+.btn--lg::before { inset: -9px -15px; }
+.btn--sm::before { inset: -6px -9px; }
+@media (hover: hover) { .btn--primary:hover::before { --orbit: 360deg; } }
+.btn--primary:focus-visible::before { --orbit: 360deg; }
+@media (prefers-reduced-motion: reduce) { .btn--primary::before { transition: none; } }
+.btn--ghost { --btn-bg: transparent; --btn-fg: #fff; --btn-bd: rgba(255, 255, 255, .3); --btn-hi: transparent; }
+.btn--ghost:hover { --btn-bg: rgba(255, 255, 255, .06); --btn-fg: #fff; --btn-bd: rgba(255, 255, 255, .8); }
+.btn--text { --btn-bg: transparent; --btn-fg: #fff; --btn-hi: transparent; min-height: 44px; padding: 0 2px; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .3); text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
+.btn--text:hover { --btn-bg: transparent; text-decoration-color: var(--c-accent-ink); }
+.btn--disabled { --btn-bg: transparent; --btn-fg: var(--c-muted); --btn-bd: rgba(255, 255, 255, .14); --btn-hi: transparent; }
+.btn--disabled:hover { --btn-bg: transparent; }
+.btn--disabled:active { scale: 1; }
+/* Icons are decoration: the words carry the meaning. Only "back" keeps its arrow. */
+.btn .btn__icon:not(.btn__icon--back) { display: none; }
 svg.icon:has(use[href="#i-arrow-right"]), svg.icon:has(use[href="#i-arrow-up-right"]) { display: none; }
-.btn--ghost:hover { --btn-bg: #fff; --btn-fg: #071827; --btn-bd: #fff; }
-.btn--text { --btn-bg: transparent; --btn-fg: var(--c-accent-ink); }
-.btn--disabled { --btn-bg: rgba(255, 255, 255, .06); --btn-fg: var(--c-muted); --btn-bd: var(--c-line); }
-.pill--pink { background: var(--c-accent-strong); }
-.pill--blue { background: rgba(70, 179, 224, .14); color: #bfe7f8; border: 1px solid rgba(70, 179, 224, .32); }
-.pill--muted { background: rgba(255, 255, 255, .08); color: var(--c-muted); }
+/* Pills become status lights: a small lit dot and a word in capitals */
+.pill { gap: 8px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; font: 600 .72rem/1.4 var(--f-label); letter-spacing: .08em; color: var(--c-accent-ink); }
+.pill::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 22%, transparent); }
+.pill--pink { background: none; color: var(--c-accent-ink); }
+.pill--blue { background: none; border: 0; color: #7fcbeb; }
+.pill--muted { background: none; color: var(--c-muted); }
 /* In page heroes the pills become a HUD spec line */
 .phero__pills { gap: 8px 0; }
 .ob-phero .phero__pills .pill { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; font: 500 .76rem/1.4 var(--f-tech); letter-spacing: .02em; text-transform: none; color: #b9dcee; white-space: normal; }
 .ob-phero .phero__pills .pill--pink { color: var(--c-accent-ink); }
-.ob-phero .phero__pills .pill + .pill::before { content: "·"; margin: 0 10px; color: var(--c-label); }
+.ob-phero .phero__pills .pill::before { content: none; }
+.ob-phero .phero__pills .pill + .pill::before { content: "·"; width: auto; height: auto; margin: 0 10px; border-radius: 0; background: none; box-shadow: none; color: var(--c-label); }
 .textlink { color: var(--c-accent-ink); }
 
 /* ── Header ──────────────────────────────────────────────────────────────── */
@@ -927,17 +950,19 @@ svg.icon:has(use[href="#i-arrow-right"]), svg.icon:has(use[href="#i-arrow-up-rig
 .ob-facts > span { white-space: nowrap; }
 .ob-facts__dot { display: inline-block; width: var(--dot); text-align: center; color: var(--c-label); }
 .ob-next .ob-actions { margin-top: 26px; }
-/* The clock: big wide numbers with small unit letters. site.js turns each number
-   into odometer columns that roll down as the time changes. */
-.countdown { --cd: clamp(2.1rem, 1.6vw + 1.4rem, 3rem); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px clamp(16px, 2vw, 30px); margin: 0; }
-.countdown .countdown__cell { display: inline-flex; align-items: baseline; gap: 5px; min-width: 0; padding: 0; overflow: visible; border: 0; border-radius: 0; background: none; color: #fff; }
+/* The clock: a launch clock. Big wide numbers with colons between them and a
+   small label under each; site.js turns each number into odometer columns that
+   roll as the time changes. Seconds are the quiet group, so the eye rests on
+   days, hours and minutes. */
+.countdown { --cd: clamp(2.1rem, 1.6vw + 1.4rem, 3rem); display: flex; flex-wrap: nowrap; align-items: flex-start; gap: 0; margin: 0; }
+.countdown .countdown__cell { display: inline-grid; justify-items: center; gap: 10px; min-width: 0; padding: 0; overflow: visible; border: 0; border-radius: 0; background: none; color: #fff; }
 .countdown .countdown__n, .countdown .countdown__n span { font: 700 var(--cd)/1 var(--f-display); font-stretch: 125%; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-.countdown .countdown__u { font: 600 .95rem/1 var(--f-body); color: var(--c-label); }
+.countdown .countdown__u { font: 600 .64rem/1 var(--f-label); letter-spacing: .14em; text-transform: uppercase; color: var(--c-label); }
+.countdown .countdown__sep { padding: 0 .07em; font: 700 var(--cd)/1 var(--f-display); font-stretch: 125%; color: rgba(255, 255, 255, .26); }
 .countdown--big { --cd: clamp(2.6rem, 3.4vw + 1rem, 5.2rem); }
-.countdown--big .countdown__u { font-size: clamp(.95rem, .4vw + .8rem, 1.2rem); }
-/* Seconds: half size and quieter, so the eye rests on days, hours and minutes */
-.countdown .countdown__cell--s { color: #a9c7d8; }
-.countdown .countdown__cell--s .countdown__n, .countdown .countdown__cell--s .countdown__n span { font-size: calc(var(--cd) * .5); letter-spacing: 0; }
+.countdown--big .countdown__cell { gap: 12px; }
+.countdown--big .countdown__u { font-size: .7rem; }
+.countdown .countdown__cell--s { opacity: .55; }
 .odo { display: inline-flex; }
 .countdown .odo__col { display: inline-block; height: 1.2em; margin-block: -.1em; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); }
 .countdown .odo__strip { display: flex; flex-direction: column; will-change: transform; }
@@ -1167,9 +1192,16 @@ svg.icon:has(use[href="#i-arrow-right"]), svg.icon:has(use[href="#i-arrow-up-rig
 .pcard__tag { background: rgba(5, 14, 26, .82); color: #cfe8f7; border: 1px solid rgba(255, 255, 255, .18); backdrop-filter: blur(6px); }
 .pcard__foot { border-top-color: rgba(255, 255, 255, .1); }
 .pcard__price strong { color: #fff; }
-.chip { background: rgba(255, 255, 255, .04); border-color: rgba(255, 255, 255, .16); color: #dcecf6; }
-.chip:hover { border-color: rgba(255, 255, 255, .5); }
-.chip.is-active { background: var(--c-accent-strong); border-color: transparent; color: #fff; box-shadow: none; }
+/* Filters: hairline pills in the headline face; the chosen one is lit white */
+.chip { min-height: 40px; padding: 0 16px; border: 0; border-radius: 999px; background: none; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .16); color: #dcecf6; font: 600 .88rem/1 var(--f-display); font-stretch: 110%; transition: background-color .2s, color .2s, box-shadow .2s; }
+.chip:hover { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .55); }
+.chip.is-active { background: #fff; color: #071827; box-shadow: none; }
+.chip:focus-visible { border-radius: 999px; }
+/* Gallery's section links: the same hairline pills, with the photo count dimmed */
+.jump__link { min-height: 40px; padding: 0 14px 0 16px; border: 0; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .16); color: #dcecf6; font: 600 .88rem/1 var(--f-display); font-stretch: 110%; transition: box-shadow .2s, color .2s; }
+.jump__link span { font-family: var(--f-label); color: var(--c-label); opacity: 1; }
+.jump__link:hover { background: none; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .55); }
+.jump__link:focus-visible { border-radius: 999px; }
 .detail-card { box-shadow: none; }
 .detail-card__price strong { color: #fff; }
 .specs__row { border-top-color: rgba(255, 255, 255, .1); }
@@ -1183,7 +1215,15 @@ svg.icon:has(use[href="#i-arrow-right"]), svg.icon:has(use[href="#i-arrow-up-rig
 .partner__name { color: #fff; }
 .session .icon, .camp__for { color: var(--c-brand-bright); }
 .notice { background: rgba(70, 179, 224, .1); color: #d6eef9; border: 1px solid rgba(70, 179, 224, .25); }
-.callout, .questions { background: rgba(255, 255, 255, .045); border: 1px solid rgba(255, 255, 255, .08); }
+.callout { background: rgba(255, 255, 255, .045); border: 1px solid rgba(255, 255, 255, .08); }
+/* "When & where" and "Questions?": lines on hairlines, like the event facts, not boxes with icons */
+.sessions { gap: 0; }
+.session { padding: 14px 0; border: 0; border-top: 1px solid var(--c-line); border-radius: 0; background: none; }
+.session:last-child { border-bottom: 1px solid var(--c-line); }
+.session .icon, .questions .icon { display: none; }
+.session strong { font: 600 1.05rem/1.3 var(--f-display); font-stretch: 106%; }
+.questions { margin-top: 22px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--c-muted); }
+.questions strong { color: #fff; }
 .camp { background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .08); }
 .month__title { font-family: var(--f-display); }
 .month__title::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 14px; border-radius: 50%; background: var(--c-accent); vertical-align: middle; }
@@ -1206,12 +1246,13 @@ svg.icon:has(use[href="#i-arrow-right"]), svg.icon:has(use[href="#i-arrow-up-rig
 .flyer-row:not(.flyer-row--pair) > .flyer .flyer__zoom { display: none; }
 .flyer-row:not(.flyer-row--pair) > .flyer figcaption { grid-column: 2; grid-row: 2; font: 600 1.15rem/1.3 var(--f-display); color: #fff; }
 .flyer-row:not(.flyer-row--pair) > .flyer figcaption::before { content: "Printable flyer"; display: block; margin-bottom: 6px; font: 600 .72rem/1.4 var(--f-label); letter-spacing: .08em; text-transform: uppercase; color: var(--c-label); }
-.flyer-row:not(.flyer-row--pair) > .flyer .flyer__download { grid-column: 2; grid-row: 3; margin-top: 10px; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .22); color: #fff; }
-.flyer-row:not(.flyer-row--pair) > .flyer .flyer__download:hover { border-color: var(--c-accent-ink); color: var(--c-accent-ink); }
+.flyer-row:not(.flyer-row--pair) > .flyer .flyer__download { grid-column: 2; grid-row: 3; min-height: 40px; margin-top: 10px; padding: 0 16px 0 14px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .26); color: #fff; font: 600 .86rem/1 var(--f-display); font-stretch: 110%; transition: box-shadow .2s; }
+.flyer-row:not(.flyer-row--pair) > .flyer .flyer__download:hover { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .8); color: #fff; }
 .section--flyer { padding-block: clamp(32px, 4vw, 64px); }
-.pricebox .pill--pink { background: #fff; color: #b8164f; }
 .cta-band--brand { background: radial-gradient(700px 300px at 90% 0%, rgba(236, 53, 117, .35), transparent 60%), linear-gradient(160deg, #005e80, #052439); border-block: 1px solid rgba(255, 255, 255, .08); }
-.cta-band--brand .btn--primary { --btn-bg: #fff; --btn-fg: #071827; box-shadow: none; }
+/* on a call-to-action panel the main button is white, and its orbit still pink */
+.cta-band--brand .btn--primary { --btn-bg: #fff; --btn-fg: #071827; --btn-hi: transparent; }
+.cta-band--brand .btn--primary:hover { --btn-bg: #e6f0f7; }
 .field input, .field textarea, .newsletter input { background: rgba(255, 255, 255, .05); border-color: rgba(255, 255, 255, .16); color: #fff; }
 .field input:focus, .field textarea:focus { border-color: var(--c-accent-ink); box-shadow: 0 0 0 4px rgba(236, 53, 117, .2); }
 .form-status[data-kind="ok"] { color: #7ee2b8; }
@@ -1219,12 +1260,20 @@ svg.icon:has(use[href="#i-arrow-right"]), svg.icon:has(use[href="#i-arrow-up-rig
 .form-shell .form-embed__fallback { color: #4a6575; }
 .form-shell .form-embed__fallback a { color: #c81e5b; }
 .map iframe { filter: invert(.92) hue-rotate(180deg) saturate(.7) brightness(.95); }
-.carousel__btn { background: rgba(255, 255, 255, .06); color: #fff; border-color: rgba(255, 255, 255, .18); }
-.carousel__dot { background: rgba(255, 255, 255, .25); }
+/* Slideshow controls: soft round keys, and a row of short bars for the slides */
+.carousel__btn { width: 40px; height: 40px; border: 0; background: rgba(255, 255, 255, .07); color: #fff; transition: background-color .2s; }
+.carousel__btn:hover { background: rgba(255, 255, 255, .16); }
+.carousel__btn:focus-visible { border-radius: 50%; }
+.carousel__dots { gap: 4px; }
+.carousel__dot { width: 18px; height: 24px; border-radius: 0; background: linear-gradient(rgba(255, 255, 255, .25) 0 0) center / 100% 3px no-repeat; }
+.carousel__dot[aria-current="true"] { width: 34px; border-radius: 0; background: linear-gradient(var(--c-accent-ink) 0 0) center / 100% 3px no-repeat; }
 .flyer__link { box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .9), 0 0 0 1px rgba(255, 255, 255, .1); }
 .fig img, .gallery__item { box-shadow: 0 0 0 1px rgba(255, 255, 255, .1); }
-.socials a { color: #fff; border-color: rgba(255, 255, 255, .25); }
-.socials a:hover { background: #fff; color: #071827; }
+/* Social links: the marks alone, no rings around them */
+.socials { gap: 2px; margin-left: -10px; }
+.socials a { border: 0; color: #cfe3ef; opacity: 1; }
+.socials a:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+.socials .icon { width: 22px; height: 22px; }
 .ig-card__text > span span { color: var(--c-muted); }
 .crumbs li, .crumbs a { color: #9db4c4; }
 
@@ -1485,7 +1534,8 @@ svg.icon:has(use[href="#i-arrow-right"]), svg.icon:has(use[href="#i-arrow-up-rig
 .ob-drawercard { display: grid; gap: 12px; margin-top: auto; padding: 18px 0 0; border-top: 1px solid var(--c-line); text-decoration: none; color: #fff; }
 .ob-drawercard strong { font: 750 1.05rem/1.25 var(--f-display); font-stretch: 110%; }
 .ob-drawercard > span { font-size: .88rem; color: var(--c-muted); }
-.ob-drawercard .countdown { --cd: 1.7rem; gap: 2px 14px; margin-top: 4px; }
+.ob-drawercard .countdown { --cd: 1.7rem; margin-top: 4px; }
+.ob-drawercard .countdown .countdown__cell { gap: 8px; }
 .ob-drawercard ~ .drawer__actions { margin-top: 0; }
 @media (max-width: 640px) {
   /* footer link columns: Programs and FLL stacked on the left, STEM Space on the right */
@@ -1593,6 +1643,33 @@ svg.icon:has(use[href="#i-arrow-right"]), svg.icon:has(use[href="#i-arrow-up-rig
   .ob-involved__media { aspect-ratio: 16 / 9; }
 }
 /* Events page clock: sized to its card, on one line */
-.ob-clockcard .countdown { --cd: clamp(1.9rem, 1.4vw + 1.2rem, 2.5rem); flex-wrap: nowrap; gap: 4px 14px; }
+.ob-clockcard .countdown { --cd: clamp(1.9rem, 1.4vw + 1.2rem, 2.5rem); }
 /* Program cards: the filters already say the type, so no tag on the photo */
 .pcard__tag { display: none; }
+
+/* ── Third review: buttons and their neighbours ───────────────────────────── */
+/* The event price panel: the address is a plain link, not a button, and on
+   phones the ring stays clear of the Register button */
+.pricebox__email { --btn-bd: transparent; --btn-bg: transparent; min-height: 0; padding: 0; font: 600 1rem/1.35 var(--f-body); text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .35); text-decoration-thickness: 1.5px; text-underline-offset: 5px; overflow-wrap: anywhere; }
+.pricebox__email:hover { --btn-bg: transparent; --btn-bd: transparent; text-decoration-color: var(--c-accent-ink); }
+@media (max-width: 640px) {
+  .section--price .pricebox::before { display: none; }
+  /* buttons in a row share it evenly; a plain link keeps its own size */
+  .btn-row > .btn:not(.btn--text) { flex: 1 1 auto; }
+}
+/* Program cards: the facts as two quiet lines, no icon beside each; the price
+   in the headline face */
+.pcard__meta { gap: 2px; padding-top: 14px; }
+.pcard__meta .icon { display: none; }
+.pcard__price strong { font: 700 1.2rem/1 var(--f-display); font-stretch: 112%; letter-spacing: -0.01em; }
+.pcard__go { font: 600 .95rem/1 var(--f-display); font-stretch: 110%; }
+/* Summer weeks: the dates as words, not a tinted tag with a calendar icon */
+.week__dates { padding: 0; border-radius: 0; background: none; color: #ffd1e1; font: 600 .98rem/1.3 var(--f-display); font-stretch: 106%; letter-spacing: -0.005em; }
+.week__head .icon { display: none; }
+/* Questions: an open list on hairlines; the plus turns into a close mark */
+.faq { gap: 0; }
+.faq__item, .faq__item[open] { border: 0; border-top: 1px solid var(--c-line); border-radius: 0; background: none; }
+.faq__item:last-child { border-bottom: 1px solid var(--c-line); }
+.faq__item summary { padding: 22px 4px; transition: color .2s; }
+.faq__item summary:hover, .faq__item[open] summary { color: var(--c-accent-ink); }
+.faq__a { padding: 0 4px 26px; }

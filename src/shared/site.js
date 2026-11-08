@@ -200,9 +200,10 @@
   // window. Counting down, the new digit drops in from above; when a digit wraps
   // (0 → 9, 00 → 59) it borrows the slot above the 0, then quietly snaps home.
   const odometer = document.body.classList.contains('theme-orbit') && !reduceMotion;
-  // A slow, even glide (no snap), finished well before the next second ticks
-  const ODO_EASE = 'transform .8s cubic-bezier(.6, 0, .3, 1)';
-  const odoPlace = (strip, i, animate) => { strip.style.transition = animate ? ODO_EASE : 'none'; strip.style.transform = `translateY(${(-i * 100) / 11}%)`; };
+  // Seconds click over in a quarter of a second and then rest, so they read as
+  // a clock, not a blur; minutes, hours and days take a slower, fuller roll.
+  const odoEase = (strip) => (strip.closest('[data-cd="s"]') ? 'transform .26s cubic-bezier(.3, .7, .2, 1)' : 'transform .7s cubic-bezier(.25, .8, .25, 1)');
+  const odoPlace = (strip, i, animate) => { strip.style.transition = animate ? odoEase(strip) : 'none'; strip.style.transform = `translateY(${(-i * 100) / 11}%)`; };
   const odoColumn = (d) => {
     const col = document.createElement('span'); col.className = 'odo__col'; col.dataset.d = d;
     const strip = document.createElement('span'); strip.className = 'odo__strip';
@@ -220,7 +221,7 @@
     if (prev !== 0) { odoPlace(strip, d + 1, false); return; } // a jump (the tab was asleep): no spin
     strip.firstChild.textContent = d;
     odoPlace(strip, 0, true);
-    col.t = setTimeout(() => { col.t = 0; odoPlace(strip, d + 1, false); }, 850);
+    col.t = setTimeout(() => { col.t = 0; odoPlace(strip, d + 1, false); }, strip.closest('[data-cd="s"]') ? 300 : 740);
   };
   const setNum = (el, str) => {
     if (!odometer) { el.textContent = str; return; }

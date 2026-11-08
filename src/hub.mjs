@@ -16,7 +16,7 @@ const DIRECTIONS = {
     type: 'Archivo set wide for headlines and numbers (it echoes the logo’s extended letters) · Inter for everything else',
     color: 'Deep-space navy with the logo’s pink orbit; hairlines instead of glows; brand blue lifted for contrast on dark',
     photo: 'Photos as planets, lit from one side and ringed by the logo’s orbit; justified gallery rows; cinematic tinted portraits for quotes',
-    moves: ['A system of STEM Space worlds: the home planet turns from one program photo to the next while photo moons and the logo’s rocket orbit it, and every page’s photo is a planet of its own', 'A research balloon climbs to 100,000 ft as you scroll: the sky goes black, the Earth curves away, the altimeter counts', 'A slow-rolling odometer countdown, the logo assembling itself and rising over a planet’s horizon, and a dotted map of every site'],
+    moves: ['A system of STEM Space worlds: the home planet turns from one program photo to the next while photo moons and the logo’s rocket orbit it, and every page’s photo is a planet of its own', 'A research balloon climbs to 100,000 ft as you scroll: the sky goes black, the Earth curves away, the altimeter counts', 'A launch-clock countdown whose digits roll like an odometer, pill buttons the logo’s orbit swings round, the logo assembling itself and rising over a planet’s horizon, and a dotted map of every site'],
     chosen: true,
     swatches: ['#050E1A', '#0B1E31', '#005E80', '#46B3E0', '#EC3575', '#FF7BA8'],
   },

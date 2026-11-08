@@ -300,11 +300,12 @@ function pageHero(ctx, o) {
   </section>`;
 }
 
-// The countdown as four numbers with small unit letters; site.js turns each
-// number into rolling odometer digits.
+// The countdown as a launch clock: four numbers with colons between them and a
+// small label under each; site.js turns each number into rolling odometer digits.
 function countdown(ctx, iso, o = {}) {
   const cell = (k, u, word) => `<span class="countdown__cell countdown__cell--${k}"><span class="countdown__n" data-cd="${k}">--</span><span class="countdown__u" aria-hidden="true">${u}</span><span class="sr-only"> ${word}</span></span>`;
-  return html`<div class="${cx('countdown', o.cls)}" data-countdown="${iso}" role="timer" aria-live="off">${raw(cell('d', 'd', 'days') + cell('h', 'h', 'hours') + cell('m', 'm', 'minutes') + cell('s', 's', 'seconds'))}</div>`;
+  const sep = '<span class="countdown__sep" aria-hidden="true">:</span>';
+  return html`<div class="${cx('countdown', o.cls)}" data-countdown="${iso}" role="timer" aria-live="off">${raw([cell('d', 'days', 'days'), cell('h', 'hrs', 'hours'), cell('m', 'min', 'minutes'), cell('s', 'sec', 'seconds')].join(sep))}</div>`;
 }
 
 // Home hero: a small planetary system made of STEM Space photos. The planet's
