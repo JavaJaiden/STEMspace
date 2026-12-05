@@ -18,6 +18,16 @@ Compared with the review copy in `docs/orbit/`, the launch build:
 - **Includes host files.** `CNAME` is for GitHub Pages. On Netlify and Cloudflare Pages, `_headers` sets caching and basic security headers, and `_redirects` sends old Weebly addresses to their new homes (`redirects` in `src/content/site.mjs`).
 - **Hosts its own files.** The "Design Before You Build" robotics presentation (19 MB) used to sit in Weebly's uploads. It is now `assets/files/design-before-you-build.pdf`, and the old address redirects to it.
 
+## First, catch up with the live site
+
+The redesign was built from a snapshot of thestemspace.org taken on November 6, 2026, and the Weebly site has changed since. Before launching, bring those changes in. `CLAUDE.md` has the steps: crawl the live site, refresh the inventory, then update `src/content/` until `npm run launch` is complete again. The December 4 crawl found:
+- the 2027 summer camps (about ten new camp pages and a rebuilt Summer Programs page)
+- a new Past Programs page and staff updates
+- the Rockville scrimmage pages, the FAQ and two older camp pages taken down
+- Space Team and Contract Services behind a password
+
+The scrimmage (November 22, 2026) has passed, so the home page's featured event and countdown need the next event, or no event, in `scrimmage` in `src/content/site.mjs`.
+
 ## Before switching the domain
 
 These still depend on Weebly, and they stop working when thestemspace.org points at the new host. `npm run launch` lists the first one on every build until it is fixed.
@@ -31,10 +41,18 @@ These still depend on Weebly, and they stop working when thestemspace.org points
 
 Any static host works: publish the contents of `site/`. Netlify and GitHub Pages both serve the `.html` addresses exactly as they are today.
 
-- **Netlify:** connect the repository with build command `npm run launch` and publish directory `site`. Or drag the `site/` folder onto Netlify's deploy page.
+- **Netlify (recommended):** sign up with the STEM Space GitHub account, choose "Import an existing project", pick this repository, and set build command `npm run launch`, publish directory `site` and Node 20 or later. Netlify then rebuilds the site on every push to `main` and posts a preview link on every pull request. It also reads `_headers` (caching and security headers) and `_redirects` (old Weebly addresses).
 - **GitHub Pages:** publish `site/` with a GitHub Actions workflow, because Pages can only serve `/` or `/docs` straight from a branch. `site/CNAME` already names www.thestemspace.org. GitHub Pages ignores `_redirects`, so the PDF's old Weebly address won't forward there.
 
-Then point the domain, wherever it is registered (Weebly/Square if it was bought there). Follow the host's custom-domain guide: `www` becomes a CNAME to the host, and the bare domain points to the host's addresses. HTTPS certificates are issued automatically.
+Then point the domain. Do it in this order, so email and the old site keep working until the new one is ready:
+
+1. **Find out who holds the domain.** Find where thestemspace.org is registered and where its DNS is managed (Weebly/Square if it was bought there).
+2. **Write down every current DNS record before changing anything.** Keep the email records exactly as they are: MX, and the TXT records for SPF, DKIM and DMARC. Changing only the website records leaves information@thestemspace.org working.
+3. **Add the domain in Netlify** (Domain management). Then change only the website records:
+   - `www` becomes a CNAME to the site's `.netlify.app` address.
+   - The bare domain points to Netlify, using the records Netlify shows. Usually that is an ALIAS/ANAME, or Netlify's load-balancer A record.
+   HTTPS certificates are issued automatically.
+4. **Check the new site on the real address**, on a phone and a computer, before cancelling anything on Weebly. Export the newsletter subscribers and move the Space Team store first.
 
 ## After launch
 

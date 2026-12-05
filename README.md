@@ -93,7 +93,7 @@ npm run launch   # render the launch build into site/ → check it against the l
 npm run check    # coverage check only (exits non-zero if anything is missing)
 ```
 
-To change content, edit `src/content/*.mjs` and rebuild; all three versions update together. To rebuild the launch-site map data, see the header of `scripts/build-map.py` (needs `pyshp` and `shapely`). To regenerate the logo files, run `pip install shapely`, then `npm run logo` (see `scripts/logo/README.md`; the fitting tools there can refit it from the original artwork). To refresh images from the live site, run `python3 scripts/optimize-images.py`, then `python3 scripts/image-variants.py` for the smaller copies (both need Pillow). `scripts/screenshots.cjs` and `scripts/hub-shots.cjs` capture screenshots with Playwright.
+To change content, edit `src/content/*.mjs` and rebuild; all three versions update together. `CLAUDE.md` explains the project to Claude, including how to bring in changes made on the old Weebly site (`scripts/crawl-live.py`). To rebuild the launch-site map data, see the header of `scripts/build-map.py` (needs `pyshp` and `shapely`). To regenerate the logo files, run `pip install shapely`, then `npm run logo` (see `scripts/logo/README.md`; the fitting tools there can refit it from the original artwork). To refresh images from the live site, run `python3 scripts/optimize-images.py`, then `python3 scripts/image-variants.py` for the smaller copies (both need Pillow). `scripts/screenshots.cjs` and `scripts/hub-shots.cjs` capture screenshots with Playwright.
 
 ## Before launch
 
