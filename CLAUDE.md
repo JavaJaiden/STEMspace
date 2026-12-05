@@ -9,6 +9,10 @@ Usually Ryan Rich (STEM Space's executive director) or a volunteer. They are not
 - Show them the result before it goes live.
 - When they need to click something themselves, say exactly where.
 
+## Which repository
+
+Jaiden built the site in `JavaJaiden/STEMspace`, on the `redesign-polish` branch. STEM Space takes it over by cloning that branch into its own repository, where it becomes `main`. From then on, STEM Space's repository is the one that publishes (Netlify builds its `main`). Leave Jaiden's repository as it is.
+
 ## Where things are
 
 | Path | What it holds |
