@@ -72,6 +72,10 @@ Then bring each change into `src/content/` and rebuild until the check is comple
 - **New photos:** they show up as `UNMAPPED:` in the inventory output. Add them to `scripts/optimize-images.py` and to the `IMG` map in `scripts/build-live-inventory.py`.
 - **Pages the live site removed:** they come out of the inventory too. Decide with the person whether the redesign keeps them, for example as an archive.
 
+## Registration forms
+
+Registration runs on JotForm today, with payments through Stripe. STEM Space plans to move it to Fillout after launch. `LAUNCH.md` lists the forms, the plan choice and the order to do it in. Forms collect children's medical and emergency details: never copy submissions into this repository, and never build a replacement that stores them here.
+
 ## Going live
 
 See `LAUNCH.md`. It covers what still depends on Weebly, the decisions only STEM Space can make, hosting on Netlify, pointing thestemspace.org at the new host without breaking email, and what to check after launch.
