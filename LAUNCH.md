@@ -33,7 +33,7 @@ The scrimmage (November 22, 2026) has passed, so the home page's featured event 
 These still depend on Weebly, and they stop working when thestemspace.org points at the new host. `npm run launch` lists the first one on every build until it is fixed.
 
 1. **Space Team registration.** The Register buttons on the Space Team and Register pages go to the Weebly store (`/store/p8/spaceteam.html`), where families pay. Move this to a form with payments (a JotForm like the other programs, or a Fillout form if registration has moved; see below) or to a Stripe payment link. Then put the new address in `org.links.spaceTeamStore` in `src/content/site.mjs`, and add the old store address to `redirects` so existing links forward.
-2. **Contact and newsletter forms.** These posted to Weebly. Add an endpoint (Formspree, Basin, Web3Forms or similar) to `org.forms` in `src/content/site.mjs`. Until you do, each form opens the visitor's email app with the message addressed to information@thestemspace.org.
+2. **Contact and newsletter forms.** These posted to Weebly. On Netlify, the simplest replacement is Netlify Forms: it needs no other account and emails each submission to information@thestemspace.org. An outside endpoint (Formspree, Basin, Web3Forms or similar) set in `org.forms` in `src/content/site.mjs` works too. Until you do, each form opens the visitor's email app with the message addressed to information@thestemspace.org.
 3. **Newsletter subscribers.** Export the subscriber list from Weebly before closing the account.
 4. **Online giving (optional).** Paste a giving link into `org.links.donateOnline`. Until then, the Donate page offers giving by email.
 
@@ -56,7 +56,7 @@ Then point the domain. Do it in this order, so email and the old site keep worki
 
 ## Moving registration from JotForm to Fillout
 
-STEM Space has decided to replace JotForm with Fillout, which adds no fee on top of Stripe's. Launch first with the JotForm forms, which already work with this site. Then move the forms between registration seasons, so no family is caught halfway.
+STEM Space has decided to replace JotForm with Fillout, which adds no fee on top of Stripe's. Do it before switching the domain: the Space Team store still lives on Weebly and needs a new form first. Keep each JotForm form running until its Fillout replacement has been tested, so no family is caught halfway.
 
 1. **Set up Fillout under STEM Space's account.** Connect the same Stripe account JotForm uses today, so money keeps arriving in the same place. Fillout has a nonprofit discount program (fill.fillout.com/discount-program).
 2. **Choose the plan.** This is STEM Space's decision; Fillout's pricing as of December 2026:

@@ -52,7 +52,9 @@ Images need Python with Pillow:
 - **Never invent facts.** Prices, dates, policies, testimonials, staff details and quotes come from STEM Space. Ask when unsure.
 - **Keep page file names.** They match the old Weebly addresses, so links, QR codes on flyers and search results keep working. If a page is renamed or removed, add the old address to `redirects` in `src/content/site.mjs`.
 - **Keep photo alt text.** Every photo needs a real description.
-- **Ask before anything public or hard to undo.** That means merging into `main`, changing DNS, changing payment or registration links, and deleting anything on Weebly.
+- **Ask before anything public or hard to undo,** unless the person's request already gives permission. That covers merging into `main`, changing DNS, changing payment or registration links, and deleting anything on Weebly. (The setup prompt in Jaiden's guide allows publishing, merging and changing the website's DNS records.)
+- **Never change the domain's email records** (MX, SPF, DKIM, DMARC), and save a copy of every DNS record before changing any.
+- **Never cancel or buy anything.** That includes Weebly, JotForm and Fillout plans: say what can be cancelled, and the person does it.
 - **Never type passwords, payment details or one-time codes.** The person signs in themselves.
 - **Don't commit `.claude/`.** It is local settings.
 
@@ -74,7 +76,7 @@ Then bring each change into `src/content/` and rebuild until the check is comple
 
 ## Registration forms
 
-Registration runs on JotForm today, with payments through Stripe. STEM Space plans to move it to Fillout after launch. `LAUNCH.md` lists the forms, the plan choice and the order to do it in. Forms collect children's medical and emergency details: never copy submissions into this repository, and never build a replacement that stores them here.
+Registration runs on JotForm today, with payments through Stripe. STEM Space is moving it to Fillout, before the domain switch. `LAUNCH.md` lists the forms, the plan choice and the order to do it in. Forms collect children's medical and emergency details: never copy submissions into this repository, and never build a replacement that stores them here.
 
 ## Going live
 
